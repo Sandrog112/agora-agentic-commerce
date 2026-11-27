@@ -19,6 +19,8 @@ export interface ResourceDef {
   name: string;
   description?: string;
   mimeType: string;
+  /** Older addresses of the same resource that clients may still have cached. */
+  alsoAnswers?: (uri: string) => boolean;
   read: () => { text: string; _meta?: Record<string, unknown> };
 }
 
@@ -85,10 +87,11 @@ export function createHandler(spec: ServerSpec) {
         return ok({ resources: resources.map(r => ({ uri: r.uri, name: r.name, ...(r.description ? { description: r.description } : {}), mimeType: r.mimeType })) });
       case "resources/templates/list": return ok({ resourceTemplates: [] });
       case "resources/read": {
-        const r = resources.find(x => x.uri === msg.params?.uri);
-        if (!r) return fail(-32002, `Resource not found: ${msg.params?.uri}`);
+        const asked = String(msg.params?.uri ?? "");
+        const r = resources.find(x => x.uri === asked) ?? resources.find(x => x.alsoAnswers?.(asked));
+        if (!r) return fail(-32002, `Resource not found: ${asked}`);
         const { text, _meta } = r.read();
-        return ok({ contents: [{ uri: r.uri, mimeType: r.mimeType, text, ...(_meta ? { _meta } : {}) }] });
+        return ok({ contents: [{ uri: asked, mimeType: r.mimeType, text, ...(_meta ? { _meta } : {}) }] });
       }
       default: return fail(-32601, `Method not found: ${msg.method}`);
     }

@@ -170,7 +170,8 @@ const HTML = `<!DOCTYPE html>
 
 // The address carries a hash of the HTML, so every design change gets a new address and
 // no client can keep showing an old cached copy.
-export const VIEW_URI = `ui://georgian-shops/products-${createHash("sha256").update(HTML).digest("hex").slice(0, 10)}`;
+const VIEW_BASE = "ui://georgian-shops/products";
+export const VIEW_URI = `${VIEW_BASE}-${createHash("sha256").update(HTML).digest("hex").slice(0, 10)}`;
 
 /** The view resource, with a CSP that allows the app client and the shops' image hosts. */
 export function productView(): ResourceDef {
@@ -179,6 +180,8 @@ export function productView(): ResourceDef {
     name: "Georgian Shops product view",
     description: "Product cards with photos, prices, stock and links to each shop's own page.",
     mimeType: "text/html;profile=mcp-app",
+    // Clients that cached an older tool list still ask for an older address: serve them today's view.
+    alsoAnswers: (uri) => uri === VIEW_BASE || uri.startsWith(VIEW_BASE + "-"),
     read: () => {
       const imageOrigins = new Set<string>();
       for (const p of loadCatalog()) for (const i of p.images.slice(0, 1)) { try { imageOrigins.add(new URL(i).origin); } catch { /* skip */ } }
