@@ -54,7 +54,8 @@
       "terms": "https://8000vintages.ge/terms-and-conditions/?sl=en",
       "faq": "https://8000vintages.ge/faq/?sl=en",
       "privacy": "https://8000vintages.ge/privacy/?sl=en"
-    }
+    },
+    "catalog_language": "English"
   },
   {
     "id": "biblusi",
@@ -106,6 +107,7 @@
       "returns": "https://biblusi.ge/return",
       "stores": "https://biblusi.ge/contact",
       "about": "https://biblusi.ge/about"
-    }
+    },
+    "catalog_language": "Georgian (some English titles)"
   }
 ]

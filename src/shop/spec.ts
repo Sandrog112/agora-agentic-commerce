@@ -38,10 +38,14 @@ export function shopSpec(scope?: string): ServerSpec {
   }]));
 
   const shop = scope ? loadMerchants().find(m => m.id === scope) : undefined;
+  // Search words must match the catalog's language, which isn't always the buyer's.
+  const languages = "Catalog languages (write search keywords in these): " +
+    loadMerchants().filter(m => !scope || m.id === scope).map(m => `${m.name} (${m.id}): ${m.catalog_language ?? "unknown"}`).join("; ") + ". ";
   return {
     name: scope ? `agent-ready-${scope}` : "agent-ready-georgia",
     version: "0.4.0",
     instructions: (shop ? `${shop.name} (${shop.website}): ${shop.sells} ` : "Products from Georgian shops' own websites, in one searchable catalog. ") +
+      languages +
       "Research with search_catalog, get_product and get_merchant (delivery and rules); these return text only. " +
       "When you've decided, write your answer first, then call show_products ONCE with your 3–5 best picks, best first: the buyer sees them as product cards with photos below your text. After that call, add at most one short sentence. " +
       "create_checkout prepares an order and hands the buyer to the shop's own checkout. Nothing is charged by these tools.",

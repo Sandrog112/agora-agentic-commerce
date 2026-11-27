@@ -50,7 +50,7 @@ function summary(p: Product) {
 
 export const TOOLS = {
   search_catalog: {
-    description: "Search products from Georgian shops' own websites (wine, books, more over time). Returns text for you to compare; to show the buyer cards, call show_products with your final picks. Prices are what the shop's site showed at the time in `fetched_at`. Titles may be in Georgian: for Georgian shops, also try Georgian keywords.",
+    description: "Search products from Georgian shops' own websites (wine, books, more over time). Returns text for you to compare; to show the buyer cards, call show_products with your final picks. Prices are what the shop's site showed at the time in `fetched_at`. Write the query in the shop's catalog language (see the server instructions or get_merchant's catalog_language), not necessarily the buyer's language.",
     inputSchema: { type: "object", properties: {
       query: { type: "string", description: "free text, e.g. 'saperavi qvevri', 'children science', an ISBN" },
       merchant_id: { type: "string", description: "limit to one shop, e.g. 8000vintages, biblusi" },
@@ -74,10 +74,17 @@ export const TOOLS = {
         .sort((x, y) => y.score - x.score || x.p.price.amount - y.p.price.amount)
         .slice(0, Math.min(Number(a.limit) || 10, 30));
       const shown = new Set(hits.map(x => x.p.merchant_id));
+      // Nothing found: say why it might be, so the assistant can retry well instead of guessing.
+      const searched = ctx.merchants.filter(m => !a.merchant_id || m.id === a.merchant_id);
+      const hint = hits.length ? undefined :
+        "No matches. Search words must be in each shop's catalog language: " +
+        searched.map(m => `${m.id} = ${m.catalog_language ?? "unknown"}`).join("; ") +
+        ". Try keywords in that language, fewer words, or fewer filters" + (inStockOnly ? " (in_stock_only is on)." : ".");
       return {
         count: hits.length,
         results: hits.map(x => summary(x.p)),
         shops: Object.fromEntries(ctx.merchants.filter(m => shown.has(m.id)).map(m => [m.id, m.name])),
+        ...(hint ? { hint } : {}),
       };
     },
   },

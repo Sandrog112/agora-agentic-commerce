@@ -65,7 +65,7 @@ const tools: Record<string, ToolDef> = {
 
   save_merchant: {
     description: "Step 2. Save the shop's facts that every buyer needs: what it sells, delivery areas/prices/times, payment, age restriction, checkout hand-off, policy links. Only facts read from the site. Creates or replaces the entry.",
-    inputSchema: { type: "object", required: ["merchant"], properties: { merchant: { type: "object", description: "Merchant object: id, name, name_ka?, website, sells, city, languages[], age_restricted? {min_age, note}, delivery[] {area, price_gel|null, free_over_gel?, eta, note?}, payment[], checkout {kind:'product_page', cart_url?, note?}, contact?, policies? {name: url}" } } },
+    inputSchema: { type: "object", required: ["merchant"], properties: { merchant: { type: "object", description: "Merchant object: id, name, name_ka?, website, sells, city, languages[], catalog_language (language of the imported titles and attributes, e.g. English when the recipe reads the English pages), age_restricted? {min_age, note}, delivery[] {area, price_gel|null, free_over_gel?, eta, note?}, payment[], checkout {kind:'product_page', cart_url?, note?}, contact?, policies? {name: url}" } } },
     run: (a) => {
       const m = a.merchant as Merchant;
       for (const k of ["id", "name", "website", "sells", "city"] as const) if (!m?.[k]) throw new ToolError("INVALID", `merchant.${k} is required`);

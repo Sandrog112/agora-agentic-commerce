@@ -37,6 +37,7 @@ export interface Merchant {
   sells: string;              // one line, for the agent
   city: string;
   languages: string[];        // site languages
+  catalog_language?: string;  // language of titles and attributes in OUR imported catalog (search words must match it)
   age_restricted?: { min_age: number; note: string };
   delivery: DeliveryRule[];
   payment: string[];

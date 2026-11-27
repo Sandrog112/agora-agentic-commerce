@@ -120,7 +120,7 @@ JSON files for now. `store.ts` can be swapped for SQLite later without touching 
 | `get_merchant` | Delivery, payment, age rules, policies, plus catalog size, top categories and the attribute keys you can filter on |
 | `create_checkout` | Groups items by shop, applies delivery rules (including free-delivery thresholds), and returns `status: requires_escalation` and `continue_urls`: the shop's product pages, where the buyer pays |
 
-Names follow the UCP shopping vocabulary. Every tool is marked read-only. Both transports pass the official MCP Inspector.
+Names follow the UCP shopping vocabulary. Every tool is marked read-only. Each merchant records its `catalog_language` (the language of the imported titles). The server instructions list it per shop, so the assistant searches in the catalog's language rather than the buyer's, and an empty search returns a `hint` saying which language to use. Both transports pass the official MCP Inspector.
 
 ### Product cards in the chat (MCP Apps)
 
