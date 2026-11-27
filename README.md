@@ -25,7 +25,7 @@ Merchants so far: **8000 Vintages** (wine, [8000vintages.ge](https://8000vintage
 
 | Path | What |
 |---|---|
-| `src/shop/` | **Public** shop MCP: `tools.ts` (the four buyer tools), `spec.ts` (one shop or all), `http.ts` (HTTP server for Cloud Run), `local.ts` (stdio, for local clients) |
+| `src/shop/` | **Public** shop MCP: `tools.ts` (the four buyer tools), `spec.ts` (one shop or all), `view.ts` (product cards shown in the chat), `http.ts` (HTTP server for Cloud Run), `local.ts` (stdio, for local clients) |
 | `src/admin/` | **Private** admin MCP: `server.ts` (onboarding tools), `analyze.ts` (site analysis and draft recipe) |
 | `src/importer/` | Recipe-driven importer (`recipe.ts`), background jobs (`jobs.ts`), terminal runner (`run.ts`) |
 | `src/catalog/` | The catalog format (`schema.ts`, the contract) and file storage (`store.ts`) |
@@ -84,4 +84,5 @@ Google Cloud Run builds the `Dockerfile` straight from this repo, all in the bro
 - ✅ 8000 Vintages fully imported: 1,442 wines, 100% with price, 92% with grape, 91% with vintage, 972 in stock.
 - ✅ Biblusi: recipe saved, first 200 items imported.
 - ✅ Shop MCP over stdio and HTTP, both passing the official MCP Inspector.
+- ✅ Product cards with photos inside the chat (MCP Apps) for search, product details and checkout.
 - ⬜ Cloud Run service, before/after numbers, Biblusi's full catalog. See [docs/BUILD_PLAN.md](docs/BUILD_PLAN.md).

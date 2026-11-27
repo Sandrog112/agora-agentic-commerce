@@ -44,6 +44,7 @@ function summary(p: Product) {
   return {
     id: p.id, merchant_id: p.merchant_id, title: p.title, ...(p.title_en && p.title_en !== p.title ? { title_en: p.title_en } : {}),
     brand: p.brand, category: p.category, price: p.price, in_stock: p.in_stock, details: key || undefined, url: p.url,
+    image: p.images[0],
   };
 }
 
@@ -72,7 +73,12 @@ export const TOOLS = {
         .filter(x => x.score > 0)
         .sort((x, y) => y.score - x.score || x.p.price.amount - y.p.price.amount)
         .slice(0, Math.min(Number(a.limit) || 10, 30));
-      return { count: hits.length, results: hits.map(x => summary(x.p)) };
+      const shown = new Set(hits.map(x => x.p.merchant_id));
+      return {
+        count: hits.length,
+        results: hits.map(x => summary(x.p)),
+        shops: Object.fromEntries(ctx.merchants.filter(m => shown.has(m.id)).map(m => [m.id, m.name])),
+      };
     },
   },
 
@@ -82,7 +88,7 @@ export const TOOLS = {
     run(ctx: Ctx, a: any) {
       const p = ctx.products.find(x => x.id === a.id);
       if (!p) throw new ToolError("NOT_FOUND", `No product ${a.id}`);
-      return p;
+      return { ...p, merchant_name: ctx.merchants.find(m => m.id === p.merchant_id)?.name };
     },
   },
 
@@ -127,7 +133,7 @@ export const TOOLS = {
         return {
           merchant_id: mid, merchant: m?.name,
           status: "requires_escalation",
-          items: ls.map(l => ({ id: l.p.id, title: l.p.title, quantity: l.qty, unit_price: l.p.price, url: l.p.url })),
+          items: ls.map(l => ({ id: l.p.id, title: l.p.title, quantity: l.qty, unit_price: l.p.price, url: l.p.url, image: l.p.images[0] })),
           subtotal: { amount: subtotal, currency: ls[0].p.price.currency },
           delivery,
           ...(m?.age_restricted ? { age_restricted: m.age_restricted } : {}),

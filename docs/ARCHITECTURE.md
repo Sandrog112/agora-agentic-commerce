@@ -119,7 +119,17 @@ JSON files for now. `store.ts` can be swapped for SQLite later without touching 
 | `get_merchant` | Delivery, payment, age rules, policies, plus catalog size, top categories and the attribute keys you can filter on |
 | `create_checkout` | Groups items by shop, applies delivery rules (including free-delivery thresholds), and returns `status: requires_escalation` and `continue_urls`: the shop's product pages, where the buyer pays |
 
-Names follow the UCP shopping vocabulary. Both transports pass the official MCP Inspector.
+Names follow the UCP shopping vocabulary. Every tool is marked read-only. Both transports pass the official MCP Inspector.
+
+### Product cards in the chat (MCP Apps)
+
+`search_catalog`, `get_product` and `create_checkout` also return `structuredContent` and point at one view, `ui://georgian-shops/products` (`src/shop/view.ts`). Assistants that support MCP Apps render it inside the conversation:
+
+- search results: a grid of photo cards (photo, name, brand, key details, price, stock, "View at <shop>");
+- one product: a detail card with every attribute and "Buy at <shop>";
+- checkout: one summary per shop with thumbnails, subtotal, delivery, age rule and links.
+
+The view loads the official MCP Apps client (`@modelcontextprotocol/ext-apps`, pinned) from unpkg. Its CSP allows only that host and the shops' image hosts, worked out from the catalog. It follows the host's theme and fonts, and links open through the host (`ui/open-link`). Assistants without MCP Apps support get the same data as text.
 
 ## 7. Hosting
 
