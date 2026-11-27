@@ -90,7 +90,7 @@ export const TOOLS = {
   },
 
   show_products: {
-    description: "Show the buyer your final picks as product cards with photos, prices, stock and a link to each shop. Call this ONCE, as the LAST step of your answer, after you've written your explanation: pass your 3–5 best matches, best first. Don't call it for intermediate searches.",
+    description: "Show the buyer your 3–5 best picks as product cards (photo, price, stock, link to the shop). Call it ONCE, when you've chosen, best first; not for intermediate searches. It returns each pick's full details (taste, aroma, colour, how it's made, description…) so that, below the cards, you can write your recommendation: compare the picks, say who each suits, and explain your top pick.",
     inputSchema: { type: "object", required: ["ids"], properties: {
       ids: { type: "array", items: { type: "string" }, minItems: 1, maxItems: 5, description: "product ids from search_catalog, best first (3–5)" },
       heading: { type: "string", description: "short heading for the cards, e.g. 'Dry qvevri Saperavi under 50 ₾'" } } },
@@ -103,8 +103,15 @@ export const TOOLS = {
         picks: true,
         heading: a.heading ? String(a.heading).slice(0, 80) : undefined,
         count: picks.length,
-        results: picks.map(summary),
+        // Card fields for the view, plus everything the shop says, for the written recommendation.
+        results: picks.map(p => ({
+          ...summary(p),
+          attributes: p.attributes,
+          description: p.description ? p.description.slice(0, 400) : undefined,
+          price_read_at: p.source.fetched_at,
+        })),
         shops: Object.fromEntries(ctx.merchants.filter(m => shown.has(m.id)).map(m => [m.id, m.name])),
+        next: "The buyer now sees these as cards above your next words. Write your recommendation below them: compare the picks using the details here (taste, aroma, colour, how it's made, vintage, region, alcohol, price, description), say who each one suits, name your top pick and why, and finish with the delivery cost and how to buy. Don't just repeat what the cards already show.",
       };
     },
   },

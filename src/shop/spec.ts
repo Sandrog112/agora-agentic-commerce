@@ -47,7 +47,8 @@ export function shopSpec(scope?: string): ServerSpec {
     instructions: (shop ? `${shop.name} (${shop.website}): ${shop.sells} ` : "Products from Georgian shops' own websites, in one searchable catalog. ") +
       languages +
       "Research with search_catalog, get_product and get_merchant (delivery and rules); these return text only. " +
-      "When you've decided, write your answer first, then call show_products ONCE with your 3–5 best picks, best first: the buyer sees them as product cards with photos below your text. After that call, add at most one short sentence. " +
+      "When you've chosen, call show_products ONCE with your 3–5 best picks, best first: the buyer sees them as product cards with photos. Keep your text before that call short. " +
+      "After the cards, write a real recommendation, like a knowledgeable shop assistant: compare the picks using their details (taste, aroma, colour, how it's made, vintage, region, alcohol, price, the shop's description), say who each suits, name your top pick and why, and end with the delivery cost and how to buy. " +
       "create_checkout prepares an order and hands the buyer to the shop's own checkout. Nothing is charged by these tools.",
     tools,
     resources: [productView()],
