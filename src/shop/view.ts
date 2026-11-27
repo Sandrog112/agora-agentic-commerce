@@ -6,10 +6,10 @@
 // @modelcontextprotocol/ext-apps package; its CDN and the shops' image hosts are declared
 // in the resource's CSP, so the sandbox lets them load.
 
+import { createHash } from "node:crypto";
 import type { ResourceDef } from "../mcp/rpc.ts";
 import { loadCatalog } from "../catalog/store.ts";
 
-export const VIEW_URI = "ui://georgian-shops/products";
 const APP_CLIENT = "https://unpkg.com/@modelcontextprotocol/ext-apps@1.7.5/dist/src/app-with-deps.js";
 
 const HTML = `<!DOCTYPE html>
@@ -167,6 +167,10 @@ const HTML = `<!DOCTYPE html>
   applyTheme(app.getHostContext());
 </script>
 </body></html>`;
+
+// The address carries a hash of the HTML, so every design change gets a new address and
+// no client can keep showing an old cached copy.
+export const VIEW_URI = `ui://georgian-shops/products-${createHash("sha256").update(HTML).digest("hex").slice(0, 10)}`;
 
 /** The view resource, with a CSP that allows the app client and the shops' image hosts. */
 export function productView(): ResourceDef {
