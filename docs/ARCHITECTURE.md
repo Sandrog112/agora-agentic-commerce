@@ -1,0 +1,140 @@
+# Architecture
+
+```
+ OPERATOR (onboarding assistant)                                        BUYER'S ASSISTANT
+ "make 8000vintages.ge agent-ready"                                     "a dry qvevri Saperavi under 50₾"
+        │                                                                          │
+        ▼                                                                          ▼
+ ┌── Admin MCP (private) ─────┐  writes  ┌── data/ ──────────────┐  reads  ┌── Shop MCP (public) ─┐
+ │ analyze_site   read_page   │ ───────► │ recipes/<id>.json     │ ──────► │ search_catalog       │
+ │ save_merchant  save_recipe │          │ merchants.json        │         │ get_product          │
+ │ test_recipe    start_import│ import ► │ catalog/<id>.json     │         │ get_merchant         │
+ │ import_status  get_connection         │ jobs/<id>.json        │         │ create_checkout ───► shop's own page
+ └────────────────────────────┘          └───────────────────────┘         └──────────────────────┘
+        src/admin + src/importer                src/catalog                       src/shop
+```
+
+The split: **judgment once per shop, code for the volume.** The onboarding assistant decides what a product page is, what the spec labels mean, how the URL words translate and what the delivery rules are. The code then reads thousands of pages the same way, politely.
+
+## Code layout
+
+| Folder | Part | Runs where |
+|---|---|---|
+| `src/shop/` | Shop MCP: the buyer tools (`tools.ts`), one shop or all (`spec.ts`), served locally (`local.ts`) or over HTTP (`http.ts`) | Public: Cloud Run (Dockerfile) |
+| `src/admin/` | Admin MCP: onboarding tools (`server.ts`) and site analysis (`analyze.ts`) | Private: operator's machine |
+| `src/importer/` | Recipe-driven importer (`recipe.ts`), background jobs (`jobs.ts`), terminal runner (`run.ts`) | Private |
+| `src/catalog/` | The catalog format (`schema.ts`) and file storage (`store.ts`) | Both |
+| `src/mcp/` | Shared MCP protocol handling: JSON-RPC (`rpc.ts`), stdio transport (`stdio.ts`) | Both |
+| `src/lib/` | Polite fetcher (`http.ts`), HTML helpers (`extract.ts`), project paths (`paths.ts`) | Both |
+
+The Dockerfile copies only `src/shop`, `src/mcp`, `src/catalog`, `src/lib` and the data the shop server reads.
+
+## 1. Admin MCP: `src/admin/server.ts`
+
+The server's `instructions` give the order:
+
+| Step | Tool | What happens |
+|---|---|---|
+| 1 | `analyze_site(url)` | Reads robots.txt and the sitemap (or the homepage links if there's no sitemap), counts URL shapes, samples ~8 pages, checks each for schema.org Product data and spec label/value pairs, finds policy pages, and lists any crawlers the site blocks. Returns the evidence plus a **draft recipe**. |
+| 2 | `read_page(url)` → `save_merchant` | Reads the delivery, terms and payment pages and saves the shop's facts (`data/merchants.json`). |
+| 3 | `save_recipe` | Saves the corrected draft: merchant id, which URLs are products, English attribute keys, translated category words. Drafts with `TODO` are refused. |
+| 4 | `test_recipe` | Finds all product URLs with the recipe, reads an evenly spread sample, and returns the parsed products, the skips and field coverage. The operator compares a few with the live pages. |
+| 5 | `start_import` → `import_status` | Imports every product page in the background, saving every 25 pages, with progress and an ETA. |
+| 6 | `get_connection` | The hosted URLs and a local MCP client config for that shop's MCP and the all-shops MCP. |
+| – | `list_merchants` | Everything onboarded so far. |
+
+## 2. Recipes: `src/importer/recipe.ts`
+
+One JSON file per website. It describes the site; it isn't code:
+
+```jsonc
+{
+  "merchant_id": "8000vintages",
+  "website": "https://8000vintages.ge",
+  "discovery": {
+    "sitemaps": ["https://8000vintages.ge/sitemap.xml"],   // or "listing": { url_template ("{page}"), link_pattern, max_pages }
+    "include": ["^/(tetri|witeli|qvevri|rose|…)/"],         // regexes on the path
+    "exclude": ["^/(shop-bars|winebar)/"],
+    "drop_prefix_pages": true,                               // a URL that prefixes another is a category page
+    "url_query": "sl=en"                                     // read the English version
+  },
+  "fields": { "title": ["og:title", "jsonld.name"] },
+  "attributes": { "Grape": "grape", "Vintage Year": "vintage", … },   // page label → our key
+  "category": { "base": ["wine"], "exact": { "tetri": "white" }, "prefix": { … }, "suffix": { "mshrali": "dry" } }
+}
+```
+
+When product URLs carry no category (Biblusi: `/products/<id>`), the category comes from the attributes:
+
+```jsonc
+"category": {
+  "base": [],
+  "by_attribute": [{ "attribute": "isbn", "match": "^97[89]", "add": ["books"] }],  // our attribute key, optional regex on its value
+  "fallback": ["other"]                                                             // when nothing else gave a category
+}
+```
+
+`recipeImporter(recipe)` turns a recipe into an `Importer`:
+
+- **discover:** sitemap URLs (indexes are followed) or listing pages → filter → drop category pages → add `url_query`.
+- **parse:**
+  - price, currency, stock, SKU, brand, images and description come from the schema.org Product JSON-LD;
+  - the title follows the recipe's order of preference;
+  - attributes come from the page's label/value pairs (`labelValuePairs` understands `dt/dd`, `th/td` and `…label`/`…value` class pairs), mapped through the recipe;
+  - the category comes from the URL path words, then `by_attribute`, then `fallback`.
+- A page without Product JSON-LD is skipped. Reading such pages without structured data is a roadmap item.
+
+## 3. Fetching: `src/lib/http.ts`
+
+Every request goes through `fetchPage()`:
+
+- obeys robots.txt (rules for `AgentReadyGeorgiaBot`, else `*`);
+- one request per second per host;
+- a 12-hour cache in `.cache/http/`;
+- an honest User-Agent.
+
+All paths are resolved from the project root (`src/lib/paths.ts`), because some MCP clients start servers from `/`.
+
+## 4. Imports: `src/importer/jobs.ts`
+
+`runImport()` is used by both `start_import` and `node src/importer/run.ts`. It writes progress to `data/jobs/<id>.json` and the catalog to `data/catalog/<id>.json` every 25 pages, so a half-finished import is already searchable.
+
+## 5. Catalog: `src/catalog/`
+
+`schema.ts` is the contract.
+
+- **Product:** `id` (`<merchant>:<sku>`), `title`, `brand`, `category`, `price`, `in_stock`, `images`, `attributes`, `description`, `url`, `source {method, fetched_at}`.
+- **Merchant:** delivery rules, payment, age restriction, checkout hand-off, contact, policies.
+
+JSON files for now. `store.ts` can be swapped for SQLite later without touching anything else.
+
+## 6. Shop MCP: `src/shop/`
+
+`--merchant <id>` (or `/m/<id>/mcp` over HTTP) gives **each shop its own MCP**; without it, the server covers **all shops**. It re-reads the catalog on every call.
+
+| Tool | What it does |
+|---|---|
+| `search_catalog` | Text (weighted: title/brand > category/attributes > description), category, price range, in stock, and attribute filters like `{"grape": "saperavi", "vintage": "<=2020"}` |
+| `get_product` | Every field of one product |
+| `get_merchant` | Delivery, payment, age rules, policies, plus catalog size, top categories and the attribute keys you can filter on |
+| `create_checkout` | Groups items by shop, applies delivery rules (including free-delivery thresholds), and returns `status: requires_escalation` and `continue_urls`: the shop's product pages, where the buyer pays |
+
+Names follow the UCP shopping vocabulary. Both transports pass the official MCP Inspector.
+
+## 7. Hosting
+
+`src/shop/http.ts` speaks MCP's Streamable HTTP transport, stateless, with JSON responses:
+
+- `POST /mcp`: all shops;
+- `POST /m/<id>/mcp`: one shop;
+- `GET /health` and `GET /`.
+
+It's deployed to Google Cloud Run from this repo's `Dockerfile`. See `docs/HOSTING.md`.
+
+## 8. Rules we follow
+
+- Public pages only; robots.txt obeyed; slow and cached.
+- No private app APIs without the shop's permission.
+- No payment handling: the buyer pays on the shop's site.
+- Alcohol: `age_restricted` carried into checkout.
+- Never invent data: missing fields stay missing.

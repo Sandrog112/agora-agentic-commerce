@@ -1,0 +1,184 @@
+// A recipe describes ONE website: where its product pages are and how to read them.
+// The onboarding assistant writes it (via the admin MCP's analyze_site → save_recipe), the generic
+// importer below applies it to every page. No site-specific code.
+
+import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
+import { join } from "node:path";
+import { createHash } from "node:crypto";
+import type { Importer } from "./types.ts";
+import { DATA } from "../lib/paths.ts";
+import type { Product } from "../catalog/schema.ts";
+import { fetchPage } from "../lib/http.ts";
+import { jsonLdProducts, firstOffer, inStockFrom, toPrice, metaContent, textLines, labelValuePairs, stripTags, canonicalUrl } from "../lib/extract.ts";
+
+export interface Recipe {
+  merchant_id: string;
+  website: string;                       // origin, e.g. "https://8000vintages.ge"
+  discovery: {
+    sitemaps?: string[];                 // absolute sitemap URLs (sitemap indexes are followed)
+    listing?: { url_template: string; link_pattern: string; max_pages?: number }; // for sites without a sitemap; "{page}" in the template
+    include?: string[];                  // regexes on the URL path; a product page must match one (empty = all)
+    exclude?: string[];                  // regexes on the URL path
+    drop_prefix_pages?: boolean;         // drop URLs that are a prefix of another URL (category pages)
+    url_query?: string;                  // added to each product URL when fetching, e.g. "sl=en"
+  };
+  fields?: { title?: ("og:title" | "jsonld.name" | "h1")[] };
+  attributes?: Record<string, string>;   // label on the page → our key, e.g. { "Vintage Year": "vintage" }
+  category?: {
+    base?: string[];                     // e.g. ["wine"]
+    base_by_first_segment?: Record<string, string[]>; // e.g. { "otherproducts": ["other"] }
+    exact?: Record<string, string>;      // URL segment → category word
+    prefix?: Record<string, string>;     // segment starts with … → word
+    suffix?: Record<string, string>;     // segment ends with … → word
+    // For sites whose product URLs carry no category (e.g. /products/<id>): after the
+    // attributes are read, add words when an attribute (our key) exists and matches.
+    by_attribute?: { attribute: string; match?: string; add: string[] }[]; // e.g. { attribute: "isbn", match: "^97[89]", add: ["books"] }
+    fallback?: string[];                 // used when nothing above gave a category, e.g. ["other"]
+  };
+  currency_default?: string;
+  notes?: string;
+}
+
+const RECIPES = () => join(DATA, "recipes");
+
+export function loadRecipe(id: string): Recipe | null {
+  const f = join(RECIPES(), `${id}.json`);
+  return existsSync(f) ? JSON.parse(readFileSync(f, "utf8")) : null;
+}
+
+export function saveRecipe(r: Recipe) {
+  if (!r.merchant_id || !/^[a-z0-9-]+$/.test(r.merchant_id)) throw new Error("merchant_id must be lowercase letters, digits, dashes");
+  if (!/^https?:\/\//.test(r.website)) throw new Error("website must be an absolute URL");
+  if (!r.discovery?.sitemaps?.length && !r.discovery?.listing) throw new Error("discovery needs sitemaps or listing");
+  for (const rx of [...(r.discovery.include ?? []), ...(r.discovery.exclude ?? []), ...(r.category?.by_attribute ?? []).map(b => b.match ?? "")]) new RegExp(rx); // throws on a bad regex
+  r.website = new URL(r.website).origin;
+  mkdirSync(RECIPES(), { recursive: true });
+  writeFileSync(join(RECIPES(), `${r.merchant_id}.json`), JSON.stringify(r, null, 2));
+}
+
+/** All <loc> URLs from a sitemap or sitemap index (follows up to 50 child sitemaps). */
+export async function sitemapUrls(url: string, depth = 0): Promise<string[]> {
+  const { status, body } = await fetchPage(url, { ttlHours: 24 });
+  if (status !== 200) return [];
+  const locs = [...body.matchAll(/<loc>\s*([^<\s]+)\s*<\/loc>/g)].map(m => m[1].replace(/&amp;/g, "&"));
+  if (/<sitemapindex/i.test(body) && depth < 2) {
+    const nested = await Promise.all(locs.slice(0, 50).map(u => sitemapUrls(u, depth + 1)));
+    return nested.flat();
+  }
+  return locs;
+}
+
+export function categoryFor(recipe: Recipe, url: string): string[] {
+  const c = recipe.category ?? {};
+  const segs = new URL(url).pathname.split("/").filter(Boolean).slice(0, -1);
+  const base = (segs[0] && c.base_by_first_segment?.[segs[0]]) || c.base || [];
+  const out = new Set<string>(base);
+  const byLen = (o?: Record<string, string>) => Object.entries(o ?? {}).sort((a, b) => b[0].length - a[0].length);
+  for (const s of segs) {
+    if (c.exact?.[s]) { out.add(c.exact[s]); continue; }
+    const p = byLen(c.prefix).find(([k]) => s.startsWith(k));
+    const x = byLen(c.suffix).find(([k]) => s.endsWith(k) && s !== k);
+    if (p) out.add(p[1]);
+    if (x) out.add(x[1]);
+  }
+  return [...out];
+}
+
+function withQuery(url: string, q?: string) {
+  if (!q) return url;
+  const u = new URL(url);
+  for (const [k, v] of new URLSearchParams(q)) u.searchParams.set(k, v);
+  return u.toString();
+}
+
+export function recipeImporter(recipe: Recipe): Importer {
+  const d = recipe.discovery;
+  const inc = (d.include ?? []).map(r => new RegExp(r));
+  const exc = (d.exclude ?? []).map(r => new RegExp(r));
+  const wanted = (u: string) => {
+    const path = new URL(u).pathname;
+    return (!inc.length || inc.some(r => r.test(path))) && !exc.some(r => r.test(path));
+  };
+
+  return {
+    merchantId: recipe.merchant_id,
+
+    async discover(limit) {
+      let urls: string[] = [];
+      for (const s of d.sitemaps ?? []) urls.push(...await sitemapUrls(s));
+      if (d.listing) {
+        const rx = new RegExp(d.listing.link_pattern, "g");
+        for (let page = 1; page <= (d.listing.max_pages ?? 200) && urls.length < limit; page++) {
+          const { status, body } = await fetchPage(d.listing.url_template.replace("{page}", String(page)), { ttlHours: 24 });
+          if (status !== 200) break;
+          const before = urls.length;
+          for (const m of body.matchAll(rx)) urls.push(new URL(m[1] ?? m[0], recipe.website).toString());
+          urls = [...new Set(urls)];
+          if (urls.length === before) break;
+        }
+      }
+      urls = [...new Set(urls.map(u => { const x = new URL(u); x.search = ""; x.hash = ""; return x.toString(); }))]
+        .filter(u => u.startsWith(recipe.website) && wanted(u));
+      if (d.drop_prefix_pages) {
+        const sorted = [...urls].sort();
+        const isPrefix = new Set<string>();
+        for (let i = 0; i < sorted.length - 1; i++) if (sorted[i + 1].startsWith(sorted[i].endsWith("/") ? sorted[i] : sorted[i] + "/")) isPrefix.add(sorted[i]);
+        urls = urls.filter(u => !isPrefix.has(u));
+      }
+      return urls.slice(0, limit).map(u => withQuery(u, d.url_query));
+    },
+
+    parse(url, html, fetchedAt) {
+      const ld = jsonLdProducts(html)[0];
+      if (!ld) return null;
+      const offer = firstOffer(ld);
+      const price = toPrice(offer.price ?? offer.lowPrice);
+      if (price === null) return null;
+
+      const og = metaContent(html, "og:title");
+      const siteName = metaContent(html, "og:site_name");
+      const h1 = (html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/i) || [])[1];
+      const sources: Record<string, string | undefined> = {
+        "og:title": og && og !== siteName ? og : undefined, "jsonld.name": ld.name ? String(ld.name) : undefined, h1: h1 ? stripTags(h1) : undefined,
+      };
+      const title = (recipe.fields?.title ?? ["jsonld.name", "og:title", "h1"]).map(k => sources[k]).find(Boolean) ?? String(ld.name);
+
+      const attributes: Record<string, string> = {};
+      const pairs = labelValuePairs(html);
+      if (recipe.attributes && Object.keys(recipe.attributes).length) {
+        const lines = textLines(html);
+        for (const [label, key] of Object.entries(recipe.attributes)) {
+          const v = pairs.find(([l]) => l === label)?.[1] ?? (() => { const i = lines.indexOf(label); return i >= 0 ? lines[i + 1] : undefined; })();
+          if (v && !(v in recipe.attributes)) attributes[key] = v;
+        }
+      } else {
+        for (const [l, v] of pairs.slice(0, 20)) attributes[l.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "_")] = v;
+      }
+
+      const page = String(offer.url || canonicalUrl(html) || url.split("?")[0]);
+      const category = new Set(categoryFor(recipe, page));
+      for (const b of recipe.category?.by_attribute ?? []) {
+        const v = attributes[b.attribute];
+        if (v !== undefined && (!b.match || new RegExp(b.match).test(v))) b.add.forEach(w => category.add(w));
+      }
+      if (!category.size) (recipe.category?.fallback ?? []).forEach(w => category.add(w));
+      const sku = String(ld.sku ?? ld.productID ?? ld.mpn ?? createHash("sha1").update(page).digest("hex").slice(0, 12));
+      const brand = typeof ld.brand === "string" ? ld.brand : ld.brand?.name ?? (typeof ld.manufacturer === "string" ? ld.manufacturer : ld.manufacturer?.name);
+      return {
+        id: `${recipe.merchant_id}:${sku}`,
+        merchant_id: recipe.merchant_id,
+        source_id: sku,
+        url: new URL(page, recipe.website).toString(),
+        title,
+        brand: brand || undefined,
+        category: [...category],
+        price: { amount: price, currency: (offer.priceCurrency || recipe.currency_default || "GEL") as Product["price"]["currency"] },
+        in_stock: inStockFrom(offer.availability),
+        images: [].concat(ld.image ?? []).map((i: any) => (typeof i === "string" ? i : i?.url)).filter(Boolean),
+        attributes,
+        description: ld.description ? stripTags(String(ld.description)).slice(0, 600) || undefined : undefined,
+        source: { method: "jsonld+html", fetched_at: fetchedAt },
+      } satisfies Product;
+    },
+  };
+}

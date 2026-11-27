@@ -1,0 +1,57 @@
+// The one catalog format every merchant is converted into.
+// Importers produce Products; the MCP server only ever reads this format.
+
+export interface Product {
+  id: string;                 // "<merchant_id>:<source_id>", stable across imports
+  merchant_id: string;
+  source_id: string;          // the shop's own product id / SKU
+  url: string;                // canonical product page on the shop's site (checkout hand-off)
+  title: string;              // as the shop shows it (may be Georgian)
+  title_en?: string;          // English title when the shop has one, or a translation (mark source)
+  brand?: string;             // winery, publisher, label…
+  category: string[];         // normalized, English, general → specific: ["wine", "red", "dry"]
+  price: { amount: number; currency: "GEL" | "USD" | "EUR" };
+  in_stock: boolean | null;   // null = the shop doesn't say
+  images: string[];
+  attributes: Record<string, string>; // grape, region, vintage, volume_ml, abv | isbn, publisher, year, pages, cover, language…
+  description?: string;       // plain text, short
+  source: {
+    method: "jsonld+html" | "inferred";
+    fetched_at: string;       // ISO time the page was read
+  };
+}
+
+export interface DeliveryRule {
+  area: string;               // "Tbilisi", "Regions of Georgia", …
+  price_gel: number | null;   // null = depends; see note
+  free_over_gel?: number;
+  eta: string;                // "1–2 hours", "3–4 working days"
+  note?: string;
+}
+
+export interface Merchant {
+  id: string;
+  name: string;
+  name_ka?: string;
+  website: string;
+  sells: string;              // one line, for the agent
+  city: string;
+  languages: string[];        // site languages
+  age_restricted?: { min_age: number; note: string };
+  delivery: DeliveryRule[];
+  payment: string[];
+  checkout: {
+    kind: "product_page";     // the buyer finishes on the shop's own page
+    cart_url?: string;
+    note?: string;
+  };
+  contact?: { phone?: string; address?: string[] };
+  policies?: Record<string, string>; // url per policy
+}
+
+export interface CatalogFile {
+  merchant_id: string;
+  imported_at: string;
+  stats: { discovered: number; imported: number; skipped: number; errors: number };
+  products: Product[];
+}

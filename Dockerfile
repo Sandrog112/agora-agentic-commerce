@@ -1,0 +1,15 @@
+# Public shop MCP only: the buyer-side tools, served over HTTP (e.g. on Google Cloud Run).
+# Copies just what that server needs. The admin/onboarding tools and the importer stay out.
+# The catalog in data/ is baked in: re-import, push, and Cloud Run rebuilds.
+FROM node:24-slim
+WORKDIR /app
+COPY package.json ./
+COPY src/shop ./src/shop
+COPY src/mcp ./src/mcp
+COPY src/catalog ./src/catalog
+COPY src/lib ./src/lib
+COPY data/merchants.json ./data/merchants.json
+COPY data/catalog ./data/catalog
+ENV PORT=8080 NODE_ENV=production
+EXPOSE 8080
+CMD ["node", "src/shop/http.ts"]

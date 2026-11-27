@@ -1,0 +1,111 @@
+[
+  {
+    "id": "8000vintages",
+    "name": "8000 Vintages",
+    "name_ka": "8000 მოსავალი",
+    "website": "https://8000vintages.ge",
+    "sells": "Georgian wine shop and wine bar: about 1,900 wines (white, red, rosé, qvevri/amber, sparkling, family cellars), gift boxes and accessories.",
+    "city": "Tbilisi (also Batumi; a separate Berlin store ships in Europe)",
+    "languages": [
+      "Georgian",
+      "English"
+    ],
+    "age_restricted": {
+      "min_age": 18,
+      "note": "Alcohol. The shop asks buyers to confirm they are 18 or older. Never buy for a minor."
+    },
+    "delivery": [
+      {
+        "area": "Tbilisi",
+        "price_gel": 4.9,
+        "free_over_gel": 250,
+        "eta": "1–2 hours",
+        "note": "Orders after 23:45 are delivered the next day."
+      },
+      {
+        "area": "Regions of Georgia",
+        "price_gel": null,
+        "eta": "3–4 working days",
+        "note": "By bottle count: 1–6 = 15 GEL, 7–12 = 30, 13–18 = 45, 19–24 = 60, 25–30 = 75, 31+ = 90."
+      },
+      {
+        "area": "Europe",
+        "price_gel": null,
+        "eta": "see the Berlin store",
+        "note": "Ships from the separate Berlin store: https://8000vintages.ge/de/delivery-terms-berlin/"
+      }
+    ],
+    "payment": [
+      "Online on the shop's checkout (to confirm: card types)"
+    ],
+    "checkout": {
+      "kind": "product_page",
+      "cart_url": "https://8000vintages.ge/checkout-cart/",
+      "note": "Add to cart happens on the product page (a POST form), so the buyer is sent to the product page. To check: whether a link can pre-fill the cart."
+    },
+    "contact": {
+      "address": [
+        "S. Tsintsadze 26, Tbilisi, 0160",
+        "I. Abashidze 60, Tbilisi, 0162"
+      ]
+    },
+    "policies": {
+      "delivery": "https://8000vintages.ge/delivery/?sl=en",
+      "terms": "https://8000vintages.ge/terms-and-conditions/?sl=en",
+      "faq": "https://8000vintages.ge/faq/?sl=en",
+      "privacy": "https://8000vintages.ge/privacy/?sl=en"
+    }
+  },
+  {
+    "id": "biblusi",
+    "name": "Biblusi",
+    "name_ka": "ბიბლუსი",
+    "website": "https://biblusi.ge",
+    "sells": "Georgian bookstore chain: about 21,000 books, mostly in Georgian, plus English-language titles (e.g. Bloomsbury).",
+    "city": "Tbilisi (head office), with stores across Georgia: Batumi, Kutaisi, Rustavi, Zugdidi, Gori, Telavi and more",
+    "languages": [
+      "Georgian"
+    ],
+    "delivery": [
+      {
+        "area": "Tbilisi",
+        "price_gel": 6,
+        "eta": "3–4 working days",
+        "note": "Price and time as shown on product pages (Nov 2026). The terms page still says 5 GEL and up to 5 working days after the order is processed."
+      },
+      {
+        "area": "Regions of Georgia",
+        "price_gel": 8,
+        "eta": "4–5 working days",
+        "note": "Price and time as shown on product pages (Nov 2026). The terms page still says 7 GEL and up to 7 working days, up to 10 in bad weather."
+      },
+      {
+        "area": "Express (area to confirm)",
+        "price_gel": null,
+        "eta": "45 minutes",
+        "note": "Product pages offer delivery in 45 minutes; the fee depends on the address."
+      }
+    ],
+    "payment": [
+      "Bank card on the shop's own online checkout (terms: the buyer enters bank details and pays on the site)",
+      "Installments: product pages offer 'buy in installments' (lender and conditions to confirm)"
+    ],
+    "checkout": {
+      "kind": "product_page",
+      "cart_url": "https://biblusi.ge/basket",
+      "note": "Add to basket is done by the site's app, so the buyer is sent to the product page."
+    },
+    "contact": {
+      "phone": "+995 32 248 68 44",
+      "address": [
+        "Iosebidze St. 49, Saburtalo, Tbilisi (head office; info@biblusi.ge)"
+      ]
+    },
+    "policies": {
+      "terms": "https://biblusi.ge/terms",
+      "returns": "https://biblusi.ge/return",
+      "stores": "https://biblusi.ge/contact",
+      "about": "https://biblusi.ge/about"
+    }
+  }
+]

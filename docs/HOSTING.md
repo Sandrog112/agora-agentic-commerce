@@ -1,0 +1,66 @@
+# Publishing the shop MCP
+
+`src/shop/http.ts` serves the **buyer-side** tools (`search_catalog`, `get_product`, `get_merchant`, `create_checkout`) over MCP's Streamable HTTP transport:
+
+| URL | Serves |
+|---|---|
+| `https://<host>/mcp` | all shops |
+| `https://<host>/m/8000vintages/mcp` | one shop |
+| `https://<host>/health` | status and catalog sizes |
+| `https://<host>/` | a page with connect instructions |
+
+It's read-only and stateless, with no dependencies. The admin tools are **not** part of it: they write data and fetch arbitrary websites, so they stay on the operator's machine.
+
+The `Dockerfile` copies only the shop server (`src/shop`, `src/mcp`, `src/catalog`, `src/lib`) and the data it reads (`data/merchants.json`, `data/catalog/`).
+
+Test it locally:
+
+```bash
+PORT=8787 node src/shop/http.ts
+```
+
+```bash
+npx @modelcontextprotocol/inspector --cli http://localhost:8787/mcp --transport http --method tools/list
+```
+
+## Google Cloud Run, from this GitHub repo (browser only)
+
+1. **Google Cloud:** at console.cloud.google.com, create a project and attach billing.
+2. **Cloud Run → Create service** (some screens say **Deploy container**):
+   - **Continuously deploy from a repository** → **Set up with Cloud Build** → connect GitHub → pick `agent-ready-georgia`, branch `main`;
+   - **Build type: Dockerfile**, path `/Dockerfile` → Save;
+   - **Service name** `agent-ready-georgia`, **Region** `us-central1`;
+   - **Authentication: Allow public access** (unauthenticated invocations);
+   - leave the container port at 8080 → **Create**.
+3. Wait for the build (a few minutes). Open `https://<service-url>/health`: it should list the shops with product counts.
+4. In any assistant that supports custom MCP connectors, add `https://<service-url>/mcp` (all shops) or `https://<service-url>/m/<merchant>/mcp` (one shop).
+
+**Updating the catalog:** re-import on the operator's machine, commit `data/catalog/`, push. Cloud Run rebuilds by itself.
+
+**For the demo:** in the service's settings, set **Minimum instances = 1** so the first request isn't a cold start. That costs a few dollars a month; set it back to 0 afterwards.
+
+The console's wording changes from time to time; the steps stay the same.
+
+## Other hosts
+
+The same `Dockerfile` runs on Render, Railway or Fly. Free tiers usually sleep when idle, and the first request after a sleep can take up to a minute.
+
+## Quick test from a laptop (a tunnel)
+
+```bash
+PORT=8787 node src/shop/http.ts
+```
+
+In a second terminal:
+
+```bash
+cloudflared tunnel --url http://localhost:8787
+```
+
+Use the printed `https://<random>.trycloudflare.com/mcp`. The laptop must stay on, and the address changes each time.
+
+## Later
+
+- Daily refresh on the server (a scheduled import writing to a persistent disk) instead of redeploying.
+- The admin tools over HTTP, behind a login.
+- Listing in the MCP registry and in assistants' connector directories.
