@@ -115,6 +115,7 @@ JSON files for now. `store.ts` can be swapped for SQLite later without touching 
 | Tool | What it does |
 |---|---|
 | `search_catalog` | Text (weighted: title/brand > category/attributes > description), category, price range, in stock, and attribute filters like `{"grape": "saperavi", "vintage": "<=2020"}` |
+| `show_products` | The final 3–5 picks, shown as product cards below the answer |
 | `get_product` | Every field of one product |
 | `get_merchant` | Delivery, payment, age rules, policies, plus catalog size, top categories and the attribute keys you can filter on |
 | `create_checkout` | Groups items by shop, applies delivery rules (including free-delivery thresholds), and returns `status: requires_escalation` and `continue_urls`: the shop's product pages, where the buyer pays |
@@ -123,13 +124,9 @@ Names follow the UCP shopping vocabulary. Every tool is marked read-only. Both t
 
 ### Product cards in the chat (MCP Apps)
 
-`search_catalog`, `get_product` and `create_checkout` also return `structuredContent` and point at one view, `ui://georgian-shops/products` (`src/shop/view.ts`). Assistants that support MCP Apps render it inside the conversation:
+Research tools (`search_catalog`, `get_product`, `get_merchant`) return text only. When the assistant has decided, it writes its answer and then calls **`show_products`** once with its **3–5 best picks**, best first. The buyer sees them as product cards **below** the answer: photo, name, key details, price, stock, a "Top pick" label on the first, and "View in shop". `create_checkout` shows a per-shop summary with thumbnails, subtotal, delivery, the age rule and links.
 
-- search results: a grid of photo cards (photo, name, brand, key details, price, stock, "View at <shop>");
-- one product: a detail card with every attribute and "Buy at <shop>";
-- checkout: one summary per shop with thumbnails, subtotal, delivery, age rule and links.
-
-The view loads the official MCP Apps client (`@modelcontextprotocol/ext-apps`, pinned) from unpkg. Its CSP allows only that host and the shops' image hosts, worked out from the catalog. It follows the host's theme and fonts, and links open through the host (`ui/open-link`). Assistants without MCP Apps support get the same data as text.
+Both point at one view, `ui://georgian-shops/products` (`src/shop/view.ts`), and return `structuredContent`. The view loads the official MCP Apps client (`@modelcontextprotocol/ext-apps`, pinned) from unpkg. Its CSP allows only that host and the shops' image hosts, worked out from the catalog. The photo box has a fixed height so whole bottles and covers fit in every browser. The view follows the host's theme and fonts, opens links through the host (`ui/open-link`), and reports its height after each render. Assistants without MCP Apps support get the same data as text.
 
 ## 7. Hosting
 

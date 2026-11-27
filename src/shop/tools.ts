@@ -50,7 +50,7 @@ function summary(p: Product) {
 
 export const TOOLS = {
   search_catalog: {
-    description: "Search products from Georgian shops' own websites (wine, books, more over time). Prices are what the shop's site showed at the time in `fetched_at`. Titles may be in Georgian: for Georgian shops, also try Georgian keywords.",
+    description: "Search products from Georgian shops' own websites (wine, books, more over time). Returns text for you to compare; to show the buyer cards, call show_products with your final picks. Prices are what the shop's site showed at the time in `fetched_at`. Titles may be in Georgian: for Georgian shops, also try Georgian keywords.",
     inputSchema: { type: "object", properties: {
       query: { type: "string", description: "free text, e.g. 'saperavi qvevri', 'children science', an ISBN" },
       merchant_id: { type: "string", description: "limit to one shop, e.g. 8000vintages, biblusi" },
@@ -77,6 +77,26 @@ export const TOOLS = {
       return {
         count: hits.length,
         results: hits.map(x => summary(x.p)),
+        shops: Object.fromEntries(ctx.merchants.filter(m => shown.has(m.id)).map(m => [m.id, m.name])),
+      };
+    },
+  },
+
+  show_products: {
+    description: "Show the buyer your final picks as product cards with photos, prices, stock and a link to each shop. Call this ONCE, as the LAST step of your answer, after you've written your explanation: pass your 3–5 best matches, best first. Don't call it for intermediate searches.",
+    inputSchema: { type: "object", required: ["ids"], properties: {
+      ids: { type: "array", items: { type: "string" }, minItems: 1, maxItems: 5, description: "product ids from search_catalog, best first (3–5)" },
+      heading: { type: "string", description: "short heading for the cards, e.g. 'Dry qvevri Saperavi under 50 ₾'" } } },
+    run(ctx: Ctx, a: any) {
+      const ids: string[] = (Array.isArray(a.ids) ? a.ids : [a.ids]).filter(Boolean).slice(0, 5);
+      const picks = ids.map(id => ctx.products.find(p => p.id === id)).filter((p): p is Product => !!p);
+      if (!picks.length) throw new ToolError("NOT_FOUND", "None of those ids are in the catalog. Use ids returned by search_catalog.");
+      const shown = new Set(picks.map(p => p.merchant_id));
+      return {
+        picks: true,
+        heading: a.heading ? String(a.heading).slice(0, 80) : undefined,
+        count: picks.length,
+        results: picks.map(summary),
         shops: Object.fromEntries(ctx.merchants.filter(m => shown.has(m.id)).map(m => [m.id, m.name])),
       };
     },

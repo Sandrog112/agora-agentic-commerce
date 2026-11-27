@@ -28,10 +28,13 @@ const HTML = `<!DOCTYPE html>
   html, body { margin: 0; background: transparent; color: var(--fg); font: 14px/1.4 var(--font-sans, system-ui, -apple-system, "Segoe UI", sans-serif); }
   #root { padding: 4px 2px 8px; }
   .head { color: var(--muted); font-size: 12px; margin: 0 2px 8px; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 10px; }
-  .card { background: var(--tint); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; }
-  .pic { aspect-ratio: 4 / 5; background: #fff; display: grid; place-items: center; }
-  .pic img { width: 100%; height: 100%; object-fit: contain; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 10px; }
+  .card { position: relative; min-width: 0; background: var(--tint); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; }
+  /* Fixed-height photo box: the whole bottle or cover always fits, in every browser. */
+  .pic { height: 170px; padding: 8px; background: #fff; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+  .pic img { display: block; max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; }
+  .detail .pic { height: 260px; }
+  .top { position: absolute; top: 8px; left: 8px; font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: var(--color-background-inverse, #1a1a1a); color: var(--color-text-inverse, #fff); }
   .body { padding: 8px 10px 10px; display: flex; flex-direction: column; gap: 4px; flex: 1; }
   .title { font-weight: 600; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
   .meta { color: var(--muted); font-size: 12px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
@@ -73,14 +76,15 @@ const HTML = `<!DOCTYPE html>
     const shops = d.shops || {};
     const names = [...new Set(d.results.map((r) => shops[r.merchant_id] || r.merchant_id))];
     root.replaceChildren(
-      el("div", { className: "head", textContent: d.count + " product" + (d.count === 1 ? "" : "s") + " · " + names.join(", ") }),
-      el("div", { className: "grid" }, ...d.results.map((r) => el("div", { className: "card" },
+      el("div", { className: "head", textContent: (d.heading || (d.picks ? "Top picks" : d.count + " product" + (d.count === 1 ? "" : "s"))) + " · " + names.join(", ") }),
+      el("div", { className: "grid" }, ...d.results.map((r, i) => el("div", { className: "card" },
+        d.picks && i === 0 && d.results.length > 1 ? el("span", { className: "top", textContent: "Top pick" }) : null,
         el("div", { className: "pic" }, img(r.image, r.title)),
         el("div", { className: "body" },
           el("div", { className: "title", textContent: r.title, title: r.title }),
           el("div", { className: "meta", textContent: [r.brand, short(r.details)].filter(Boolean).join(" · ") }),
           el("div", { className: "row" }, el("span", { className: "price", textContent: money(r.price) }), badge(r.in_stock)),
-          el("button", { className: "buy", textContent: "View at " + (shops[r.merchant_id] || "the shop"), onclick: () => open(r.url) }),
+          el("button", { className: "buy", textContent: "View in shop", title: "Open on " + (shops[r.merchant_id] || "the shop's site"), onclick: () => open(r.url) }),
         ),
       ))),
     );
