@@ -1,4 +1,4 @@
-import { ArrowRight, ChartColumn, Check, Radar, RefreshCw, Store } from "lucide-react";
+import { ArrowRight, Check, Radar, Store } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ChatScreen } from "@/components/chat/ChatScreen";
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   description: t.meta.merchants.description,
 };
 
-const benefitIcons = [Radar, ChartColumn, Store, RefreshCw];
+const benefitIcons = [Radar, Store];
 
 /** Merchants. Leads to one action: book a call (the form at #book). */
 export default function MerchantsPage() {

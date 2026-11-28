@@ -4,7 +4,7 @@ import type { Product, StockStatus } from "@/content/types";
 import { fmt, t } from "@/i18n";
 import { cn } from "@/lib/cn";
 import { formatPrice } from "@/lib/format";
-import { ProductArt } from "./ProductArt";
+import { ProductImage } from "./ProductImage";
 
 export function StockLabel({ status, quantity }: { status: StockStatus; quantity?: number }) {
   const text =
@@ -64,17 +64,8 @@ export function ProductCard({ product, size = "md", interactive = false, showSho
         className,
       )}
     >
-      <div className="relative aspect-[4/3] border-b border-line">
-        {product.imageSrc ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img
-            src={product.imageSrc}
-            alt={product.imageAlt ?? fmt(t.product.imageAlt, { name: product.name })}
-            className="h-full w-full object-cover"
-          />
-        ) : (
-          <ProductArt shape={product.art.shape} variant={product.art.variant} />
-        )}
+      <div className="relative aspect-[4/3] overflow-hidden border-b border-line">
+        <ProductImage product={product} />
         {product.badge && (
           <span
             className={cn(

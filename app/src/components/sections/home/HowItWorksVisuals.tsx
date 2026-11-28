@@ -4,8 +4,10 @@ import { Lock, MousePointer2 } from "lucide-react";
 import { motion, useInView, useReducedMotion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { AgoraGlyph } from "@/components/chat/ChatParts";
-import { ProductArt } from "@/components/product/ProductArt";
-import { getProduct, getShop, shops } from "@/content/shops";
+import { ProductImage } from "@/components/product/ProductImage";
+import { ShopLogo } from "@/components/product/ShopLogo";
+import { howItWorksProductId } from "@/content/scenarios";
+import { diagramShopIds, getProduct, getShop } from "@/content/shops";
 import { fmt, t } from "@/i18n";
 import { cn } from "@/lib/cn";
 import { formatPrice } from "@/lib/format";
@@ -54,7 +56,7 @@ export function AskVisual() {
 
 export function SearchVisual() {
   const { ref, ms } = useInViewClock(3500);
-  const nodes = shops.slice(0, 6);
+  const nodes = diagramShopIds.map(getShop);
   const positions = [
     [16, 26],
     [50, 14],
@@ -88,12 +90,13 @@ export function SearchVisual() {
         <span
           key={s.id}
           className={cn(
-            "absolute flex -translate-x-1/2 -translate-y-1/2 items-center rounded-full border px-2 py-0.5 text-[10px] whitespace-nowrap transition-all duration-500",
+            "absolute flex -translate-x-1/2 -translate-y-1/2 items-center gap-1.5 rounded-full border py-0.5 pr-2 pl-0.5 text-[10px] whitespace-nowrap transition-all duration-500",
             lit(i) ? "border-accent-line bg-surface text-fg" : "border-line bg-bg text-fg-subtle",
           )}
           style={{ left: `${positions[i][0]}%`, top: `${positions[i][1]}%` }}
         >
-          {s.name.split(" ")[0]}
+          <ShopLogo shop={s} className="size-5 rounded-full border-0" />
+          {s.shortName ?? s.name}
         </span>
       ))}
       <span className="absolute top-1/2 left-1/2 flex size-12 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-[14px] border border-line-strong bg-surface shadow-card">
@@ -108,7 +111,7 @@ export function SearchVisual() {
 
 export function BuyVisual() {
   const { ref, ms } = useInViewClock(3500);
-  const product = getProduct("fh-ridge-shell");
+  const product = getProduct(howItWorksProductId);
   const shop = getShop(product.shopId);
   const hover = ms > 1100;
   const press = ms > 1900;
@@ -126,7 +129,7 @@ export function BuyVisual() {
       </div>
       <div className="flex flex-1 items-center gap-3 p-3.5">
         <div className="size-20 shrink-0 overflow-hidden rounded-[10px] border border-line">
-          <ProductArt shape={product.art.shape} variant={product.art.variant} />
+          <ProductImage product={product} />
         </div>
         <div className="min-w-0 flex-1">
           <p className="truncate text-[12px] font-normal text-fg">{product.name}</p>

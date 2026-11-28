@@ -1,31 +1,37 @@
 /**
- * SAMPLE DATA — the merchant page: onboarding demo, "inside the assistant" chat and
- * the visibility report mock-up. All numbers are invented.
+ * The merchant page: onboarding demo, "inside the assistant" chat and the visibility
+ * report mock-up.
+ *
+ * The onboarding demo and the chat use 8000 Vintages, the first shop Agora onboarded:
+ * one pasted link, 1,442 wines imported. The report numbers are SAMPLE DATA (the report
+ * itself isn't built yet).
  */
 import type { ChatMessage } from "./types";
 
 /** Shop used for the onboarding animation and the in-assistant example. */
 export const merchantDemo = {
-  shopId: "fernhollow",
-  url: "fernhollow.example",
-  importedProducts: 2317,
+  shopId: "8000vintages",
+  url: "8000vintages.ge",
+  importedProducts: 1442,
   nextRefreshHours: 6,
+  /** The two products shown in the merchant hero's chat window. */
+  heroPickIds: ["8000vintages-4860115440018", "8000vintages-4860112290234"],
 };
 
 /** The conversation shown in "Your shop, the way buyers see it". */
 export const merchantChat: { prompt: string; messages: ChatMessage[] } = {
-  prompt: "I need a light daypack and a flask for weekend hikes, under $120 for both.",
+  prompt: "Two bottles for dinner tonight, one red and one amber, under 100 ₾ together.",
   messages: [
-    { kind: "tool", label: "Searched Agora", detail: "6 shops · 12 matches" },
-    { kind: "products", productIds: ["fh-daypack", "fh-flask"] },
+    { kind: "tool", label: "Searched Agora", detail: "5 wine shops searched" },
+    { kind: "products", productIds: ["8000vintages-4868403010028", "8000vintages-3001037"] },
     {
       kind: "assistant",
-      text: "Fernhollow Outfitters has both in stock: the Cairn 22L Daypack ($74.00) and the Summit Insulated Flask ($32.00), $106.00 together. Each one links to its page on Fernhollow's site.",
+      text: "8000 Vintages has both in stock: Binekhi Mtsvane Qvevri 2014 (63 ₾), an aged amber wine that's ready to drink, and Kvareli Winery Saperavi 2018 (26.35 ₾), a dry red. Together 89.35 ₾, delivered in Tbilisi in 1–2 hours for 4.90 ₾. Each one links to its page on 8000vintages.ge.",
     },
   ],
 };
 
-/** Visibility report mock-up. PLACEHOLDER numbers. */
+/** Visibility report mock-up. SAMPLE numbers: the report isn't built yet. */
 export const sampleReport = {
   stats: [
     { id: "shown", label: "Shown in answers", value: 12480, change: 18 },
@@ -36,9 +42,9 @@ export const sampleReport = {
   /** Times shown per week, oldest first. */
   weekly: [820, 1040, 980, 1310, 1420, 1690, 1880, 2140],
   topProducts: [
-    { productId: "fh-ridge-shell", shown: 2410, clicks: 412 },
-    { productId: "fh-trail-runner", shown: 1980, clicks: 301 },
-    { productId: "fh-daypack", shown: 1460, clicks: 233 },
+    { productId: "8000vintages-3001037", shown: 2410, clicks: 412 },
+    { productId: "8000vintages-4868403010028", shown: 1980, clicks: 301 },
+    { productId: "8000vintages-4860115440018", shown: 1460, clicks: 233 },
   ],
   byAssistant: [
     { name: "Claude", share: 41 },

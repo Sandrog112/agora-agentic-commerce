@@ -5,8 +5,9 @@ import type { Assistant } from "@/content/types";
 import { t } from "@/i18n";
 import { cn } from "@/lib/cn";
 
-/** Monogram (or official logo, if `logoSrc` is set) for an assistant. */
+/** The assistant's official logo, when a `logoSrc` file is set. Nothing otherwise. */
 export function AgentIcon({ assistant, className }: { assistant: Assistant; className?: string }) {
+  if (!assistant.logoSrc) return null;
   return (
     <span
       aria-hidden
@@ -15,12 +16,8 @@ export function AgentIcon({ assistant, className }: { assistant: Assistant; clas
         className,
       )}
     >
-      {assistant.logoSrc ? (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img src={assistant.logoSrc} alt="" className="size-5 object-contain" />
-      ) : (
-        assistant.monogram
-      )}
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={assistant.logoSrc} alt="" className="size-5 object-contain" />
     </span>
   );
 }

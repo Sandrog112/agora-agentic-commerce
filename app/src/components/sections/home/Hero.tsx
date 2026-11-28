@@ -1,10 +1,8 @@
 import { ArrowRight } from "lucide-react";
-import { AgentIcon } from "@/components/assistants/AgentTile";
 import { AnimatedChat } from "@/components/chat/AnimatedChat";
 import { ButtonLink } from "@/components/ui/Button";
 import { Eyebrow } from "@/components/ui/Section";
 import { Reveal } from "@/components/ui/Reveal";
-import { assistants } from "@/content/assistants";
 import { t } from "@/i18n";
 
 export function Hero() {
@@ -43,17 +41,6 @@ export function Hero() {
             <ButtonLink href="#how-it-works" size="lg" variant="secondary">
               {t.home.hero.secondary}
             </ButtonLink>
-          </Reveal>
-          <Reveal delay={0.26} className="mt-12">
-            <p className="type-caption text-fg-subtle">{t.home.hero.worksWith}</p>
-            <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-2.5">
-              {assistants.map((a) => (
-                <li key={a.id} className="type-body flex items-center gap-2 text-fg-muted">
-                  <AgentIcon assistant={a} className="size-6 rounded-[7px] text-[10px]" />
-                  {a.name}
-                </li>
-              ))}
-            </ul>
           </Reveal>
         </div>
 

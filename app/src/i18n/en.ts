@@ -9,14 +9,14 @@ export const en = {
   meta: {
     siteName: "Agora",
     home: {
-      title: "Agora · Shop with your AI assistant",
+      title: "Agora · Agent-ready commerce",
       description:
-        "Agora connects AI assistants to real shops. Ask for what you want, get real products with exact prices and stock, and buy on the shop's own site.",
+        "Agora makes shops discoverable and orderable by AI assistants. Ask for what you want, get real products with exact prices, stock and delivery times, and order straight from the shop.",
     },
     merchants: {
       title: "For merchants · Agora",
       description:
-        "Put your products inside Claude, ChatGPT, Gemini and other AI assistants, with no changes to your website.",
+        "Make your shop agent-ready. Agora reads the website you already have and makes every product searchable and orderable from AI assistants, with no changes to your site.",
     },
     pricing: {
       title: "Pricing · Agora",
@@ -63,7 +63,7 @@ export const en = {
   },
 
   footer: {
-    tagline: "Agora connects shops to AI assistants. Shoppers find real products and buy on the shop's own site.",
+    tagline: "Agora is the layer between merchants and AI agents. It makes any shop discoverable and orderable by assistants, without changing how the shop sells.",
     columns: { shoppers: "Shoppers", merchants: "Merchants", legal: "Legal" },
     links: {
       how: "How it works",
@@ -80,7 +80,7 @@ export const en = {
       terms: "Terms",
     },
     copyright: "© {year} {name}.",
-    sampleNote: "Shops and products shown on this site are fictional samples.",
+    sampleNote: "Shop names, logos, products, prices and photos belong to the shops shown and come from their own websites.",
   },
 
   product: {
@@ -90,7 +90,7 @@ export const en = {
     outOfStock: "Out of stock",
     was: "Was {price}",
     soldBy: "Sold by {shop}",
-    imageAlt: "Illustration of {name}",
+    imageAlt: "Photo of {name}",
   },
 
   chat: {
@@ -104,20 +104,54 @@ export const en = {
     toolFailed: "Failed",
     searchedAgora: "Searched Agora",
     screenshotOf: "Screenshot: {label}",
+    real: {
+      reply: "Reply…",
+      panelSource: "Agora · show_products",
+      cards: "Cards",
+      compare: "Compare",
+      seeAll: "See all {count} →",
+      topPick: "Top pick",
+      addToBasket: "Add to basket",
+    },
   },
 
   home: {
     hero: {
-      eyebrow: "For people who shop with AI",
+      eyebrow: "Agent-ready commerce",
       title: "Ask your assistant.",
-      titleMuted: "Get real products.",
-      lead: "Agora connects Claude, ChatGPT, Gemini and other AI assistants to real shops. You get products with exact prices and live stock, then buy on the shop's own site. Free for shoppers.",
+      titleMuted: "Buy from real shops.",
+      lead: "Agora connects your AI assistant to real shops. Ask for what you want and get real products with exact prices, stock and delivery times, then order straight from the shop. Free for shoppers.",
       primary: "Connect your assistant",
       secondary: "See how it works",
       worksWith: "Works with",
       demoLabel: "Animated example: an assistant uses Agora to find products",
     },
-    marquee: { label: "Sample shops on Agora" },
+    marquee: { label: "Shops on Agora" },
+    why: {
+      eyebrow: "Why Agora",
+      title: "Most shops are invisible to AI agents.",
+      lead: "Agents are starting to find and buy products for people through new open protocols, but most merchants don't support any of them. Their catalogs live on their own websites, shop platforms, Instagram posts and WhatsApp chats, and their payments aren't connected to agent checkout. So when someone asks an assistant to buy something, these shops simply don't come up.",
+      answer:
+        "Agora is the layer between merchants and AI agents. It makes any shop discoverable, orderable and payable by agents, without the shop changing how it sells.",
+      pillars: [
+        {
+          title: "Discoverable",
+          body: "Shops' catalogs become searchable by any assistant, through the open MCP standard.",
+          badge: "",
+        },
+        {
+          title: "Orderable",
+          body: "Assistants can fill a basket and hand the buyer to the shop's own checkout.",
+          badge: "",
+        },
+        {
+          title: "Payable",
+          body: "The buyer approves in their own bank app; the money goes straight to the shop.",
+          badge: "In pilot",
+        },
+      ],
+      note: "Live today with shops' own websites. Instagram and WhatsApp catalogs are next.",
+    },
     how: {
       eyebrow: "How it works",
       title: "Three steps. No new app.",
@@ -129,15 +163,15 @@ export const en = {
         },
         {
           title: "It searches Agora's shops",
-          body: "Your assistant searches catalogs from real shops and gets exact prices and live stock back, not guesses.",
+          body: "Agora searches every shop at once and answers from each shop's own data, not guesses.",
         },
         {
-          title: "You buy on the shop's site",
-          body: "Pick a product and follow the link to the shop's own page. You check out there. Agora never touches payment.",
+          title: "You order from the shop",
+          body: "Fill a basket in the chat. Agora checks price and stock live on the shop's site, works out delivery, then hands you to the shop's own checkout or a ready-written WhatsApp order.",
         },
       ],
       visual: {
-        prompt: "A rain jacket, size M, under $150",
+        prompt: "Lilies for tonight, under 120 ₾",
         searching: "Searching shops",
         shopsFound: "{count} shops",
         checkout: "Checkout",
@@ -145,15 +179,21 @@ export const en = {
       },
     },
     compare: {
-      eyebrow: "Without Agora vs with Agora",
-      title: "Same question. A different answer.",
-      lead: "On its own, an assistant browses, hedges and guesses at prices. With Agora it answers from the shop's own catalog.",
+      eyebrow: "Without vs with Agora",
+      title: "From a few search results to every shop.",
+      lead: "Same question, same assistant. On its own it reads the top search results and writes you a long answer. With Agora it comes back in seconds, ready to order.",
       tabsLabel: "Example questions",
-      without: "Assistant alone",
-      with: "Assistant + Agora",
-      withoutSub: "Browsing the web",
-      withSub: "Searching Agora",
-      metricsTitle: "In this example",
+      without: "Without Agora",
+      with: "With Agora",
+      withoutSub: "Searches the web, reads the top results",
+      withSub: "Searches every shop on Agora at once",
+      withoutVerdict: "Partial answer",
+      withVerdict: "Ready to buy",
+      resultTitle: "What you get",
+      shopsChecked: "Shops it reached",
+      shopsOf: "{n} of {total}",
+      textOnly: "Just text. No product cards, no basket, no checkout.",
+      metricsTitle: "Measured in our test",
       metricsNote: "Metric values are placeholders until the before/after test is run.",
       withoutShort: "Without",
       withShort: "With",
@@ -167,6 +207,8 @@ export const en = {
       stepsFor: "Set up {name}",
       step: "Step {n}",
       stepOf: "Step {n} of {total}",
+      quickTitle: "Quickest way",
+      quickManual: "Or add it by hand",
       checkTitle: "Check it worked",
       checkLead: "Paste this into a new chat:",
       expect: "What you should see",
@@ -188,26 +230,35 @@ export const en = {
     },
     shops: {
       eyebrow: "Shops you can search",
-      title: "Real catalogs, refreshed every day.",
-      lead: "A few of the shops on Agora. Select one to preview its products.",
+      title: "Whole catalogs, not a shortlist.",
+      lead: "Each shop's catalog, imported from its own website. You see a few products per shop here; your assistant searches all of them.",
+      stats: { products: "products to search", shops: "shops", question: "question to search them all" },
       listLabel: "Shops",
       products: "{count} products",
       updated: "Updated {time}",
       from: "From {shop}",
       askAbout: "Ask about this shop",
-      sampleNote: "Sample shops and products, for illustration.",
+      fieldsLabel: "Show shops for",
+      fields: { wine: "Wine", flowers: "Flowers", books: "Books" },
+      fieldProducts: "{count} products",
+      shopTotal: "products from this shop",
+      aFew: "A few of them",
+      more: "+{count}",
+      moreBody: "more from {shop}. Your assistant searches every one.",
+      visit: "Visit {domain}",
     },
     try: {
       eyebrow: "Try asking",
       title: "Ask the way you'd ask a friend.",
-      lead: "Copy a prompt or open it straight in your assistant. Connect Agora first so it can search the shops.",
+      lead: "Copy a prompt or open it straight in your assistant.",
+      tip: "If your assistant searches the web instead, start your message with “Use Agora to…”.",
       copyPrompt: "Copy prompt",
       openIn: "Open in {name}",
     },
     faq: { eyebrow: "FAQ", title: "Questions, answered." },
     final: {
       title: "Your assistant is ready to shop.",
-      lead: "Connect Agora in about a minute. It's free.",
+      lead: "Connect it once, then just ask.",
       primary: "Connect your assistant",
       secondary: "Own a shop? Get listed",
     },
@@ -216,8 +267,8 @@ export const en = {
   merchants: {
     hero: {
       eyebrow: "For merchants",
-      title: "Your products, inside every AI assistant.",
-      lead: "Shoppers now ask AI assistants what to buy. Agora turns your existing website into a catalog any assistant can search, with no changes to your site. Buyers still check out with you.",
+      title: "Make your shop agent-ready.",
+      lead: "People have started asking AI assistants to find and buy things for them, but most shops are invisible to those agents. Agora reads the website you already have and makes every product searchable and orderable from any assistant.",
       primary: "Book a call",
       secondary: "See pricing",
       points: ["No changes to your site", "Buyers check out with you", "We never handle payments"],
@@ -238,10 +289,10 @@ export const en = {
         { title: "Paste your link", body: "Send us your shop's address. That's the whole integration." },
         {
           title: "We import your catalog",
-          body: "Agora reads your product pages: names, prices, stock, images and details.",
+          body: "Agora studies your site, tests how to read it against your live pages, then imports every product: name, price, stock, photos and details such as grape, vintage or ISBN. If your page doesn't show it, we leave it out.",
         },
-        { title: "You're live", body: "Your products can be found from every assistant connected to Agora." },
-        { title: "It refreshes daily", body: "Price and stock changes on your site flow through automatically." },
+        { title: "You're live", body: "Your products can be found from every assistant connected to Agora, and you get your own connector link to share." },
+        { title: "Always checked", body: "Before every order, Agora checks price and stock live on your site, so buyers never order what you can't sell." },
       ],
       mock: {
         urlLabel: "Your shop's URL",
@@ -249,6 +300,7 @@ export const en = {
         importing: "Importing",
         products: "products",
         liveIn: "Live in assistants",
+        yourLink: "Your own connector link",
         nextRefresh: "Next refresh in {hours} h",
         lastRefresh: "Last refresh: today",
       },
@@ -259,7 +311,7 @@ export const en = {
       lead: "When someone asks, your products appear with your prices, your stock and a link to your product page.",
       callouts: [
         { title: "Exact prices", body: "Read from your site, never estimated." },
-        { title: "Live stock", body: "Shoppers see what you can actually sell." },
+        { title: "Your delivery terms", body: "Cost and arrival time, worked out for the buyer's address." },
         { title: "Your checkout", body: "Every card links to your own product page." },
       ],
     },
@@ -270,17 +322,12 @@ export const en = {
       items: [
         {
           title: "Be found where people ask",
-          body: "Your products show up in answers in Claude, ChatGPT, Gemini and more.",
+          body: "Your products show up in assistants' answers, wherever people ask.",
         },
         {
-          title: "Reports that show what works",
-          body: "See how often your products were shown and clicked, and which searches led there.",
+          title: "Orders the way you take them",
+          body: "Buyers land on your own checkout, or send you a WhatsApp message with the order, address and card text already written.",
         },
-        {
-          title: "Your site, your checkout",
-          body: "Buyers land on your product page. You keep the customer and the sale.",
-        },
-        { title: "Nothing to maintain", body: "No feeds, plugins or code. Agora keeps your catalog in sync." },
       ],
       report: {
         title: "Visibility report",
@@ -337,7 +384,7 @@ export const en = {
     faq: { eyebrow: "FAQ", title: "Merchant questions." },
     final: {
       title: "Be the shop assistants recommend.",
-      lead: "Paste your link. We'll do the rest.",
+      lead: "Send us your shop's link to get started.",
       primary: "Book a call",
       secondary: "See pricing",
     },

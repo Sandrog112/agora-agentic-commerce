@@ -4,8 +4,6 @@ import { Link2 } from "lucide-react";
 import { useState } from "react";
 import { AgentTile } from "@/components/assistants/AgentTile";
 import { StepGuide } from "@/components/assistants/StepGuide";
-import { SupportTable } from "@/components/assistants/SupportTable";
-import { PlaceholderBadge } from "@/components/ui/Badge";
 import { CopyButton } from "@/components/ui/CopyButton";
 import { Reveal } from "@/components/ui/Reveal";
 import { Section, SectionHeader } from "@/components/ui/Section";
@@ -30,7 +28,6 @@ export function ConnectAssistant() {
           <p className="mb-2 flex items-center gap-2 text-[12px] font-normal text-fg-muted">
             <Link2 aria-hidden className="size-3.5" />
             <span id="connector-url-label">{t.home.connect.connectorUrl}</span>
-            <PlaceholderBadge />
           </p>
           <div className="flex items-center gap-2 rounded-[14px] border border-line-strong bg-surface p-1.5 pl-3.5">
             <code aria-labelledby="connector-url-label" className="min-w-0 flex-1 truncate font-mono text-[13px] text-fg">
@@ -71,9 +68,6 @@ export function ConnectAssistant() {
         <StepGuide key={assistant.id} assistant={assistant} />
       </div>
 
-      <Reveal className="mt-2.5">
-        <SupportTable assistants={assistants} />
-      </Reveal>
     </Section>
   );
 }

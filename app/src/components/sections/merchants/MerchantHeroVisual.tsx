@@ -4,7 +4,7 @@ import { Check, Lock } from "lucide-react";
 import { animate, motion, useInView, useReducedMotion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { AgoraGlyph, ChatFrame, ToolRow } from "@/components/chat/ChatParts";
-import { ProductArt } from "@/components/product/ProductArt";
+import { ProductImage } from "@/components/product/ProductImage";
 import { ProductCard } from "@/components/product/ProductCard";
 import { merchantDemo } from "@/content/merchants";
 import { getProducts, getShop, products } from "@/content/shops";
@@ -32,8 +32,8 @@ export function useCountUp(to: number, duration = 1.6) {
 
 export function MerchantHeroVisual() {
   const shop = getShop(merchantDemo.shopId);
-  const catalog = products.filter((p) => p.shopId === shop.id).slice(0, 6);
-  const picks = getProducts(["fh-ridge-shell", "fh-trail-runner"]);
+  const catalog = products.filter((p) => p.shopId === shop.id).slice(0, 3);
+  const picks = getProducts(merchantDemo.heroPickIds);
   const { ref, value } = useCountUp(merchantDemo.importedProducts);
   const v = t.merchants.hero.visual;
 
@@ -61,8 +61,8 @@ export function MerchantHeroVisual() {
         <div className="grid grid-cols-3 gap-2 p-3">
           {catalog.map((p) => (
             <div key={p.id} className="overflow-hidden rounded-[10px] border border-line">
-              <div className="aspect-[4/3]">
-                <ProductArt shape={p.art.shape} variant={p.art.variant} />
+              <div className="aspect-[4/3] overflow-hidden">
+                <ProductImage product={p} />
               </div>
               <div className="space-y-1 p-1.5">
                 <span className="block h-1.5 w-4/5 rounded-full bg-fg-subtle/25" />

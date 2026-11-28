@@ -4,11 +4,14 @@ import { Check, RefreshCw } from "lucide-react";
 import { motion, useInView, useReducedMotion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { Reveal } from "@/components/ui/Reveal";
-import { assistants } from "@/content/assistants";
+import { CONNECTOR_URL } from "@/content/site";
 import { merchantDemo } from "@/content/merchants";
 import { fmt, t } from "@/i18n";
 import { cn } from "@/lib/cn";
 import { formatNumber } from "@/lib/format";
+
+/** The shop's own connector link (the server serves each shop at /m/<id>/mcp). */
+const shopConnectorUrl = CONNECTOR_URL.replace(/\/mcp$/, `/m/${merchantDemo.shopId}/mcp`);
 
 /** Shared clock: starts when the onboarding row scrolls into view. */
 function useRowClock(end = 7000) {
@@ -96,24 +99,15 @@ function LiveMock({ ms }: { ms: number }) {
         <span className={cn("size-1.5 rounded-full", ms > 4000 ? "animate-pulse-dot bg-accent" : "bg-fg-subtle/40")} />
         {t.merchants.onboarding.mock.liveIn}
       </span>
-      <div className="grid grid-cols-6 gap-1.5">
-        {assistants.map((a, i) => {
-          const on = ms > 3900 + i * 160;
-          return (
-            <span
-              key={a.id}
-              title={a.name}
-              className={cn(
-                "flex aspect-square items-center justify-center rounded-[8px] border text-[10px] transition-all duration-300",
-                on ? "border-accent-line bg-accent-soft text-fg" : "border-line text-fg-subtle",
-              )}
-            >
-              {a.monogram}
-            </span>
-          );
-        })}
-      </div>
-      <p className="text-[11px] text-fg-subtle">{assistants.map((a) => a.name).join(" · ")}</p>
+      <p className="text-[11px] text-fg-subtle">{t.merchants.onboarding.mock.yourLink}</p>
+      <p
+        className={cn(
+          "truncate rounded-[8px] border px-2.5 py-2 font-mono text-[11px] transition-colors duration-500",
+          ms > 3900 ? "border-accent-line bg-accent-soft text-fg" : "border-line text-fg-subtle",
+        )}
+      >
+        {shopConnectorUrl}
+      </p>
     </div>
   );
 }

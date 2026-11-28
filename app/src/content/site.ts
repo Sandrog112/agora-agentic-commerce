@@ -3,13 +3,30 @@
  */
 
 /**
- * PLACEHOLDER — the URL shoppers paste into their assistant.
- * Defined once: setup steps, copy buttons and config snippets all use it.
+ * The URL shoppers paste into their assistant: the live all-shops MCP on Cloud Run.
+ * Defined once: setup steps, copy buttons, install links and config snippets all use it.
  */
-export const CONNECTOR_URL = "https://example.com/mcp";
+export const CONNECTOR_URL = "https://agent-ready-georgia-360309906000.europe-west1.run.app/mcp";
 
 /** Name used in assistant setup ("Name it Agora"). */
 export const CONNECTOR_NAME = "Agora";
+
+/**
+ * Install links that open the assistant's "Add custom connector" box with Agora's name and
+ * URL already filled in. The visitor still checks it and clicks Add; nothing is added silently.
+ * Format: https://claude.com/docs/connectors/building/directory-vs-custom (checked 2026-11-28).
+ * `org` is the same box on the Team/Enterprise admin page, for owners adding it for everyone.
+ */
+const ADD_CONNECTOR_QUERY = new URLSearchParams({
+  modal: "add-custom-connector",
+  connectorName: CONNECTOR_NAME,
+  connectorUrl: CONNECTOR_URL,
+}).toString();
+
+export const INSTALL_LINKS = {
+  claude: `https://claude.ai/customize/connectors?${ADD_CONNECTOR_QUERY}`,
+  claudeOrg: `https://claude.ai/admin-settings/connectors?${ADD_CONNECTOR_QUERY}`,
+} as const;
 
 export const SITE = {
   name: "Agora",

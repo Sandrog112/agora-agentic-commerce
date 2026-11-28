@@ -55,17 +55,32 @@ export type Product = {
   /** Real product image. When set it replaces the generated artwork. */
   imageSrc?: string;
   imageAlt?: string;
+  /**
+   * How the photo fills the card. "cover" (default) crops to fill; "contain" shows the
+   * whole photo on white, which suits bottles and book covers.
+   */
+  imageFit?: "cover" | "contain";
   /** Small label on the card, e.g. "Top pick". */
   badge?: string;
 };
 
+/** The fields Agora's shops are grouped by on the site. */
+export type ShopField = "wine" | "flowers" | "books";
+
 export type Shop = {
   id: string;
   name: string;
+  /** Shorter name for tight spots (the "How it works" diagram). Defaults to `name`. */
+  shortName?: string;
   domain: string;
+  field: ShopField;
   category: string;
+  /** The shop's own logo in /public/shops/, shown on a white tile. */
+  logoSrc?: string;
   description: string;
   productCount: number;
+  /** What the catalog holds, counted from the import (largest first, 3–5 items). */
+  breakdown?: { label: string; count: number }[];
   /** ISO timestamp of the last catalog refresh. */
   lastUpdated: string;
   currency: Currency;
@@ -92,6 +107,34 @@ export type ChatSide = {
   screenshot?: Screenshot;
 };
 
+/**
+ * One line in an assistant's activity list ("Searched the web  <query>").
+ * `thought` lines are the assistant's own words, shown without a label.
+ */
+export type ActivityStep = { label?: string; detail: string; link?: boolean; thought?: boolean };
+
+/** The product card panel an assistant shows after its answer (Agora's show_products). */
+export type ProductPanel = {
+  title: string;
+  subtitle: string;
+  /** All matches, for "See all N". */
+  total: number;
+  picks: { productId: string; reason: string }[];
+  /** Follow-up suggestions under the cards. */
+  chips?: string[];
+};
+
+/**
+ * A realistic chat transcript: the activity list, the answer, and (with Agora) the card panel.
+ * `answer` is plain text: blank lines split paragraphs, lines starting "- " are bullets,
+ * and **double asterisks** make bold.
+ */
+export type Transcript = {
+  activity: { summary: string; steps: ActivityStep[] };
+  answer: string;
+  panel?: ProductPanel;
+};
+
 export type Metric = {
   id: string;
   label: string;
@@ -101,13 +144,23 @@ export type Metric = {
   placeholder: boolean;
 };
 
+/** One row of the side-by-side result: what the buyer gets without and with Agora. */
+export type Outcome = { id: string; label: string; without: string; with: string };
+
 export type Scenario = {
   id: string;
   tabLabel: string;
-  /** What the person asked (shown on both sides). */
+  /** What the person asked (shown once, above both sides). */
   prompt: string;
-  without: ChatSide;
-  with: ChatSide;
+  /** Title of the chat, shown in the window's top bar. */
+  chatTitle: string;
+  without: Transcript;
+  with: Transcript;
+  /** Shops the web search reached (the top results). Agora reaches every shop. */
+  webShopIds: string[];
+  /** The plain-language result, row by row. Every "with" value must come from the shop data. */
+  outcomes: Outcome[];
+  /** Measured numbers from the before/after test. Shown only once `placeholder` is false. */
   metrics: Metric[];
 };
 
@@ -175,6 +228,18 @@ export type Assistant = {
   monogram: string;
   /** Optional logo file in /public/assistants/ (respect each brand's guidelines). */
   logoSrc?: string;
+  /**
+   * Optional one-click install: a link that opens the assistant with Agora already filled in.
+   * Shown above the steps, which stay as the by-hand fallback.
+   */
+  quickAdd?: {
+    href: string;
+    label: string;
+    /** What happens after the click, in one line. */
+    note: string;
+    /** Same link for organization owners (Team/Enterprise). */
+    org?: { href: string; label: string };
+  };
   steps: SetupStep[];
   verify: { prompt: string; expect: string };
 };

@@ -8,6 +8,7 @@ import { HowItWorks } from "@/components/sections/home/HowItWorks";
 import { ShopMarquee } from "@/components/sections/home/ShopMarquee";
 import { ShopsSection } from "@/components/sections/home/ShopsSection";
 import { TryAsking } from "@/components/sections/home/TryAsking";
+import { WhyAgora } from "@/components/sections/home/WhyAgora";
 import { Reveal } from "@/components/ui/Reveal";
 import { Section, SectionHeader } from "@/components/ui/Section";
 import { shopperFaqs } from "@/content/faqs";
@@ -24,6 +25,7 @@ export default function HomePage() {
     <>
       <Hero />
       <ShopMarquee />
+      <WhyAgora />
       <HowItWorks />
       <Comparison />
       <ConnectAssistant />

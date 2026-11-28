@@ -1,133 +1,258 @@
 /**
- * SAMPLE DATA — the animated hero chat and the "Without Agora vs With Agora" tabs.
+ * The animated hero chat and the "Without Agora vs With Agora" tabs.
  *
- * Product cards reference product ids from ./shops.ts.
+ * The "with Agora" side uses real products from ./shops.ts, with the prices, details and
+ * delivery terms the shops publish (data/merchants.json in the main repo). Match counts
+ * come from the imported catalogs. The "without" side illustrates an assistant that only
+ * browses the web: it reads the top search results (one shop, `webShopIds`), answers in
+ * plain text, can't confirm stock or delivery, and leaves the buying to you.
  *
- * Swapping in real screenshots: add `screenshot: { src, alt, width, height }` to a
- * scenario's `without` or `with` side (files go in /public/screens/). The mocked
- * chat for that side is then replaced by the image.
+ * Each side is a realistic transcript: the activity list (what the assistant did), the
+ * answer, and on the Agora side the product card panel. Keep them short.
  *
- * Metrics: every value is a PLACEHOLDER until you run the before/after test
- * (time, products found, wrong facts, reached a buy link). Set `placeholder: false`
- * once a value is measured.
+ * `outcomes` is the row-by-row summary under the two chats. Keep it to what the chats say.
+ *
+ * Metrics: PLACEHOLDERS until the before/after test in docs/DEMO.md is run (time,
+ * products found, wrong facts, reached a buy link). They stay hidden on the page until
+ * at least one has `placeholder: false`.
  */
 import type { HeroConversation, Scenario } from "./types";
 
 export const heroConversations: HeroConversation[] = [
   {
-    id: "jacket",
-    prompt: "Find me a waterproof running jacket in size M, under $150, in stock.",
-    searchingLabel: "Searching 6 shops on Agora",
-    resultLabel: "18 matches · 3 fit your size and budget",
-    productIds: ["fh-ridge-shell", "fh-tempo-shell", "fh-storm-shell"],
+    id: "dinner-gift",
+    prompt: "An amber wine and a bouquet for dinner at a friend's tonight, about 170 ₾ in total.",
+    searchingLabel: "Searching 13 shops on Agora",
+    resultLabel: "wine and flowers from 2 shops",
+    productIds: ["8000vintages-4868403010028", "flowerstore-690faa298380ae5f767b35f5", "flowerstore-1bddc4eb5750e4138350b00d"],
     reply:
-      "All three are in stock in size M. The Ridge Shell is the most waterproof and $26 off today; the Tempo is the lightest if you mostly run in drizzle.",
+      "Binekhi Mtsvane Qvevri 2014 (63 ₾, 8000 Vintages) is an aged amber wine that's ready to drink, and FlowerStore.ge's lily bouquet “Aroma” is 100 ₾: 163 ₾ together, and both can arrive tonight. Add chocolate strawberries (65 ₾) from the same florist if you want to go all out.",
   },
   {
-    id: "coffee-gift",
-    prompt: "A gift for a coffee lover, under $60. Something they'll use every day.",
-    searchingLabel: "Searching 6 shops on Agora",
-    resultLabel: "11 matches across 2 shops",
-    productIds: ["kh-pour-over", "kh-mugs", "fh-flask"],
+    id: "party-drinks",
+    prompt: "Drinks for a party tonight: two amber wines and a sparkling, under 120 ₾, delivered within the hour.",
+    searchingLabel: "Searching 13 shops on Agora",
+    resultLabel: "all three from Alcozon",
+    productIds: ["alcozon-8524444762266", "alcozon-15495144439962", "alcozon-9151349981338"],
     reply:
-      "The Pour-Over Coffee Set is the strongest pick at $48.00. If you can stretch a little, add the speckled mugs to make it a set.",
+      "Alcozon can bring all three in 15–60 minutes: Tchotiashvili Rcheuli Qvevri Rkatsiteli 2017 (42 ₾) and Vine Ponto Mtsvane 2022 (35 ₾), both dry amber wines, plus Corvezzo Prosecco Rosé (35 ₾). 112 ₾ together, with 5 ₾ delivery.",
+  },
+  {
+    id: "tulips",
+    prompt: "Tulips delivered in Tbilisi today, up to 100 ₾.",
+    searchingLabel: "Searching 13 shops on Agora",
+    resultLabel: "3 bouquets from Monta&Go",
+    productIds: ["montago-33738bcd0637", "montago-6b0fe6018481", "montago-ef705b9fdeaa"],
+    reply:
+      "Monta&Go has three: bouquet #37 of tulips (90 ₾), #40 with roses, tulips and gerberas (100 ₾), and a small bouquet of 3 tulips (30 ₾). They deliver daily until 01:00 for 10–20 ₾; order 2–3 hours ahead.",
+  },
+  {
+    id: "georgian-books",
+    prompt: "Three books in Georgian as a gift, under 25 ₾ each.",
+    searchingLabel: "Searching 13 shops on Agora",
+    resultLabel: "from 2 bookshops",
+    productIds: ["sulakauri-64995", "sulakauri-110189", "biblusi-28129"],
+    reply:
+      "Three good picks in Georgian: Orwell's Animal Farm (15.90 ₾) and Jemal Karchkhadze's Antonio and David (16.90 ₾) from Sulakauri, and Andersen's fairy tales in hardcover (24.90 ₾) from Biblusi.",
+  },
+  {
+    id: "everyday-wines",
+    prompt: "Two everyday Georgian wines under 20 ₾, a red and a white.",
+    searchingLabel: "Searching 13 shops on Agora",
+    resultLabel: "from 3 wine shops",
+    productIds: ["8000vintages-4860112290234", "wineland-10190", "winedelivery-f5947aaa38b8"],
+    reply:
+      "For red, Winery of the Future Saperavi 2021 (18.70 ₾, 8000 Vintages) is dry and made the classic way. For white, Rtvelisi Rkatsiteli 2025 (12.49 ₾, Wineland) is dry and the cheapest here. Kiskisi Kindzmarauli (19 ₾, WineDelivery.ge) is another red to try.",
+  },
+  {
+    id: "birthday-gift",
+    prompt: "A birthday bouquet that comes with a gift, under 150 ₾, for tomorrow.",
+    searchingLabel: "Searching 13 shops on Agora",
+    resultLabel: "from 3 florists",
+    productIds: ["lilat-wp-18823", "songflowers-15754", "flowerstore-0a5aefe1f6c4150488e98778"],
+    reply:
+      "Three that come with a gift: Dutch tulips with a teddy bear (125 ₾, Lilat Flowers), Ruby, red roses with chocolates and sweets (110 ₾, Songflowers), and roses with chocolate strawberries (140 ₾, FlowerStore.ge). All three can be booked for tomorrow.",
   },
 ];
 
 export const scenarios: Scenario[] = [
   {
-    id: "book",
-    tabLabel: "A specific book",
-    prompt: "Find the hardcover of The Salt Cartographer by Ines Varga, under $30, that I can buy today.",
-    without: {
-      messages: [
-        { kind: "tool", label: "Searched the web", detail: "6 results · 4 pages opened" },
-        { kind: "tool", label: "Opened a bookshop page", detail: "Price didn't load", state: "failed" },
-        {
-          kind: "assistant",
-          hedge: true,
-          text: "I found a few listings for The Salt Cartographer, but I couldn't confirm a current price. It seems to sell for roughly $18–$35 depending on the edition. One listing mentions a hardcover, but it may be the paperback. I'd suggest checking a bookseller's site to confirm price and stock.",
-        },
-      ],
-    },
-    with: {
-      messages: [
-        { kind: "tool", label: "Searched Agora", detail: "6 shops · 2 matches" },
-        { kind: "products", productIds: ["qm-salt-hardcover", "qm-salt-paperback"] },
-        {
-          kind: "assistant",
-          text: "Quillmark Books has the hardcover first printing for $26.00, with 4 left. The paperback is $14.99 if you'd rather save. Both open on Quillmark's own site to buy.",
-        },
-      ],
-    },
-    metrics: [
-      { id: "time", label: "Time to answer", without: "2 min 40 s", with: "12 s", placeholder: true },
-      { id: "found", label: "Matching products found", without: "0 confirmed", with: "2", placeholder: true },
-      { id: "wrong", label: "Wrong facts", without: "2", with: "0", placeholder: true },
-      { id: "buy", label: "Reached a buy link", without: "No", with: "Yes", placeholder: true },
-    ],
-  },
-  {
     id: "wine",
     tabLabel: "A bottle of wine",
-    prompt: "A dry red under $30 to go with roast lamb on Saturday. It has to be in stock.",
+    chatTitle: "Dry qvevri Saperavi in Tbilisi",
+    prompt: "Find me a dry Saperavi made in qvevri, under 50 lari, that can be delivered in Tbilisi today.",
     without: {
-      messages: [
-        { kind: "tool", label: "Searched the web", detail: "8 results · 5 pages opened" },
-        { kind: "tool", label: "Opened 3 shop pages", detail: "Stock not shown", state: "failed" },
-        {
-          kind: "assistant",
-          hedge: true,
-          text: "A Garnacha or a Syrah would pair well with lamb. Bottles like these usually cost somewhere between $15 and $40, but I can't see live stock or confirm current prices. You could check a wine shop's website or call ahead.",
-        },
-      ],
+      activity: {
+        summary: "Read 2 pages, searched the web",
+        steps: [
+          { thought: true, detail: "I'll search Tbilisi wine shops for a qvevri Saperavi that fits." },
+          { label: "Searched the web", detail: "qvevri Saperavi dry buy online Tbilisi delivery" },
+          { label: "Searched the web", detail: "საფერავი ქვევრი მიწოდება თბილისი ფასი" },
+          { label: "Read 8000vintages.ge", detail: "https://8000vintages.ge/witeli/witelimshrali/kvarlis-marani-saperavi-2018/", link: true },
+          { thought: true, detail: "Checking whether it can be delivered today." },
+        ],
+      },
+      answer:
+        "My best pick is **Kvareli Winery Saperavi 2018, around 26 GEL, from 8000 Vintages.** The page lists it as a dry red qvevri wine. I couldn't see whether it's in stock right now or whether it can still arrive today, so check the site before you plan around it.\n\n**What I couldn't check:**\n- Other shops: I only read the top search results.\n- Stock and same-day delivery.\n\nTo buy it, go to 8000vintages.ge, add it to the cart and check out there.",
     },
     with: {
-      messages: [
-        { kind: "tool", label: "Searched Agora", detail: "6 shops · 9 matches" },
-        { kind: "products", productIds: ["av-ridge-red", "av-old-vine"] },
-        {
-          kind: "assistant",
-          text: "Two dry reds under $30, both in stock at Ambervale Cellars. The Kestrel Ridge Reserve ($24.00) is the safer pairing with lamb; the Old Vine Garnacha ($28.50) is richer, but only 3 are left.",
-        },
-      ],
+      activity: {
+        summary: "Searched Agora, checked 3 shops",
+        steps: [
+          { thought: true, detail: "I'll search the shops on Agora for a dry qvevri Saperavi under 50 ₾ and check same-day delivery." },
+          { label: "Searched Agora", detail: "saperavi qvevri dry" },
+          { label: "Used Agora: Shop delivery and terms", detail: "8000vintages" },
+          { label: "Used Agora: Shop delivery and terms", detail: "orbeliani" },
+          { label: "Used Agora: Shop delivery and terms", detail: "winedelivery" },
+        ],
+      },
+      answer:
+        "Three fit, and all of them can reach you in Tbilisi today.\n\n**My top pick: Kvareli Winery Saperavi 2018, 26.35 ₾ (8000 Vintages).** A dry red made in qvevri in Kakheti, delivered in 1–2 hours for 4.90 ₾.\n\n**Also good: Saperavi Qvevri 2022, 32.90 ₾ (Wine Store Orbeliani).** Ripe blackberry and cherry, full-bodied. Same-day delivery if you order before 23:00.",
+      panel: {
+        title: "Dry qvevri Saperavi under 50 ₾, delivered today",
+        subtitle: "8000 Vintages, Wine Store Orbeliani, WineDelivery.ge · 84 matches in all",
+        total: 84,
+        picks: [
+          { productId: "8000vintages-3001037", reason: "Top pick: best value" },
+          { productId: "orbeliani-40453", reason: "Same day, order by 23:00" },
+          { productId: "winedelivery-656160767a50", reason: "24/7 delivery backup" },
+        ],
+        chips: ["Compare the top two", "Something cheaper"],
+      },
     },
+    webShopIds: ["8000vintages"],
+    outcomes: [
+      { id: "speed", label: "Speed", without: "Minutes, page by page", with: "Seconds, one search" },
+      { id: "choice", label: "Choice", without: "1 bottle from 1 shop", with: "84 matches from 4 wine shops, the best 3 picked" },
+      { id: "price", label: "Price and stock", without: "Price from the page, stock unknown", with: "Exact prices, in stock now" },
+      { id: "delivery", label: "Delivery today", without: "Not checked", with: "Yes, in 1–2 hours for 4.90 ₾" },
+      { id: "buy", label: "Buying", without: "Go to the shop's site and order yourself", with: "Basket and checkout right in the chat" },
+    ],
     metrics: [
       { id: "time", label: "Time to answer", without: "3 min 05 s", with: "15 s", placeholder: true },
-      { id: "found", label: "Matching products found", without: "0 confirmed", with: "9", placeholder: true },
+      { id: "found", label: "Matching products found", without: "0 confirmed", with: "84", placeholder: true },
       { id: "wrong", label: "Wrong facts", without: "3", with: "0", placeholder: true },
       { id: "buy", label: "Reached a buy link", without: "No", with: "Yes", placeholder: true },
     ],
   },
   {
-    id: "gift",
-    tabLabel: "A gift from two shops",
-    prompt: "A space-themed gift for a 10-year-old: one book and one toy, about $60 in total.",
+    id: "flowers",
+    tabLabel: "Flowers for tomorrow",
+    chatTitle: "Red roses for mum's birthday",
+    prompt: "Red roses for my mum's birthday, delivered in Vake tomorrow morning, under 200 lari.",
     without: {
-      messages: [
-        { kind: "tool", label: "Searched the web", detail: "10 results · 6 pages opened" },
-        {
-          kind: "assistant",
-          hedge: true,
-          text: "Some ideas: a children's astronomy atlas (usually around $15–25) and a model rocket kit (often $30–50). I wasn't able to check which shops have them in stock or the exact prices, so the total could be higher than $60.",
-        },
-      ],
+      activity: {
+        summary: "Read 1 page, searched the web",
+        steps: [
+          { thought: true, detail: "I'll look for florists in Tbilisi that deliver red roses to Vake." },
+          { label: "Searched the web", detail: "red roses delivery Vake Tbilisi tomorrow" },
+          { label: "Searched the web", detail: "წითელი ვარდები მიწოდება ვაკე" },
+          { label: "Read flowerstore.ge", detail: "https://flowerstore.ge/en/bukety/cvety/11-krasnyh-roz-fd39ef/", link: true },
+          { thought: true, detail: "Checking delivery times for tomorrow morning." },
+        ],
+      },
+      answer:
+        "**FlowerStore.ge has 11 red roses for around 110 GEL,** which fits the budget. I couldn't confirm that they can deliver to Vake tomorrow morning, so message them before you order.\n\n**What I couldn't check:**\n- Other florists: I only read the top search results.\n- A delivery time for tomorrow morning.\n\nTo order, visit flowerstore.ge or message them on WhatsApp.",
     },
     with: {
-      messages: [
-        { kind: "tool", label: "Searched Agora", detail: "2 shops · 7 matches" },
-        { kind: "products", productIds: ["qm-orbit-street", "mf-rocket-kit"] },
-        {
-          kind: "assistant",
-          text: "Orbit Street ($19.50, Quillmark Books) and the Build-a-Rocket Science Kit ($34.00, Marble Fox Toys) come to $53.50. Both are in stock, and each one opens on its own shop's site to buy.",
-        },
-      ],
+      activity: {
+        summary: "Searched Agora, checked 3 florists",
+        steps: [
+          { thought: true, detail: "I'll search the florists on Agora for red roses under 200 ₾ that can reach Vake tomorrow morning." },
+          { label: "Searched Agora", detail: "red roses" },
+          { label: "Used Agora: Shop delivery and terms", detail: "amelie" },
+          { label: "Used Agora: Shop delivery and terms", detail: "lilat" },
+          { label: "Used Agora: Shop delivery and terms", detail: "flowerstore" },
+        ],
+      },
+      answer:
+        "All three can arrive in Vake tomorrow morning.\n\n**My top pick: My Heart Is Yours, 194 ₾ (Amelie).** Red and pink roses with spray roses, delivered in the 09:00–14:00 window for 15 ₾.\n\n**Also good: 11 red roses in a box with a greeting card, 159 ₾ (Lilat Flowers),** plus 15 ₾ delivery. Tell me the card text and I'll prepare the order.",
+      panel: {
+        title: "Red roses under 200 ₾ for tomorrow morning",
+        subtitle: "Amelie, Lilat Flowers, FlowerStore.ge · 51 matches in all",
+        total: 51,
+        picks: [
+          { productId: "amelie-my-heart-is-yours", reason: "Top pick: red and pink mix" },
+          { productId: "lilat-wp-19180", reason: "Comes with a card" },
+          { productId: "flowerstore-e219f40b67a4e97b6bfd39ef", reason: "Simplest, 110 ₾" },
+        ],
+        chips: ["Write the card for me", "Something cheaper"],
+      },
     },
+    webShopIds: ["flowerstore"],
+    outcomes: [
+      { id: "speed", label: "Speed", without: "Minutes, page by page", with: "Seconds, one search" },
+      { id: "choice", label: "Choice", without: "1 bouquet from 1 florist", with: "51 matches from 4 florists, the best 3 picked" },
+      { id: "price", label: "Price and stock", without: "Price from the page, availability unknown", with: "Exact prices: 194 ₾, 159 ₾ and 110 ₾" },
+      { id: "delivery", label: "Tomorrow morning", without: "Not checked", with: "Yes, 09:00–14:00, 15 ₾ delivery" },
+      { id: "buy", label: "Buying", without: "Order on the site or WhatsApp yourself", with: "Order prepared in the chat, card text included" },
+    ],
     metrics: [
-      { id: "time", label: "Time to answer", without: "4 min 10 s", with: "18 s", placeholder: true },
-      { id: "found", label: "Matching products found", without: "0 confirmed", with: "7", placeholder: true },
+      { id: "time", label: "Time to answer", without: "2 min 40 s", with: "14 s", placeholder: true },
+      { id: "found", label: "Matching products found", without: "0 confirmed", with: "51", placeholder: true },
       { id: "wrong", label: "Wrong facts", without: "2", with: "0", placeholder: true },
+      { id: "buy", label: "Reached a buy link", without: "No", with: "Yes", placeholder: true },
+    ],
+  },
+  {
+    id: "books",
+    tabLabel: "A book in another language",
+    chatTitle: "Space book in Georgian",
+    prompt: "A children's book about space, in Georgian, under 30 lari.",
+    without: {
+      activity: {
+        summary: "Read 1 page, searched the web",
+        steps: [
+          { thought: true, detail: "I'll look for Georgian children's books about space." },
+          { label: "Searched the web", detail: "children's book about space in Georgian" },
+          { label: "Searched the web", detail: "საბავშვო წიგნი კოსმოსი" },
+          { label: "Read biblusi.ge", detail: "https://biblusi.ge/", link: true },
+          { thought: true, detail: "Trying to read the book titles." },
+        ],
+      },
+      answer:
+        "**Biblusi seems to sell children's books in Georgian,** but I couldn't read the titles well enough to pick one about space or confirm a price.\n\n**What I couldn't check:**\n- Other bookshops: I only read the top search results.\n- Prices, stock and delivery.\n\nYou could search biblusi.ge yourself or ask the shop.",
+    },
+    with: {
+      activity: {
+        summary: "Searched Agora, checked 2 bookshops",
+        steps: [
+          { thought: true, detail: "I'll search the bookshops on Agora for a children's book about space, in Georgian, under 30 ₾." },
+          { label: "Searched Agora", detail: "კოსმოსი" },
+          { label: "Used Agora: Shop delivery and terms", detail: "biblusi" },
+          { label: "Used Agora: Shop delivery and terms", detail: "sulakauri" },
+        ],
+      },
+      answer:
+        "Two good picks, both in Georgian.\n\n**My top pick: 100 რამ, რაც უნდა ვიცოდეთ კოსმოსის შესახებ (“100 things to know about space”), 22.90 ₾ (Biblusi).** Short texts a child can follow, full of surprising facts.\n\n**Also good: აღმოვაჩინოთ კოსმოსი (“Let's discover space”), 19.90 ₾ (Sulakauri).** A picture book for ages 5–7, delivered in Tbilisi in 1–2 working days for 3 ₾.",
+      panel: {
+        title: "Children's books about space, in Georgian",
+        subtitle: "Biblusi, Sulakauri · 14 matches in all",
+        total: 14,
+        picks: [
+          { productId: "biblusi-20585", reason: "Top pick: easy facts" },
+          { productId: "sulakauri-75790", reason: "Picture book, ages 5–7" },
+          { productId: "sulakauri-95687", reason: "For first readers, 10.90 ₾" },
+        ],
+        chips: ["Explain each one", "Something for older kids"],
+      },
+    },
+    webShopIds: ["biblusi"],
+    outcomes: [
+      { id: "speed", label: "Speed", without: "Minutes, page by page", with: "Seconds, one search" },
+      { id: "choice", label: "Choice", without: "1 shop, titles it couldn't read", with: "14 matches from 2 bookshops, titles explained in English" },
+      { id: "price", label: "Price and stock", without: "No price found", with: "Exact: 22.90 ₾, 19.90 ₾ and 10.90 ₾, in stock" },
+      { id: "delivery", label: "Delivery", without: "Not checked", with: "1–2 working days, 3 ₾" },
+      { id: "buy", label: "Buying", without: "Search the shop's site and order yourself", with: "Basket and checkout right in the chat" },
+    ],
+    metrics: [
+      { id: "time", label: "Time to answer", without: "2 min 10 s", with: "12 s", placeholder: true },
+      { id: "found", label: "Matching products found", without: "0 confirmed", with: "14", placeholder: true },
+      { id: "wrong", label: "Wrong facts", without: "1", with: "0", placeholder: true },
       { id: "buy", label: "Reached a buy link", without: "No", with: "Yes, both shops", placeholder: true },
     ],
   },
 ];
+
+/** The product shown in the "You buy on the shop's site" step of How it works. */
+export const howItWorksProductId = "flowerstore-690faa298380ae5f767b35f5";

@@ -1,39 +1,41 @@
 /**
- * SAMPLE DATA — "Try asking" prompts.
+ * "Try asking" prompts.
  * Each prompt gets a copy button and "Open in …" links (templates live in ./site.ts).
- * Starting with "Using Agora" nudges the assistant to use the connector.
+ * Written the way people ask: once Agora is connected, the assistant picks it for shopping
+ * requests on its own. The section's tip covers assistants that browse the web instead.
+ * Every prompt here has real matches in the current catalogs.
  */
 import type { ExamplePrompt } from "./types";
 
 export const examplePrompts: ExamplePrompt[] = [
   {
-    id: "running-jacket",
-    category: "Outdoor",
-    text: "Using Agora, find a waterproof running jacket in size M under $150 that's in stock. Compare the top three.",
-  },
-  {
-    id: "dinner-wine",
+    id: "rare-white",
     category: "Wine",
-    text: "Using Agora, pick a dry red under $30 to go with roast lamb. Only show bottles that are in stock.",
+    text: "Pick a white wine from a rare Georgian grape for dinner tonight, under 40 ₾, delivered in Tbilisi.",
   },
   {
-    id: "exact-book",
+    id: "chacha",
+    category: "Wine",
+    text: "Find a bottle of chacha as a gift that can be delivered in Tbilisi today.",
+  },
+  {
+    id: "peonies",
+    category: "Flowers",
+    text: "Find a bouquet with peonies or hydrangeas for a birthday on Saturday, under 250 ₾, delivered in Tbilisi.",
+  },
+  {
+    id: "tulips",
+    category: "Flowers",
+    text: "Find a tulip bouquet under 120 ₾ that can arrive in Tbilisi today, and tell me the delivery cost.",
+  },
+  {
+    id: "picture-book",
     category: "Books",
-    text: "Using Agora, find the hardcover of The Salt Cartographer by Ines Varga and tell me which shop has it cheapest.",
+    text: "Find a picture book in Georgian for a 5-year-old, under 20 ₾, and explain in English what it's about.",
   },
   {
-    id: "coffee-gift",
+    id: "strawberries",
     category: "Gifts",
-    text: "Using Agora, suggest a gift for a coffee lover under $60, with the exact price and a link to buy it.",
-  },
-  {
-    id: "two-shop-gift",
-    category: "Gifts",
-    text: "Using Agora, put together a space-themed book and toy for a 10-year-old, about $60 in total, from any shops.",
-  },
-  {
-    id: "lamp",
-    category: "Home",
-    text: "Using Agora, show me ceramic table lamps under $120 and tell me which ones are in stock.",
+    text: "Find chocolate-covered strawberries that can be delivered in Tbilisi tonight.",
   },
 ];

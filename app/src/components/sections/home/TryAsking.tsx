@@ -38,6 +38,9 @@ export function TryAsking() {
           </Reveal>
         ))}
       </ul>
+      <Reveal>
+        <p className="mt-5 text-[13px] text-fg-subtle">{t.home.try.tip}</p>
+      </Reveal>
     </Section>
   );
 }

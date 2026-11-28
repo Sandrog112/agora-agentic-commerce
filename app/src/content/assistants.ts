@@ -13,10 +13,10 @@
  *   your own tests.
  * - The connector URL comes from ./site.ts (defined once).
  */
-import { CONNECTOR_NAME, CONNECTOR_URL } from "./site";
+import { CONNECTOR_NAME, CONNECTOR_URL, INSTALL_LINKS } from "./site";
 import type { Assistant } from "./types";
 
-const VERIFY_PROMPT = `Use ${CONNECTOR_NAME} to find three products under $50 that are in stock right now.`;
+const VERIFY_PROMPT = `Use ${CONNECTOR_NAME} to find three Georgian wines under 50 ₾ that are in stock right now.`;
 
 const CODEX_TOML = `[mcp_servers.agora]
 url = "${CONNECTOR_URL}"`;
@@ -42,6 +42,12 @@ export const assistants: Assistant[] = [
     docsUrl: "https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp",
     support: { works: "yes", productCards: "yes" },
     monogram: "Cl",
+    quickAdd: {
+      href: INSTALL_LINKS.claude,
+      label: "Add to Claude",
+      note: "Opens Claude with Agora already filled in. Click Continue, choose No sign in, then Add.",
+      org: { href: INSTALL_LINKS.claudeOrg, label: "Team or Enterprise owner? Add it for your organization" },
+    },
     steps: [
       {
         title: "Open Customize → Connectors",
@@ -132,7 +138,7 @@ export const assistants: Assistant[] = [
       },
     ],
     verify: {
-      prompt: `@${CONNECTOR_NAME} find three products under $50 that are in stock right now.`,
+      prompt: `@${CONNECTOR_NAME} find three Georgian wines under 50 ₾ that are in stock right now.`,
       expect: "ChatGPT calls Agora and shows products with exact prices and a link to each shop.",
     },
   },
@@ -219,7 +225,7 @@ export const assistants: Assistant[] = [
       },
     ],
     verify: {
-      prompt: `Use the agora MCP server to find three products under $50 that are in stock right now.`,
+      prompt: `Use the agora MCP server to find three Georgian wines under 50 ₾ that are in stock right now.`,
       expect: "Codex calls Agora's search and lists products with exact prices and links (text only).",
     },
   },

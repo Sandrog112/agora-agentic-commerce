@@ -55,6 +55,12 @@
   --art-main: var(--brand-bone);
   --art-accent: var(--brand-amber);
   --art-shade: rgb(236 230 218 / 0.16);
+  /* "Without Agora": a muted coral for what goes wrong. Text use: 6.4:1 on bg. */
+  --neg: #e8806d;
+  --neg-soft: rgb(232 128 109 / 0.1);
+  --neg-line: rgb(232 128 109 / 0.32);
+  --pos: #7cc492;
+  --pos-line: rgb(124 196 146 / 0.45);
 }
 
 [data-theme="light"] {
@@ -86,6 +92,11 @@
   --art-main: var(--brand-ink);
   --art-accent: var(--brand-amber-deep);
   --art-shade: rgb(26 25 23 / 0.12);
+  --neg: #a63d2b; /* 5.9:1 on bg */
+  --neg-soft: rgb(166 61 43 / 0.08);
+  --neg-line: rgb(166 61 43 / 0.3);
+  --pos: #2f7a47;
+  --pos-line: rgb(47 122 71 / 0.45);
 }
 
 /* ============================================================================
@@ -110,6 +121,11 @@
   --color-btn-hover: var(--btn-hover);
   --color-on-btn: var(--on-btn);
   --color-ring: var(--ring);
+  --color-neg: var(--neg);
+  --color-neg-soft: var(--neg-soft);
+  --color-neg-line: var(--neg-line);
+  --color-pos: var(--pos);
+  --color-pos-line: var(--pos-line);
 
   --color-graphite: var(--brand-graphite);
   --color-carbon: var(--brand-carbon);

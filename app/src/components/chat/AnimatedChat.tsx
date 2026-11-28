@@ -139,7 +139,7 @@ export function AnimatedChat({ className }: { className?: string }) {
           <motion.div
             key={c.id}
             aria-hidden
-            className="flex min-h-[452px] flex-col gap-3.5 p-4 sm:min-h-[468px]"
+            className="flex min-h-[500px] flex-col gap-3.5 p-4 sm:min-h-[540px]"
             initial={{ opacity: 0 }}
             animate={{ opacity: phase === "out" && !still ? 0 : 1 }}
             exit={{ opacity: 0 }}

@@ -1,3 +1,4 @@
+import { ShopLogo } from "@/components/product/ShopLogo";
 import { shops } from "@/content/shops";
 import { t } from "@/i18n";
 
@@ -12,6 +13,7 @@ export function ShopMarquee() {
           <ul aria-label={t.home.marquee.label} className="animate-marquee flex w-max gap-10">
             {row.map((s, i) => (
               <li key={`${s.id}-${i}`} aria-hidden={i >= shops.length} className="flex items-center gap-2.5 whitespace-nowrap">
+                <ShopLogo shop={s} className="size-8 rounded-[8px]" />
                 <span className="text-[15px] text-fg-muted">{s.name}</span>
                 <span className="text-[12px] text-fg-subtle">{s.category}</span>
               </li>

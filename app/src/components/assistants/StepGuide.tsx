@@ -1,8 +1,9 @@
 "use client";
 
-import { ArrowUpRight, CircleCheck, Clock } from "lucide-react";
+import { ArrowUpRight, CircleCheck, Clock, Zap } from "lucide-react";
 import { AnimatePresence, motion, useInView, useReducedMotion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
+import { ButtonLink } from "@/components/ui/Button";
 import { CopyButton } from "@/components/ui/CopyButton";
 import type { Assistant } from "@/content/types";
 import { fmt, t } from "@/i18n";
@@ -47,6 +48,36 @@ export function StepGuide({ assistant }: { assistant: Assistant }) {
       {/* Steps */}
       <div className="flex min-w-0 flex-col">
         <h3 className="sr-only">{fmt(t.home.connect.stepsFor, { name: assistant.name })}</h3>
+        {assistant.quickAdd && (
+          <>
+            <div className="mb-4 rounded-[16px] border border-line-strong bg-surface p-4">
+              <p className="flex items-center gap-2 text-sm font-normal text-fg">
+                <Zap aria-hidden className="size-4 text-accent" />
+                {t.home.connect.quickTitle}
+              </p>
+              <p className="mt-1 text-[13px] text-fg-muted">{assistant.quickAdd.note}</p>
+              <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2">
+                <ButtonLink href={assistant.quickAdd.href} external>
+                  {assistant.quickAdd.label}
+                  <ArrowUpRight aria-hidden className="size-4" />
+                  <span className="sr-only">{t.common.openInNewTab}</span>
+                </ButtonLink>
+                {assistant.quickAdd.org && (
+                  <a
+                    href={assistant.quickAdd.org.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-[12px] font-normal text-fg-muted underline decoration-line-strong underline-offset-4 hover:text-fg"
+                  >
+                    {assistant.quickAdd.org.label}
+                    <span className="sr-only"> {t.common.openInNewTab}</span>
+                  </a>
+                )}
+              </div>
+            </div>
+            <p className="mb-2 px-1 text-[12px] font-normal text-fg-subtle">{t.home.connect.quickManual}</p>
+          </>
+        )}
         <ol className="flex flex-col gap-2">
           {steps.map((s, i) => {
             const on = i === active;
