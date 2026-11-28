@@ -91,11 +91,15 @@ if (tools.includes("start_payment")) {
   const transfer = await fetch(bankUrl + "?step=confirm").then(r => r.text());
   check(toBank.status === 303 && consent.includes("Open banking") && transfer.includes("Transfer") && transfer.includes(pay.amount.toFixed(2)), "BOG demo displays consent and transfer details");
   const reopened = await fetch(sp.approve_url).then(r => r.text());
-  check(reopened.includes('value="bog-demo" selected') && reopened.includes('value="tbc-demo"'), "reopening shows the same bank chooser");
+  check(reopened.includes('value="bog-demo" checked') && reopened.includes('value="tbc-demo"'), "reopening shows the same bank chooser, with the chosen bank ticked");
+  check(!chooser.includes("<select") && chooser.includes('type="radio"'), "both banks are shown at once, not in a dropdown");
+  check(consent.includes('http-equiv="refresh"') && consent.includes("?step=confirm") && !consent.includes("CONTINUE"), "BOG's first screen moves on to the transfer by itself");
   const switched = await fetch(sp.approve_url, { method: "POST", body: new URLSearchParams({ bank: "tbc-demo" }), redirect: "manual" });
   const tbcUrl = switched.headers.get("location") ?? "";
-  const tbcPage = await fetch(tbcUrl).then(r => r.text());
+  const tbcFirst = await fetch(tbcUrl).then(r => r.text());
+  const tbcPage = await fetch(tbcUrl + "?step=confirm").then(r => r.text());
   check(tbcUrl === bankUrl && tbcPage.includes("From Account") && tbcPage.includes("TBC Bank"), "switching opens TBC while reusing the same payment");
+  check(tbcFirst.includes("tbc-consent") && tbcFirst.includes('http-equiv="refresh"') && !tbcFirst.includes("From Account"), "TBC's first screen moves on to the payment by itself");
   const missingTerms = await fetch(tbcUrl, { method: "POST", body: new URLSearchParams({ action: "approve", account: buyerAccounts()[0].iban }), redirect: "manual" });
   check(missingTerms.status === 400, "TBC demo requires its acknowledgement");
   const approve = await fetch(tbcUrl, { method: "POST", body: new URLSearchParams({ action: "approve", account: buyerAccounts()[0].iban, terms: "on" }), redirect: "manual" }).catch(() => null);
