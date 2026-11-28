@@ -78,17 +78,19 @@ The numbers slide, filled in from the real runs (three runs per prompt, all kept
 
 ## What we've built
 
-As of Friday 27 November:
+As of Saturday 28 November:
 
 - **The paste-a-link flow.** An admin MCP server whose tools analyse a site, save the shop's facts, write and test a recipe, run the import in the background and hand over the connection details.
 - **One generic importer**, driven by the recipe. There's no shop-specific code.
 - **8000 Vintages, fully imported:** 1,942 sitemap links, 1,442 wines, every one with a price; 92% with the grape and 91% with the vintage; 972 in stock. 500 links were dead or not products, with zero errors.
 - **Biblusi, onboarded through the same flow in a live session:** the first 200 items (76 books, 124 toys and other goods), with books told apart by ISBN.
-- **A buyer-side MCP server**, one per shop or all shops together, with four tools: search (with filters like grape or vintage), get a product, get a shop's delivery and payment terms, and prepare a checkout that returns the shop's own product links. It runs locally or over HTTP, ready for Google Cloud Run.
+- **A buyer-side MCP server, live on Google Cloud Run**, one per shop or all shops together, with five tools: search (with filters like grape or vintage), get a product, get a shop's delivery and payment terms, show the final picks, and prepare a checkout that returns the shop's own product links.
+- **Product cards in the conversation (MCP Apps):** after researching, the assistant shows its 3–5 best picks as cards with photos, price, stock and a "View in shop" button, then writes a recommendation that compares them using the shop's own tasting data.
+- **Tested in a real assistant** as a custom connector: exact prices, the right delivery terms, cards, and a recommendation.
 - Both servers pass the official MCP Inspector, and an end-to-end test passes.
 - A polite fetcher that obeys robots.txt, waits a second between requests and caches.
 
-Still to do (`docs/BUILD_PLAN.md`): the public URL on Cloud Run, the before/after runs, Biblusi's full catalog, English titles for Georgian books, and daily refresh.
+Still to do (`docs/BUILD_PLAN.md`): the before/after runs, Biblusi's full catalog, English titles for Georgian books, daily refresh, and agent payment.
 
 ## Why Georgia, why now
 

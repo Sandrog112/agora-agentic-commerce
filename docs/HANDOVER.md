@@ -62,7 +62,7 @@ Paste a Georgian shop's website into Claude, and minutes later any AI assistant 
 | **Buyer experience** | Claude researches in text, then shows **3–5 best picks as product cards with photos** and writes a recommendation below them |
 | **Onboarding** | Paste a shop's URL into Claude (admin MCP, local only) → analysis → recipe → test → import |
 | **Tested** | Official MCP Inspector (stdio and HTTP), smoke test, live tests in claude.ai, card rendering in a test host in light and dark mode |
-| **Code** | Private GitHub repo `Sandro-Gogaladze/agent-ready-georgia`, 7 commits, Node 24 + TypeScript, **zero dependencies** |
+| **Code** | Private GitHub repo `Sandro-Gogaladze/agent-ready-georgia`, Node 24 + TypeScript, **zero dependencies** |
 | **Deploys** | Every push to `main` rebuilds Cloud Run automatically (~2 minutes) |
 
 Product name note: the code and repo still say **"Agent-Ready Georgia"** / `agent-ready-georgia`. The product is now **Agora**. Renaming the docs, the server names and (optionally) the repo is a to-do.

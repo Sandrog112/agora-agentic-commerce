@@ -31,9 +31,10 @@ Tick boxes as you go. Each milestone ends with something you can show.
 
 ## M2 — Test with a shopping assistant
 
-- [ ] Connect the shop MCP to an assistant (hosted URL, see `docs/HOSTING.md`) and try every prompt in `eval/prompts.json`.
+- [x] Connect the shop MCP to an assistant as a custom connector (hosted URL) and run the main wine prompt: exact prices, delivery terms, cards, recommendation.
+- [ ] Try every other prompt in `eval/prompts.json`.
 - [ ] Improve tool descriptions where the assistant picks the wrong tool or filter.
-- [ ] Handle Georgian ↔ English in search (see M5).
+- [x] Georgian ↔ English in search: each shop records its catalog language, the assistant is told, and an empty search returns a hint (no translation table needed).
 - [ ] Run the **baseline**: the same prompts in an assistant with web browsing and no MCP. Record time, items found, wrong facts, whether it reached a product link.
 
 **Done when:** the "after" beats the "before" on every prompt, and you have the numbers.
@@ -51,10 +52,18 @@ Tick boxes as you go. Each milestone ends with something you can show.
 - [x] Routes: `/mcp` (all shops) and `/m/<merchant>/mcp` (one shop), plus `/health` and `/`.
 - [x] `Dockerfile` that ships only the public shop server + catalog.
 - [x] Private GitHub repo.
-- [ ] Google Cloud Run service from the repo (browser only, see `docs/HOSTING.md`), then add the URL as a custom connector.
+- [x] Google Cloud Run service from the repo (browser only, see `docs/HOSTING.md`), added as a custom connector. Live at `https://agent-ready-georgia-360309906000.europe-west1.run.app/mcp`.
 - [ ] Test from a second account or a phone: "it works for anyone, not just my laptop".
 
 **Done when:** a judge can paste the URL into their own assistant and search wine.
+
+## M4.5 — Product cards in the conversation ✅
+
+- [x] MCP Apps view (`src/shop/view.ts`): photo cards, product detail, checkout summary; follows the host theme; opens shop links through the host
+- [x] `show_products`: the final 3–5 picks, best first, shown below the research; search and product details stay text only
+- [x] The assistant writes a recommendation after the cards, using each pick's full tasting data
+- [x] Fixed-height photo box (no cropping in Safari); the view reports its own height
+- [x] Content-hashed view address, and older addresses still answered (survives cached connectors)
 
 ## M5 — Language and smarts
 

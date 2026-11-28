@@ -1,6 +1,8 @@
 # Publishing the shop MCP
 
-`src/shop/http.ts` serves the **buyer-side** tools (`search_catalog`, `get_product`, `get_merchant`, `create_checkout`) over MCP's Streamable HTTP transport:
+**Live now:** `https://agent-ready-georgia-360309906000.europe-west1.run.app` on Google Cloud Run (project `agent-ready-georgia-516009`, service `agent-ready-georgia`, region `europe-west1`, public access). It rebuilds automatically on every push to `main`.
+
+`src/shop/http.ts` serves the **buyer-side** tools (`search_catalog`, `show_products`, `get_product`, `get_merchant`, `create_checkout`) and the product-card view over MCP's Streamable HTTP transport:
 
 | URL | Serves |
 |---|---|

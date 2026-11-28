@@ -6,7 +6,7 @@
    *"Find me a dry Saperavi made in qvevri, under 50 lari, that can be delivered in Tbilisi today."*
    Show the clock. It finds a few pages, maybe one shop, and can't confirm stock or price.
 2. **Paste the link (40 s).** In the onboarding chat: *"Make https://8000vintages.ge agent-ready."* The onboarding tool analyzes the site, shows the draft recipe and a tested sample (price, stock, grape, vintage), and starts the import. Have the full import done beforehand, so this step only shows the analysis and the test, then switches to the finished catalog.
-3. **After (50 s).** The same prompt, the shop MCP connected (hosted URL): a short list from 8000 Vintages with exact prices, vintage and region, in stock, *"delivery 4.90₾, 1–2 hours"*, and the link to buy.
+3. **After (50 s).** The same prompt, the shop MCP connected (hosted URL): a short research phase, then **3–5 product cards with photos** (exact price, vintage, region, in stock, "View in shop"), then a recommendation comparing them, with *"delivery 4.90₾, 1–2 hours"*. Click "View in shop" to land on the wine's page.
 4. **Books, in Georgian (30 s).** *"Find a children's science book in Georgian under 30 lari."* The titles are Georgian; the assistant still finds them, explains them in English, and links to Biblusi.
 5. **The numbers (10 s).** One slide with the before/after table below.
 
