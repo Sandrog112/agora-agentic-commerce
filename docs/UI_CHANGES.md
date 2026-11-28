@@ -337,3 +337,47 @@ Goal: a buyer who has never seen this should understand the cards and the order 
 - Tool titles the buyer sees while the assistant works: "Show product cards", "Read product details", "Read delivery and shop rules", "Check price and stock on the shop's site", "Prepare your order".
 
 Checked: `node scripts/smoke.ts` passes; clicked through in `scripts/view-harness.html` (cards, add to basket, Review order, 18+ gate, 3-shop order, compare) at desktop and 375 px. Not yet tried in a real chat client.
+
+---
+
+## 13. Answer first, then a simpler purchase, then delivery or pickup (28 Nov, night)
+
+Seen in claude.ai: the assistant wrote its answer, called `show_products`, then thought "checking whether a visible reply was sent" and wrote the answer **again under the cards**, so the cards sat in the middle. The cards also carried too much of the shops' data, and checkout asked for an address before the buyer had said how they want the order.
+
+**Reply order**
+- `show_products` now gives the model a short text (`modelText` in `ToolDef`, `src/mcp/rpc.ts`): one line per pick, then "Your text before this call is visible to the buyer… end your turn now, with no further text. Anything you write now would appear under the cards and repeat your answer." The cards still get everything as `structuredContent`, which the MCP Apps spec keeps out of the model's context. Before, the model got the cards' full JSON (descriptions, attributes) as a new tool result and took it as something to answer.
+- The same rule is in the server instructions, the `show_products` description and `search_catalog.next` / `get_product.next`: text written before `show_products` is shown; after it, no second message.
+- `show_products` results no longer include `description` or `price_read_at` (the recommendation is written from `get_product` before the call).
+
+**Cards** (`view.html`)
+- A card is now: "Top pick", photo, the reason (from the assistant), name, the shop's name as the link to the product on its site ("8000 Vintages ↗"), price, "Add to basket". Removed: the detail line (brand · grape · region…), "In stock" (only "Sold out" shows), the separate "View in shop" link.
+- Header: the heading, Cards/Compare, "See all N →". Removed: "N picks from N shops · N matches in all", the suggestion chips, the "Add to basket to see delivery…" line.
+- Basket bar: "Basket · 2 items · 286.60 ₾", "from 2 shops · Empty", **"Continue to checkout →"**. The "Deliver to" select and free-delivery bar moved into checkout (delivery is chosen there).
+- Browse: search, shop, sort (best match, lowest, highest price), min and max price. Removed: the category chips, the in-stock checkbox (always in stock only), the "also matched" line. Compare is unchanged except that "Stock" shows only when a pick is sold out.
+
+**Checkout, per shop**
+1. Items, each with a short live note ("✓ price checked", or the new price, or sold out).
+2. **"How would you like to get it?"**: *Delivery* (cost and arrival, worked out for the city) or *Pickup* ("Free · Alco Brand Vake", or "Free · 4 places"; "Not offered by this shop" where it isn't).
+3. *Delivery*: the fields **this shop's checkout asks for** (`checkout.delivery_fields`), city limited to where it delivers (one place = "Tbilisi only"; changing it re-prices delivery). *Pickup*: the pickup point(s) with address and hours (radio choice when there are several), the shop's pickup note, and who collects (name, phone).
+4. Items / Delivery or Pickup / Total, then "To continue, fill in: …" until the required fields are valid, then **"Continue to payment →"**. Typing updates this part without redrawing the inputs; values are shared by field across shops.
+5. Payment step: the chosen way in one line with "Change" (hidden once a payment is waiting or done), totals, the 18+ box, and the **unchanged** payment UI: "Pay N ₾ with your bank app" → waiting → paid, or "Buy at <shop>" / "Order on WhatsApp".
+- With several shops, a total across them ("Delivery or pickup: choose for each shop" until every shop has one).
+
+**What is unchanged in payment**: `src/pay/*` is untouched; `start_payment`, the payment pages, the bank pages and `get_payment_status` work exactly as before. In the view, `paySection`, `waitingBox`, `paidBox`, `setPay`, `follow` and `paymentView` are as they were. Two places changed only where they get their input: `payShop` takes the payer's name, phone and address from the delivery/pickup step (`payerFor`) instead of the old "Delivery details" form, and `recoverPayments` also tries the pickup payment's token.
+
+**Server**
+- `create_checkout` takes `fulfilment: "delivery" | "pickup"` and `pickup_point`. Each shop in the result has `fulfilment`, `pickup: { available, points, note, pay }` and `fields: { delivery, pickup }` (resolved: key, label, required, type, autocomplete, options, hint). Pickup prices delivery at 0 (no minimum) and signs its own payment, `pickup.pay`, for the items only, so the card can switch to pickup without a new order. The WhatsApp draft says "Pickup: <point>" and "Collected by: <name, phone>" instead of an address.
+- When the card re-asks the server (a new city, or the WhatsApp message with the buyer's details), it keeps the payment token it already had whenever the amount is the same, so a card that claude.ai reloads still finds a payment made with it.
+- `data/merchants.json`: `pickup` for 5 shops and `checkout.delivery_fields` + `fields_source` for all 17. Types in `schema.ts` (`PickupPoint`, `CheckoutField`).
+
+**Where the fields and pickup points come from** (each shop's `fields_source` / `pickup.source`; pages read 28 Nov 2026 with the polite fetcher)
+- Stated by the shop: Sulakauri (terms list the required checkout fields), Palitra L (FAQ/terms; also the personal ID number, which is named in the form as "asked on the shop's own checkout; not collected here"), Parnasi (delivery policy), Amelie, Lilat, Camellia, FlowerStore, Monta&Go, Orbeliani (delivery/terms pages).
+- Platform standard, **to confirm**: 8000 Vintages (CS-Cart; the form only shows with a filled cart), Alcozon and Leonidas (Shopify), WineDelivery (Wix), Songflowers (WooCommerce). Not stated anywhere: Biblusi, Wineland, Chocola (basics: name, phone, city, address).
+- Pickup: Alcozon (2 points from its store's pickup list; no minimum), Amelie (studio; collect within 24 h), Wineland (Davit Gamrekeli St 3), Lilat (4 branches, by arrangement), Chocola (Kutaisi; its locations page loads the addresses in the browser, so no street address yet). No pickup: WineDelivery says it has no physical store; the others don't mention pickup for online orders (8000 Vintages, Orbeliani and FlowerStore have shops, but their delivery pages don't offer it).
+
+**A decision to revisit**: pickup asks for the name and phone of who collects. The payment step (unchanged, as asked) requires both, and the shop sees them with the order. Dropping them would mean changing what `start_payment` accepts.
+
+**Checked**
+- `node scripts/smoke.ts`: 39 checks, including the model text of `show_products`, Alcozon's fields and pickup points, pickup = items only even below the delivery minimum, Sulakauri's required fields and no pickup, Palitra L's ID not collected, a pickup WhatsApp draft, and a pickup order paid through the unchanged `start_payment`.
+- Headless Chrome, clicking inside the view: picks → compare → browse → basket → Continue to checkout → pickup at Alcozon (name/phone → Continue to payment) and delivery at 8000 Vintages (its fields → Continue to payment) → pay Alcozon through the test bank → the card shows "✓ Paid 120.00 ₾" by itself and hides "Change". Also an assistant-made pickup order at Lilat (4 points, name and phone prefilled) and a two-shop order (Amelie delivery form; Sulakauri "Pickup: Not offered"), at 760 px and 390 px.
+- **Not yet checked in claude.ai**: whether the model now ends its turn after the cards. Only a real conversation can tell; the change makes the stop explicit in the one message the model reads after the call.

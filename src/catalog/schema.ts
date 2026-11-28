@@ -32,6 +32,28 @@ export interface DeliveryRule {
   note?: string;
 }
 
+/** Where a buyer can collect an order, as the shop states it. */
+export interface PickupPoint {
+  name?: string;
+  address: string;
+  hours?: string;
+}
+
+/**
+ * One detail the shop's own checkout asks for a delivered order. In merchants.json a field is either
+ * a key ("address", or "address*" when required) or an object; the labels live in src/shop/checkout.ts.
+ * Keys: name, first_name, last_name, phone, email, city, address, apartment, postcode,
+ * recipient_name, recipient_phone, deliver_at, card_message, note, personal_id.
+ */
+export type CheckoutField = string | {
+  key: string;
+  required?: boolean;
+  label?: string;
+  hint?: string;
+  options?: string[];         // city: the places the shop delivers to (one = fixed)
+  collect?: boolean;          // false: the shop asks for it on its own site; we don't collect it
+};
+
 export interface Merchant {
   id: string;
   name: string;
@@ -43,11 +65,15 @@ export interface Merchant {
   catalog_language?: string;  // language of titles and attributes in OUR imported catalog (search words must match it)
   age_restricted?: { min_age: number; note: string };
   delivery: DeliveryRule[];
+  /** Collecting an order from the shop, only where the shop says it offers this. Always free. */
+  pickup?: { points: PickupPoint[]; note?: string; source?: string };
   payment: string[];
   checkout: {
     kind: "product_page";     // the buyer finishes on the shop's own page
     cart_url?: string;
     note?: string;
+    delivery_fields?: CheckoutField[];  // what the shop's checkout asks for a delivered order, in its order
+    fields_source?: string;             // where that list comes from
   };
   contact?: { phone?: string; address?: string[] };
   policies?: Record<string, string>; // url per policy

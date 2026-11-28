@@ -12,6 +12,11 @@ export interface ToolDef {
   uiResourceUri?: string;
   /** Also return the result as structuredContent (needed by views; must be an object). */
   structured?: boolean;
+  /**
+   * The text the model reads, when it should differ from the view's data. MCP Apps hosts give the
+   * view `structuredContent` and the model `content`; without this, `content` is the same data as JSON.
+   */
+  modelText?: (out: any) => string;
 }
 
 export interface ResourceDef {
@@ -48,8 +53,8 @@ export function createHandler(spec: ServerSpec) {
     try {
       if (!tool) throw new ToolError("UNKNOWN_TOOL", `Unknown tool ${name}`);
       const out = await tool.run(args ?? {});
-      const text = typeof out === "string" ? out : JSON.stringify(out, null, 2);
       const structured = tool.structured && out && typeof out === "object" && !Array.isArray(out);
+      const text = typeof out === "string" ? out : structured && tool.modelText ? tool.modelText(out) : JSON.stringify(out, null, 2);
       return { content: [{ type: "text", text }], ...(structured ? { structuredContent: out } : {}) };
     } catch (e: any) {
       return { content: [{ type: "text", text: JSON.stringify({ error: e.code || "ERROR", message: e.message }) }], isError: true };

@@ -3,7 +3,7 @@
 // totals across shops, and the hand-off (product links, and a ready-to-send WhatsApp order
 // where the shop takes orders on WhatsApp). Nothing is ordered or charged here.
 
-import type { DeliveryRule, Merchant, Product } from "../catalog/schema.ts";
+import type { CheckoutField, DeliveryRule, Merchant, PickupPoint, Product } from "../catalog/schema.ts";
 import { ToolError } from "../mcp/rpc.ts";
 import { checkLiveAll, type LiveCheck } from "./live.ts";
 import { merchantAccount, paymentsConfig, paymentsOn } from "../pay/config.ts";
@@ -13,12 +13,71 @@ import { signCheckout } from "../pay/orders.ts";
 export interface CheckoutArgs {
   items: { id: string; quantity?: number }[];
   delivery_area?: string;        // city or Tbilisi district, English or Georgian
+  fulfilment?: "delivery" | "pickup"; // default delivery; pickup only where the shop offers it
+  pickup_point?: number;         // which of the shop's pickup points (index), default the first
   deliver_at?: string;           // when the buyer wants it, in their words ("today 18:00", "Saturday morning")
   recipient?: { name?: string; phone?: string; address?: string };
   card_message?: string;
   note?: string;
   verify?: boolean;              // default true: re-read each product page on the shop's site now
 }
+
+// --- What the shop's checkout asks for ------------------------------------------------------
+
+// Labels and input hints for each detail a shop can ask for (merchants.json names them by key).
+const FIELDS: Record<string, { label: string; type?: string; autocomplete?: string; wide?: boolean; placeholder?: string }> = {
+  name: { label: "Full name", autocomplete: "name" },
+  first_name: { label: "First name", autocomplete: "given-name" },
+  last_name: { label: "Last name", autocomplete: "family-name" },
+  phone: { label: "Phone", type: "tel", autocomplete: "tel" },
+  email: { label: "Email", type: "email", autocomplete: "email" },
+  city: { label: "City" },
+  address: { label: "Street address", autocomplete: "street-address", wide: true },
+  apartment: { label: "Apartment, floor, entrance", autocomplete: "address-line2" },
+  postcode: { label: "Postal code", autocomplete: "postal-code" },
+  recipient_name: { label: "Recipient's name" },
+  recipient_phone: { label: "Recipient's phone", type: "tel" },
+  deliver_at: { label: "Delivery date and time", placeholder: "e.g. today 18:00" },
+  card_message: { label: "Card text", wide: true },
+  note: { label: "Note for the courier", wide: true },
+  personal_id: { label: "Personal ID number" },
+};
+// Places a shop that delivers across Georgia can be asked for; the last one prices as "regions".
+export const DELIVERY_CITIES = ["Tbilisi", "Batumi", "Kutaisi", "Rustavi", "Gori", "Zugdidi", "Telavi", "Mtskheta", "Other city or region"];
+// A shop that lists nothing gets the details any delivery needs.
+const DEFAULT_DELIVERY: CheckoutField[] = ["name*", "phone*", "city*", "address*"];
+// Who collects: the shop hands the order over by name and phone (the payment needs both too).
+const PICKUP_FIELDS: CheckoutField[] = [{ key: "name", required: true, label: "Your name" }, { key: "phone", required: true, label: "Your phone" }];
+
+export interface ResolvedField {
+  key: string; label: string; required: boolean; type: string;
+  autocomplete?: string; placeholder?: string; hint?: string; wide?: boolean; options?: string[]; collect?: false;
+}
+
+function resolveField(f: CheckoutField): ResolvedField {
+  const o = typeof f === "string" ? { key: f.replace(/\*$/, ""), required: f.endsWith("*") } : f;
+  const base = FIELDS[o.key] ?? { label: o.key.replace(/_/g, " ").replace(/^./, c => c.toUpperCase()) };
+  return {
+    key: o.key, label: o.label ?? base.label, required: !!o.required, type: base.type ?? "text",
+    ...(base.autocomplete ? { autocomplete: base.autocomplete } : {}),
+    ...(base.placeholder ? { placeholder: base.placeholder } : {}),
+    ...(base.wide ? { wide: true } : {}),
+    ...(o.hint ? { hint: o.hint } : {}),
+    ...(o.key === "city" ? { options: o.options?.length ? o.options : DELIVERY_CITIES } : {}),
+    ...(o.collect === false ? { collect: false as const } : {}),
+  };
+}
+
+/** The details a shop's own checkout asks for, for delivery and for pickup. */
+export function checkoutFields(m: Merchant | undefined) {
+  return {
+    delivery: (m?.checkout?.delivery_fields?.length ? m.checkout.delivery_fields : DEFAULT_DELIVERY).map(resolveField),
+    pickup: PICKUP_FIELDS.map(resolveField),
+  };
+}
+
+const pickupOf = (m: Merchant | undefined) => m?.pickup?.points?.length ? m.pickup : undefined;
+const pointName = (p: PickupPoint) => [p.name, p.address].filter(Boolean).filter((x, i, a) => i === 0 || !String(a[0]).includes(String(x))).join(", ");
 
 const round = (n: number) => Math.round(n * 100) / 100;
 const norm = (s: string) => s.normalize("NFKD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();
@@ -59,6 +118,8 @@ const SPECIAL = /express|exact time|outskirt|suburb|pickup|pick up/i;
 const COUNTRYWIDE = /region|other cit|whole country|all of georgia|georgia/i;
 
 export interface DeliveryQuote {
+  method?: "delivery" | "pickup";
+  point?: PickupPoint;                // pickup: where to collect
   area: string;                       // the shop's own area name that applies
   cost_gel: number | null;            // null = the shop confirms it
   cost_note?: string;
@@ -105,6 +166,7 @@ export function quoteDelivery(m: Merchant, area: string, itemCount: number, subt
     else gap = round(rule.free_over_gel - subtotal);
   }
   return {
+    method: "delivery",
     area: rule.area,
     cost_gel: cost,
     ...(costNote ? { cost_note: costNote } : {}),
@@ -115,6 +177,18 @@ export function quoteDelivery(m: Merchant, area: string, itemCount: number, subt
     ...(short ? { below_minimum_gel: short } : {}),
     ...(rule.note && rule.note !== costNote ? { note: rule.note } : {}),
     ...(pool.length > 1 ? { other_options: pool.filter(r => r !== rule).map(describe) } : {}),
+  };
+}
+
+/** Collecting the order at one of the shop's pickup points: free, no minimum. */
+function pickupQuote(pickup: NonNullable<Merchant["pickup"]>, index = 0): DeliveryQuote {
+  const point = pickup.points[Math.min(Math.max(0, Math.floor(Number(index) || 0)), pickup.points.length - 1)];
+  return {
+    method: "pickup", point,
+    area: `Pickup at ${pointName(point)}`,
+    cost_gel: 0,
+    eta: point.hours ? `Open ${point.hours}` : "when the shop confirms",
+    ...(pickup.note ? { note: pickup.note } : {}),
   };
 }
 
@@ -156,26 +230,27 @@ export function arrivalEstimate(rule: DeliveryRule, now = new Date()): string | 
 
 // --- WhatsApp order draft -------------------------------------------------------------------
 
-function whatsappDraft(m: Merchant, lines: { title: string; quantity: number; unit: number; url: string }[], subtotal: number, a: CheckoutArgs) {
+function whatsappDraft(m: Merchant, lines: { title: string; quantity: number; unit: number; url: string }[], subtotal: number, a: CheckoutArgs, pickupAt?: PickupPoint) {
   const ch = m.order_channels?.find(c => c.kind === "whatsapp");
   const digits = ch?.address.match(/wa\.me\/(\d+)/)?.[1] ?? ch?.address.replace(/\D/g, "");
   if (!ch || !digits) return undefined;
   const english = (m.languages ?? []).some(l => /english/i.test(l));
   const L = english
-    ? { hi: `Hello ${m.name}! I'd like to order:`, total: "Items total", where: "Delivery", when: "When", who: "Recipient", card: "Card text", note: "Note", via: "(sent via Agent-Ready Georgia)" }
-    : { hi: `გამარჯობა, ${m.name}! მსურს შევუკვეთო:`, total: "ჯამი", where: "მიწოდება", when: "მიწოდების დრო", who: "მიმღები", card: "ბარათის ტექსტი", note: "შენიშვნა", via: "(Agent-Ready Georgia-ს მეშვეობით)" };
+    ? { hi: `Hello ${m.name}! I'd like to order:`, total: "Items total", where: "Delivery", pickup: "Pickup", when: "When", who: "Recipient", collector: "Collected by", card: "Card text", note: "Note", via: "(sent via Agent-Ready Georgia)" }
+    : { hi: `გამარჯობა, ${m.name}! მსურს შევუკვეთო:`, total: "ჯამი", where: "მიწოდება", pickup: "გატანა მაღაზიიდან", when: "მიწოდების დრო", who: "მიმღები", collector: "წაიღებს", card: "ბარათის ტექსტი", note: "შენიშვნა", via: "(Agent-Ready Georgia-ს მეშვეობით)" };
   const r = a.recipient ?? {};
   // Readable links (Georgian slugs stay Georgian), and the area only where the address doesn't already say it.
   const readable = (u: string) => { try { return decodeURI(u); } catch { return u; } };
   const extra = (a.delivery_area ?? "").split(",").map(x => x.trim()).filter(x => x && !norm(r.address ?? "").includes(norm(x)));
-  const where = [r.address, ...extra].filter(Boolean).join(", ");
+  const where = pickupAt ? "" : [r.address, ...extra].filter(Boolean).join(", ");
   const text = [
     L.hi,
     ...lines.map(l => `• ${l.quantity} × ${l.title} — ${l.unit.toFixed(2)} ₾\n  ${readable(l.url)}`),
     `${L.total}: ${subtotal.toFixed(2)} ₾`,
+    pickupAt ? `${L.pickup}: ${pointName(pickupAt)}` : null,
     where ? `${L.where}: ${where}` : null,
     a.deliver_at ? `${L.when}: ${a.deliver_at}` : null,
-    r.name || r.phone ? `${L.who}: ${[r.name, r.phone].filter(Boolean).join(", ")}` : null,
+    r.name || r.phone ? `${pickupAt ? L.collector : L.who}: ${[r.name, r.phone].filter(Boolean).join(", ")}` : null,
     a.card_message ? `${L.card}: "${a.card_message}"` : null,
     a.note ? `${L.note}: ${a.note}` : null,
     L.via,
@@ -255,13 +330,24 @@ export async function buildCheckout(products: Product[], merchants: Merchant[], 
     });
     const count = items.reduce((s, i) => s + i.quantity, 0);
     const subtotal = round(items.reduce((s, i) => s + i.line_total, 0));
-    const delivery = m && a.delivery_area ? quoteDelivery(m, a.delivery_area, count, subtotal, now) : null;
-    const draft = m ? whatsappDraft(m, items.map(i => ({ title: i.title, quantity: i.quantity, unit: i.unit_price.amount, url: i.url })), subtotal, a) : undefined;
+    // Delivery to the buyer's city, or pickup where the shop offers it (free, so the amount is known).
+    const pickup = pickupOf(m);
+    const pickingUp = a.fulfilment === "pickup" && !!pickup;
+    const delivery = pickingUp ? pickupQuote(pickup!, a.pickup_point) : m && a.delivery_area ? quoteDelivery(m, a.delivery_area, count, subtotal, now) : null;
+    const draft = m ? whatsappDraft(m, items.map(i => ({ title: i.title, quantity: i.quantity, unit: i.unit_price.amount, url: i.url })), subtotal, a, pickingUp ? delivery!.point : undefined) : undefined;
+    // The payment for what was asked, and, where the shop offers pickup, one for collecting it instead,
+    // so the order card can switch to pickup without preparing the order again.
+    const pay = paymentsOn() ? payOption(mid, m, items, delivery) : undefined;
+    const pickupPay = paymentsOn() && pickup ? (pickingUp ? pay : payOption(mid, m, items, pickupQuote(pickup))) : undefined;
     return {
       merchant_id: mid, merchant: m?.name ?? mid, website: m?.website,
       status: "requires_escalation",   // the buyer finishes on the shop's own site
       items,
       subtotal: { amount: subtotal, currency: "GEL" },
+      fulfilment: pickingUp ? "pickup" : "delivery",
+      // What the order card asks before payment: delivery or pickup, then the details this shop needs.
+      pickup: pickup ? { available: true, points: pickup.points, ...(pickup.note ? { note: pickup.note } : {}), ...(pickupPay ? { pay: pickupPay } : {}) } : { available: false },
+      fields: checkoutFields(m),
       delivery: delivery ?? (a.delivery_area
         ? { area: a.delivery_area, cost_gel: null, cost_note: `${m?.name ?? mid} lists no delivery for ${a.delivery_area}; see the options`, other_options: (m?.delivery ?? []).map(describe) }
         : { area: "not given", cost_gel: null, cost_note: "Ask the buyer which city (and Tbilisi district) to deliver to.", other_options: (m?.delivery ?? []).map(describe) }),
@@ -271,7 +357,7 @@ export async function buildCheckout(products: Product[], merchants: Merchant[], 
       continue_urls: items.map(i => i.url),
       ...(m?.checkout?.cart_url ? { cart_url: m.checkout.cart_url } : {}),
       ...(draft ? { whatsapp_order: draft } : {}),
-      ...(paymentsOn() ? { pay: payOption(mid, m, items, delivery) } : {}),
+      ...(pay ? { pay } : {}),
       instructions: draft
         ? `Send the prepared WhatsApp message to ${m?.name} (they confirm and take payment), or open each link and order on the site.`
         : `Open each link, add the item(s) to the cart on ${m?.name ?? mid}'s site and pay there.${m?.checkout?.note ? " " + m.checkout.note : ""}`,
@@ -288,15 +374,15 @@ export async function buildCheckout(products: Product[], merchants: Merchant[], 
     ...(problems.length ? { problems } : {}),
     checked_live: verify,
     prepared_at: now.toISOString(),
-    request: { delivery_area: a.delivery_area, deliver_at: a.deliver_at, recipient: a.recipient, card_message: a.card_message, note: a.note },
+    request: { delivery_area: a.delivery_area, ...(a.fulfilment ? { fulfilment: a.fulfilment } : {}), ...(a.pickup_point != null ? { pickup_point: a.pickup_point } : {}), deliver_at: a.deliver_at, recipient: a.recipient, card_message: a.card_message, note: a.note },
     next: [
-      "The buyer now sees this order summary below your text: it shows the totals, arrival, live checks and how to finish (the shop's own checkout or the WhatsApp message). Don't repeat it; end your reply, adding one short, plain line in the buyer's language only for what follows here. Nothing has been ordered or charged.",
+      "The buyer now sees this order below your text. For each shop they choose delivery or pickup (where the shop offers it: see pickup), fill in the details that shop asks for (fields), then continue to payment. Don't repeat it; end your reply, adding one short, plain line in the buyer's language only for what follows here. Nothing has been ordered or charged.",
       changed.length ? `Prices changed on the shop's site since our catalog read them: ${changed.join("; ")}. Say so.` : "",
       problems.length ? "Some items can't be bought now (see problems): offer alternatives with search_catalog." : "",
       checkouts.some(c => (c.delivery.free_delivery_gap_gel ?? Infinity) <= 60) ? "Free delivery is within 60 ₾ for at least one shop (free_delivery_gap_gel): you may suggest one more item to reach it." : "",
       checkouts.some(c => c.delivery.below_minimum_gel) ? "At least one shop won't deliver an order this small (below_minimum_gel): say so, and suggest adding items or picking up." : "",
       checkouts.some(c => c.age_restricted) ? "At least one shop has an age limit (age_restricted): the buyer confirms their age; never buy for someone under it." : "",
-      checkouts.some(c => (c as any).pay?.available) ? "Each shop with pay.available can be paid from the buyer's bank app right in the order card" + (paymentsConfig().mode === "sandbox" ? " (TEST MODE: a test bank, no real money)" : "") + ". If the buyer asks you to pay instead, call start_payment per shop with its pay.token and their name, phone and delivery address (ask; never invent them)." : "",
+      checkouts.some(c => (c as any).pay?.available) ? "Each shop with pay.available can be paid from the buyer's bank app right in the order card" + (paymentsConfig().mode === "sandbox" ? " (TEST MODE: a test bank, no real money)" : "") + ". If the buyer asks you to pay instead, call start_payment per shop with its pay.token and their name, phone and delivery address (ask; never invent them); for pickup, call create_checkout with fulfilment 'pickup' first and give 'Pickup at <the point>' as the address." : "",
     ].filter(Boolean).join(" "),
   };
 }

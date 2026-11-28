@@ -67,7 +67,17 @@
     "checkout": {
       "kind": "product_page",
       "cart_url": "https://8000vintages.ge/checkout-cart/",
-      "note": "Add to cart happens on the product page (a POST form), so the buyer is sent to the product page. To check: whether a link can pre-fill the cart."
+      "note": "Add to cart happens on the product page (a POST form), so the buyer is sent to the product page. To check: whether a link can pre-fill the cart.",
+      "delivery_fields": [
+        "first_name*",
+        "last_name*",
+        "phone*",
+        "email*",
+        "city*",
+        "address*",
+        "apartment"
+      ],
+      "fields_source": "CS-Cart's standard checkout; the shop's own form only shows with a filled cart (its sign-up form asks first name, last name, date of birth and email). To confirm."
     },
     "contact": {
       "address": [
@@ -120,7 +130,14 @@
     "checkout": {
       "kind": "product_page",
       "cart_url": "https://biblusi.ge/basket",
-      "note": "Add to basket is done by the site's app, so the buyer is sent to the product page."
+      "note": "Add to basket is done by the site's app, so the buyer is sent to the product page.",
+      "delivery_fields": [
+        "name*",
+        "phone*",
+        "city*",
+        "address*"
+      ],
+      "fields_source": "Not stated on the shop's pages: the details any delivery needs. To confirm."
     },
     "contact": {
       "phone": "+995 32 248 68 44",
@@ -175,7 +192,37 @@
     ],
     "checkout": {
       "kind": "product_page",
-      "note": "Order on the site; the operator then confirms details and payment on WhatsApp."
+      "note": "Order on the site; the operator then confirms details and payment on WhatsApp.",
+      "delivery_fields": [
+        {
+          "key": "name",
+          "required": true,
+          "label": "Your name"
+        },
+        {
+          "key": "phone",
+          "required": true,
+          "label": "Your phone (WhatsApp)"
+        },
+        "recipient_name",
+        "recipient_phone*",
+        {
+          "key": "city",
+          "required": true,
+          "options": [
+            "Tbilisi",
+            "Batumi",
+            "Kutaisi",
+            "Gori",
+            "Telavi",
+            "Mtskheta"
+          ]
+        },
+        "address*",
+        "deliver_at*",
+        "card_message"
+      ],
+      "fields_source": "Delivery and terms pages (28 Nov 2026): the operator confirms the address, date and time on WhatsApp; the courier delivers to the recipient, whose address and phone the sender gives."
     },
     "contact": {
       "phone": "+995 500 33 70 30 (Tbilisi), +995 500 88 55 30 (Batumi)",
@@ -264,12 +311,56 @@
         "note": "Free."
       }
     ],
+    "pickup": {
+      "points": [
+        {
+          "name": "Amelie studio",
+          "address": "68 Z. Paliashvili St., Vake, Tbilisi",
+          "hours": "Daily 09:00–22:00"
+        }
+      ],
+      "note": "Collect within 24 hours of ordering.",
+      "source": "Terms page (28 Nov 2026)."
+    },
     "payment": [
       "Card, Apple Pay or Google Pay on the site"
     ],
     "checkout": {
       "kind": "product_page",
-      "note": "Order online: choose the bouquet, write the card text, choose the delivery time and pay. A photo of the finished bouquet appears on the order page before the courier leaves; the courier calls the recipient first."
+      "note": "Order online: choose the bouquet, write the card text, choose the delivery time and pay. A photo of the finished bouquet appears on the order page before the courier leaves; the courier calls the recipient first.",
+      "delivery_fields": [
+        {
+          "key": "name",
+          "required": true,
+          "label": "Your name"
+        },
+        {
+          "key": "phone",
+          "required": true,
+          "label": "Your phone"
+        },
+        {
+          "key": "email",
+          "required": true,
+          "hint": "The order status comes by email"
+        },
+        "recipient_name",
+        "recipient_phone*",
+        "city*",
+        {
+          "key": "address",
+          "required": true,
+          "label": "Address (office or hotel name, floor, room)"
+        },
+        {
+          "key": "deliver_at",
+          "required": true,
+          "label": "Day and time window",
+          "hint": "Windows: 09:00–14:00, 14:00–20:00 or 18:00–00:00"
+        },
+        "card_message"
+      ],
+      "fields_source": "Delivery and terms pages (28 Nov 2026): the order status comes by email; the address with the office or hotel name, floor or room, and the recipient's phone; a delivery window; card text."
     },
     "contact": {
       "address": [
@@ -328,7 +419,27 @@
       "Online on the shop's checkout (to confirm the methods)"
     ],
     "checkout": {
-      "kind": "product_page"
+      "kind": "product_page",
+      "delivery_fields": [
+        "name*",
+        "phone*",
+        "recipient_phone*",
+        {
+          "key": "city",
+          "required": true,
+          "options": [
+            "Tbilisi",
+            "Kutaisi"
+          ]
+        },
+        "address*",
+        {
+          "key": "apartment",
+          "label": "Entrance, floor, apartment (or company)"
+        },
+        "deliver_at"
+      ],
+      "fields_source": "Delivery page (28 Nov 2026): street, house number, entrance, floor, apartment (the company name for an office) and the recipient's phone."
     },
     "contact": {
       "phone": "+995 551 06 33 22",
@@ -376,7 +487,21 @@
       "Online on the shop's checkout (to confirm the methods)"
     ],
     "checkout": {
-      "kind": "product_page"
+      "kind": "product_page",
+      "delivery_fields": [
+        "first_name*",
+        "last_name*",
+        "phone*",
+        "email*",
+        "city*",
+        "address*",
+        {
+          "key": "deliver_at",
+          "label": "Delivery day",
+          "hint": "Orders before 14:00 arrive the same day"
+        }
+      ],
+      "fields_source": "WooCommerce's standard checkout; delivery page (28 Nov 2026): same day before 14:00, otherwise the next day or a chosen day. To confirm."
     },
     "contact": {
       "phone": "+995 511 23 88 88",
@@ -438,7 +563,22 @@
     ],
     "checkout": {
       "kind": "product_page",
-      "note": "Give the recipient's address, the time and the card text when ordering."
+      "note": "Give the recipient's address, the time and the card text when ordering.",
+      "delivery_fields": [
+        "first_name*",
+        "last_name*",
+        "phone*",
+        "email*",
+        "city*",
+        {
+          "key": "address",
+          "required": true,
+          "label": "Recipient's address"
+        },
+        "deliver_at*",
+        "card_message"
+      ],
+      "fields_source": "Delivery page (28 Nov 2026): give the recipient's address, the time and the card text; WooCommerce's standard checkout for the rest."
     },
     "contact": {
       "phone": "+995 571 93 11 88",
@@ -507,12 +647,69 @@
         "eta": "confirmed at checkout"
       }
     ],
+    "pickup": {
+      "points": [
+        {
+          "name": "East Point",
+          "address": "Aleksandre Tvalchrelidze St. 2, Tbilisi",
+          "hours": "Daily 10:00–22:00"
+        },
+        {
+          "name": "City Mall Gldani",
+          "address": "Ilia Vekua St. 1, Tbilisi",
+          "hours": "Daily 10:00–22:00"
+        },
+        {
+          "name": "Marjanishvili",
+          "address": "Egnate Ninoshvili St. 7, Tbilisi",
+          "hours": "Daily 10:00–22:00"
+        },
+        {
+          "name": "Tbilisi International Airport",
+          "address": "Tbilisi International Airport",
+          "hours": "24 hours"
+        }
+      ],
+      "note": "By arrangement: the shop agrees the pickup time with you.",
+      "source": "Delivery and branches pages (28 Nov 2026)."
+    },
     "payment": [
       "The methods shown on the website at checkout (to confirm)"
     ],
     "checkout": {
       "kind": "product_page",
-      "note": "Choose the date and time, add a card or comment, pay on the site. Orders from abroad are possible."
+      "note": "Choose the date and time, add a card or comment, pay on the site. Orders from abroad are possible.",
+      "delivery_fields": [
+        {
+          "key": "name",
+          "required": true,
+          "label": "Your name"
+        },
+        {
+          "key": "phone",
+          "required": true,
+          "label": "Your phone"
+        },
+        "recipient_name*",
+        "recipient_phone*",
+        {
+          "key": "city",
+          "required": true,
+          "options": [
+            "Tbilisi",
+            "Rustavi",
+            "Mtskheta"
+          ]
+        },
+        "address*",
+        {
+          "key": "deliver_at",
+          "required": true,
+          "label": "Delivery date and time"
+        },
+        "card_message"
+      ],
+      "fields_source": "Delivery and FAQ pages (28 Nov 2026): the recipient's name, phone and delivery address, and the date; a card or comment."
     },
     "contact": {
       "phone": "+995 599 10 80 71",
@@ -582,7 +779,20 @@
       "Card or cash"
     ],
     "checkout": {
-      "kind": "product_page"
+      "kind": "product_page",
+      "delivery_fields": [
+        "name*",
+        "phone*",
+        {
+          "key": "city",
+          "required": true,
+          "options": [
+            "Tbilisi"
+          ]
+        },
+        "address*"
+      ],
+      "fields_source": "Terms and delivery pages (28 Nov 2026): the delivery address and contact details; Tbilisi only; the courier calls ahead and may ask for ID (18+)."
     },
     "contact": {
       "phone": "+995 599 224 407",
@@ -657,12 +867,30 @@
         "note": "Free."
       }
     ],
+    "pickup": {
+      "points": [
+        {
+          "name": "Wineland",
+          "address": "Davit Gamrekeli St 3, Tbilisi",
+          "hours": "Business hours"
+        }
+      ],
+      "note": "The shop tells you when the order is ready.",
+      "source": "Delivery, terms, FAQ and contact pages (28 Nov 2026)."
+    },
     "payment": [
       "Card online",
       "Cash on local pickup"
     ],
     "checkout": {
-      "kind": "product_page"
+      "kind": "product_page",
+      "delivery_fields": [
+        "name*",
+        "phone*",
+        "city*",
+        "address*"
+      ],
+      "fields_source": "Not stated on the shop's pages: the details any delivery needs. To confirm."
     },
     "contact": {
       "phone": "+995 591 70 83 04",
@@ -726,7 +954,22 @@
       "On the shop's own checkout (methods to confirm)"
     ],
     "checkout": {
-      "kind": "product_page"
+      "kind": "product_page",
+      "delivery_fields": [
+        "first_name*",
+        "last_name*",
+        "email*",
+        "phone*",
+        {
+          "key": "city",
+          "required": true,
+          "options": [
+            "Tbilisi"
+          ]
+        },
+        "address*"
+      ],
+      "fields_source": "Wix's standard checkout; FAQ (28 Nov 2026): Tbilisi only, the recipient's address for a gift. To confirm."
     },
     "contact": {
       "phone": "+995 555 55 99 22",
@@ -787,11 +1030,43 @@
         "min_order_gel": 50
       }
     ],
+    "pickup": {
+      "points": [
+        {
+          "name": "Alco Brand Vake",
+          "address": "8 Dimitri Arakishvili St, Vake, Tbilisi",
+          "hours": "Mon–Sun 10:00–23:00"
+        },
+        {
+          "name": "Tablanova",
+          "address": "5 Maksim Gorki St, Tbilisi",
+          "hours": "Mon–Sun 11:00–23:00"
+        }
+      ],
+      "note": "No minimum order for pickup.",
+      "source": "The store's pickup locations and delivery policy on alcozon.ge (28 Nov 2026)."
+    },
     "payment": [
       "Secure online payment on the shop's checkout (methods to confirm)"
     ],
     "checkout": {
-      "kind": "product_page"
+      "kind": "product_page",
+      "delivery_fields": [
+        "email*",
+        "first_name",
+        "last_name*",
+        "phone*",
+        {
+          "key": "city",
+          "required": true,
+          "options": [
+            "Tbilisi"
+          ]
+        },
+        "address*",
+        "apartment"
+      ],
+      "fields_source": "Shopify's standard checkout (email, last name and address required; first name and apartment optional); delivery policy: Tbilisi only."
     },
     "contact": {
       "phone": "+995 574 000 919",
@@ -846,7 +1121,23 @@
       "Online, through electronic payment systems on the shop's checkout"
     ],
     "checkout": {
-      "kind": "product_page"
+      "kind": "product_page",
+      "delivery_fields": [
+        "email*",
+        "first_name",
+        "last_name*",
+        "phone*",
+        {
+          "key": "city",
+          "required": true,
+          "options": [
+            "Tbilisi"
+          ]
+        },
+        "address*",
+        "apartment"
+      ],
+      "fields_source": "Shopify's standard checkout (email, last name and address required; first name and apartment optional); terms: Tbilisi only."
     },
     "contact": {
       "phone": "+995 551 45 22 66",
@@ -909,11 +1200,28 @@
         "note": "Pickup from the shops is possible."
       }
     ],
+    "pickup": {
+      "points": [
+        {
+          "name": "Chocola, Kutaisi",
+          "address": "Kutaisi (the shop gives the branch address when it confirms)"
+        }
+      ],
+      "note": "Branches are listed on chocola.ge/locations.",
+      "source": "FAQ (28 Nov 2026): delivery across Georgia, or pickup from the shops. Branch addresses aren't in the page's text."
+    },
     "payment": [
       "On the shop's own checkout (methods to confirm)"
     ],
     "checkout": {
-      "kind": "product_page"
+      "kind": "product_page",
+      "delivery_fields": [
+        "name*",
+        "phone*",
+        "city*",
+        "address*"
+      ],
+      "fields_source": "Not stated on the shop's pages: the details any delivery needs. To confirm."
     },
     "contact": {
       "phone": "+995 595 65 45 27"
@@ -976,7 +1284,17 @@
     ],
     "checkout": {
       "kind": "product_page",
-      "cart_url": "https://sulakauri.ge/kalatha/"
+      "cart_url": "https://sulakauri.ge/kalatha/",
+      "delivery_fields": [
+        "first_name*",
+        "last_name*",
+        "email*",
+        "phone*",
+        "city*",
+        "address*",
+        "postcode*"
+      ],
+      "fields_source": "Terms page (28 Nov 2026), required at checkout: first name, last name, email, phone, city or municipality, street address, postal code."
     },
     "contact": {
       "phone": "+995 32 291 11 65",
@@ -1038,7 +1356,23 @@
     ],
     "checkout": {
       "kind": "product_page",
-      "cart_url": "https://parnasi.ge/cart/"
+      "cart_url": "https://parnasi.ge/cart/",
+      "delivery_fields": [
+        {
+          "key": "first_name",
+          "required": true,
+          "label": "Recipient's first name"
+        },
+        {
+          "key": "last_name",
+          "required": true,
+          "label": "Recipient's last name"
+        },
+        "phone*",
+        "city*",
+        "address*"
+      ],
+      "fields_source": "Delivery policy (28 Nov 2026): the delivery address, a contact phone, and the recipient's first and last name."
     },
     "contact": {
       "phone": "+995 32 2 25 02 55",
@@ -1107,7 +1441,26 @@
       "Bank loyalty points (Plus, MR)"
     ],
     "checkout": {
-      "kind": "product_page"
+      "kind": "product_page",
+      "delivery_fields": [
+        "first_name*",
+        "last_name*",
+        "phone*",
+        "email*",
+        "city*",
+        {
+          "key": "address",
+          "required": true,
+          "label": "Exact address",
+          "hint": "Micro-district, building, street, apartment"
+        },
+        {
+          "key": "personal_id",
+          "required": true,
+          "collect": false
+        }
+      ],
+      "fields_source": "FAQ and terms (28 Nov 2026): first name, last name, exact address, city, mobile number, personal ID number and email."
     },
     "contact": {
       "phone": "+995 32 2 38 38 71",

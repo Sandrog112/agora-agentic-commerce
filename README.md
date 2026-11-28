@@ -84,6 +84,6 @@ Google Cloud Run builds the `Dockerfile` straight from this repo, all in the bro
 - ✅ 8000 Vintages fully imported: 1,442 wines, 100% with price, 92% with grape, 91% with vintage, 972 in stock.
 - ✅ Biblusi: recipe saved, first 200 items imported.
 - ✅ Shop MCP over stdio and HTTP, both passing the official MCP Inspector.
-- ✅ Product cards with photos inside the conversation (MCP Apps): the assistant shows its 3–5 best picks as cards, then writes a recommendation below them; plus a checkout summary.
+- ✅ Product cards with photos inside the conversation (MCP Apps): the assistant writes its recommendation first, and its 3–5 best picks appear as cards at the end of the reply, with a basket and a checkout (delivery or pickup with each shop's own required details, then payment).
 - ✅ Live on Google Cloud Run: `https://agent-ready-georgia-360309906000.europe-west1.run.app/mcp` (deploys on every push to `main`).
 - ⬜ Before/after numbers, Biblusi's full catalog, agent payment. See [docs/BUILD_PLAN.md](docs/BUILD_PLAN.md) and [docs/HANDOVER.md](docs/HANDOVER.md).

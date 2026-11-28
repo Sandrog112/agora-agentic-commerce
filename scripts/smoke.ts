@@ -20,7 +20,9 @@ srv.stdout.on("data", d => {
 });
 let n = 0;
 const rpc = (method: string, params: any = {}) => new Promise<any>(res => { const id = ++n; waiting.set(id, res); srv.stdin.write(JSON.stringify({ jsonrpc: "2.0", id, method, params }) + "\n"); });
-const tool = async (name: string, args: any) => { const r = await rpc("tools/call", { name, arguments: args }); const out = JSON.parse(r.result.content[0].text); return r.result.isError ? { ERROR: out } : out; };
+// The data a tool returns: structuredContent for tools with a view (their text is written for the model), JSON text otherwise.
+const tool = async (name: string, args: any) => { const r = await rpc("tools/call", { name, arguments: args }); if (r.result.isError) return { ERROR: JSON.parse(r.result.content[0].text) }; return r.result.structuredContent ?? JSON.parse(r.result.content[0].text); };
+const modelText = async (name: string, args: any) => (await rpc("tools/call", { name, arguments: args })).result.content[0].text as string;
 let failed = 0;
 const check = (ok: boolean, what: string) => { console.log(ok ? "  ok  " : "  FAIL", what); if (!ok) failed++; };
 const top = (r: any, k = 3) => (r.results ?? []).slice(0, k).map((x: any) => `${x.price.amount} ₾ ${x.title}`).join(" | ");
@@ -53,6 +55,9 @@ const ids = wine.results.slice(0, 3).map((r: any) => r.id);
 const picks = await tool("show_products", { ids, reasons: ["Best value", "Older vintage", "Lightest"], search: { query: "saperavi qvevri", max_price: 50 } });
 check(picks.count === 3 && picks.results[0].reason === "Best value", "picks carry their reasons");
 check(!!picks.merchants?.["8000vintages"]?.free_over_gel, "picks say where free delivery starts");
+// The model reads a short list and a clear stop, not the cards' data, so it doesn't answer again under the cards.
+const said = await modelText("show_products", { ids, reasons: ["Best value", "Older vintage", "Lightest"] });
+check(!said.trim().startsWith("{") && /end your turn now/i.test(said) && said.split("\n").length <= ids.length + 3, "show_products tells the model the cards are below its text and to stop");
 
 console.log("\ncheckout");
 const verify = LIVE;
@@ -69,6 +74,28 @@ if (flower) {
   const fc = await tool("create_checkout", { items: [{ id: flower.id }], delivery_area: "Vake, Tbilisi", recipient: { name: "Test" }, card_message: "Happy birthday", verify: false });
   check(!!fc.checkouts?.[0]?.whatsapp_order?.url?.startsWith("https://wa.me/"), "florist order comes with a WhatsApp draft");
 }
+
+console.log("\ndelivery or pickup");
+// Each shop says what its checkout asks for; pickup only where the shop offers it, free and with no minimum.
+const alc = (await tool("search_catalog", { merchant_id: "alcozon", max_price: 40, limit: 1 })).results[0];
+const ad = await tool("create_checkout", { items: [{ id: alc.id }], delivery_area: "Tbilisi", verify: false });
+const a0 = ad.checkouts[0];
+check(a0.fields?.delivery?.some((f: any) => f.key === "email" && f.required) && a0.fields.delivery.find((f: any) => f.key === "city")?.options?.join() === "Tbilisi", "Alcozon asks Shopify's details, Tbilisi only");
+check(a0.pickup?.available === true && a0.pickup.points.length === 2 && !!a0.pickup.pay?.token, "Alcozon offers pickup at two places, with its own payment");
+check(!!a0.delivery?.below_minimum_gel, "below Alcozon's 50 ₾ minimum, delivery says so");
+const ap = await tool("create_checkout", { items: [{ id: alc.id }], fulfilment: "pickup", pickup_point: 1, verify: false });
+const p0 = ap.checkouts[0];
+check(p0.fulfilment === "pickup" && p0.delivery.cost_gel === 0 && p0.total.amount === p0.subtotal.amount && /Tablanova/.test(p0.delivery.area), "pickup is free and names the chosen place");
+check(p0.pay?.available === true && p0.pay.amount === p0.subtotal.amount, "pickup can be paid even below the delivery minimum");
+const sul = (await tool("search_catalog", { merchant_id: "sulakauri", limit: 1 })).results[0];
+const sc = (await tool("create_checkout", { items: [{ id: sul.id }], fulfilment: "pickup", delivery_area: "Tbilisi", verify: false })).checkouts[0];
+check(sc.pickup?.available === false && sc.fulfilment === "delivery" && sc.fields.delivery.map((f: any) => f.key).join() === "first_name,last_name,email,phone,city,address,postcode", "no pickup at Sulakauri: delivery, with the fields its terms require");
+const pal = (await tool("search_catalog", { merchant_id: "palitral", limit: 1 })).results[0];
+const pf = (await tool("create_checkout", { items: [{ id: pal.id }], delivery_area: "Tbilisi", verify: false })).checkouts[0].fields.delivery.find((f: any) => f.key === "personal_id");
+check(pf?.collect === false, "Palitra L's personal ID is named but not collected");
+const lil = (await tool("search_catalog", { merchant_id: "lilat", limit: 1 })).results[0];
+const lw = (await tool("create_checkout", { items: [{ id: lil.id }], fulfilment: "pickup", pickup_point: 2, recipient: { name: "Nino", phone: "555123456" }, verify: false })).checkouts[0].whatsapp_order?.text ?? "";
+check(/Pickup: Marjanishvili/.test(lw) && /Collected by: Nino, 555123456/.test(lw) && !/Delivery:/.test(lw), "a pickup WhatsApp order says where and who collects, not an address");
 // Paying from a bank account, through the test bank (only when data/payments.json is in sandbox mode).
 if (tools.includes("start_payment")) {
   console.log("\npayments (test bank)");
@@ -108,6 +135,10 @@ if (tools.includes("start_payment")) {
   const done = await fetch(back).then(r => r.text()).catch(() => "");
   const st = await tool("get_payment_status", { order_id: sp.order_id });
   check(done.includes("Transaction Complete") && done.includes("No money was transferred") && st.status === "paid" && !!st.bank_reference, "demo completion is shown on the page and for the assistant");
+  // A pickup order goes through the same payment, for the items only.
+  const pk = (await tool("create_checkout", { items: [{ id: alc.id }], fulfilment: "pickup", verify: false })).checkouts[0].pay;
+  const pp = await tool("start_payment", { checkout_token: pk.token, payer: { name: "Smoke test", phone: "555000000", address: "Pickup at Alco Brand Vake" }, age_confirmed: true });
+  check(pp.status === "awaiting_approval" && pp.amount?.amount === alc.price.amount && pp.delivery_gel === 0, "a pickup order is paid for the items only, through the same payment");
   // The NextGenPSD2 client real banks will use, against the test bank's JSON API.
   const { psd2Provider } = await import("../src/pay/psd2.ts");
   const api = psd2Provider({ id: "api", kind: "psd2", name: "Test bank API", base_url: new URL(bankUrl).origin + "/sandbox-bank" });

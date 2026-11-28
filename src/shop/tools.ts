@@ -14,6 +14,10 @@ export interface Ctx { products: Product[]; merchants: Merchant[]; scope?: strin
 // How the recommendation should read, repeated in results because clients cache the server instructions.
 const WRITING = "Write it for a non-expert, in the buyer's language: short and plain, about 150–200 words. One sentence answering the request, one bullet per pick (linked name, price, shop, what it's like, who it suits), your top pick and why, then one line on delivery and how to buy. No tables, ids or technical words.";
 
+// After the cards: the answer the buyer reads is the text written before show_products, and the cards
+// sit below it. Models tend to answer again under the cards, which puts the cards in the middle.
+const SHOWN = "Your text before this call is visible to the buyer, and these cards sit right below it, where they can add to a basket, choose delivery or pickup, and pay. Your reply is complete: end your turn now, with no further text. Anything you write now would appear under the cards and repeat your answer. If the buyer uses the basket, it reaches you as context next turn.";
+
 // What the cards need to know about a shop: its name, free delivery threshold in Tbilisi, 18+.
 function shopInfo(m: Merchant) {
   const free = m.delivery.find(d => /tbilisi/i.test(d.area) && d.free_over_gel != null)?.free_over_gel;
@@ -68,13 +72,13 @@ export const TOOLS = {
         ...(hint ? { hint } : {}),
         // Repeated in every result because clients cache tool descriptions: the buyer should read
         // the answer first and see the cards below it, and a chat draws the cards where they're called.
-        ...(r.total ? { next: "Order of your reply: text first, cards last. Read your 3–5 picks with get_product (and get_merchant for delivery), write your whole recommendation, and only then call show_products as the very last step; write nothing after it. " + WRITING } : {}),
+        ...(r.total ? { next: "Order of your reply: text first, cards last. Read your 3–5 picks with get_product (and get_merchant for delivery), write your whole recommendation (the buyer sees it), and only then call show_products as the very last step; after it, end your turn without another message. " + WRITING } : {}),
       };
     },
   },
 
   show_products: {
-    description: "Show the buyer your 3–5 best picks as product cards (photo, price, stock, basket, link to the shop). Call it ONCE, as the LAST step of your reply, after you've written your whole recommendation (read each pick's details with get_product first): the cards appear below your text. Best first; not for intermediate searches. Write nothing after it.",
+    description: "Show the buyer your 3–5 best picks as product cards with a basket and checkout (delivery or pickup, then payment). Call it ONCE, as the LAST step of your reply, after you've written your whole recommendation (read each pick's details with get_product first). The text you write before this call is shown to the buyer, and the cards appear right below it. Best first; not for intermediate searches. After it, end your turn: no second message, no summary.",
     inputSchema: { type: "object", required: ["ids"], properties: {
       ids: { type: "array", items: { type: "string" }, minItems: 1, maxItems: 5, description: "product ids from search_catalog, best first (3–5)" },
       reasons: { type: "array", items: { type: "string" }, maxItems: 5, description: "one short line per id, same order, saying why it's a pick, shown on its card, in the buyer's language and plain words, e.g. 'Best value', 'Arrives today', 'Lightest of the three'. At most ~40 characters each." },
@@ -94,20 +98,26 @@ export const TOOLS = {
         heading: a.heading ? String(a.heading).slice(0, 80) : undefined,
         layout: a.layout === "compare" ? "compare" : "cards",
         count: picks.length,
-        // Card fields for the view, plus everything the shop says, for the written recommendation.
+        // What the cards draw (attributes feed the compare view). The written recommendation came
+        // from get_product before this call, so the shop's long description isn't needed here.
         results: picks.map(({ p, reason }) => ({
           ...summary(p),
           ...(reason ? { reason } : {}),
           attributes: p.attributes,
-          description: p.description ? p.description.slice(0, 400) : undefined,
-          price_read_at: p.source.fetched_at,
         })),
         shops: Object.fromEntries(ctx.merchants.filter(m => shown.has(m.id)).map(m => [m.id, m.name])),
         merchants: Object.fromEntries(ctx.merchants.filter(m => shown.has(m.id)).map(m => [m.id, shopInfo(m)])),
         ...(s ? { search: searchEcho(ctx, s) } : {}),
-        next: "The buyer now sees these cards below your text, with 'Add to basket', a compare switch and a checkout in the cards; if they use them, the basket reaches you as context. Your recommendation is already written above the cards: end your reply here, without repeating it or describing the cards.",
+        next: SHOWN,
       };
     },
+    // The model reads only this (the cards get the data above): a short list and a clear stop, so it
+    // doesn't answer a second time under the cards.
+    modelText: (out: any) => [
+      `Shown to the buyer as ${out.count} product card${out.count === 1 ? "" : "s"}, directly below the text you wrote before this call:`,
+      ...out.results.map((r: any, i: number) => `${i + 1}. ${r.title} — ${r.price.amount} ${r.price.currency === "GEL" ? "₾" : r.price.currency}, ${out.shops[r.merchant_id] ?? r.merchant_id}${r.reason ? ` (${r.reason})` : ""}`),
+      SHOWN,
+    ].join("\n"),
   },
 
   check_availability: {
@@ -131,7 +141,7 @@ export const TOOLS = {
       const p = ctx.products.find(x => x.id === a.id);
       if (!p) throw new ToolError("NOT_FOUND", `No product ${a.id}`);
       return { ...p, merchant_name: ctx.merchants.find(m => m.id === p.merchant_id)?.name,
-        next: "When you've read your picks, write your whole recommendation, then call show_products as the very last step (the cards appear below your text). " + WRITING };
+        next: "When you've read your picks, write your whole recommendation, then call show_products as the very last step (the cards appear below your text; after it, end your turn without another message). " + WRITING };
     },
   },
 
@@ -155,10 +165,12 @@ export const TOOLS = {
   },
 
   create_checkout: {
-    description: "Prepare the order. Returns, per shop: the items with price and stock checked live on the shop's own site, the delivery cost and an arrival estimate for the buyer's city, totals across shops, and how to finish: the shop's own product pages, or a ready-written WhatsApp order for shops that take orders on WhatsApp (the buyer presses send). The buyer sees it as an order summary below your text: call it last, after a sentence or two on what you're preparing. Nothing is ordered or charged by this tool.",
+    description: "Prepare the order. Returns, per shop: the items with price and stock checked live on the shop's own site, the delivery cost and an arrival estimate for the buyer's city, whether the shop offers pickup and where, the details the shop's checkout asks for, totals across shops, and how to finish: payment, the shop's own product pages, or a ready-written WhatsApp order for shops that take orders on WhatsApp (the buyer presses send). The buyer sees it as an order card below your text, where they choose delivery or pickup, fill in the shop's details and continue to payment: call it last, after a sentence or two on what you're preparing. Nothing is ordered or charged by this tool.",
     inputSchema: { type: "object", required: ["items"], properties: {
       items: { type: "array", items: { type: "object", required: ["id"], properties: { id: { type: "string" }, quantity: { type: "number" } } } },
-      delivery_area: { type: "string", description: "city, or Tbilisi district, in English or Georgian: 'Tbilisi', 'Vake, Tbilisi', 'Batumi', 'ქუთაისი'. Ask the buyer if you don't know." },
+      delivery_area: { type: "string", description: "city, or Tbilisi district, in English or Georgian: 'Tbilisi', 'Vake, Tbilisi', 'Batumi', 'ქუთაისი'. Ask the buyer if you don't know (not needed for pickup)." },
+      fulfilment: { type: "string", enum: ["delivery", "pickup"], description: "default 'delivery'. 'pickup' only if the buyer wants to collect it and the shop offers pickup (get_merchant: pickup); it's free. The buyer can also switch in the order card." },
+      pickup_point: { type: "number", description: "for pickup: which of the shop's pickup points (0 = the first), when the buyer chose one" },
       deliver_at: { type: "string", description: "when, in the buyer's words, e.g. 'today 19:00', 'Saturday morning'" },
       recipient: { type: "object", description: "for a gift sent to someone else: who receives it. Only what the buyer told you.", properties: { name: { type: "string" }, phone: { type: "string" }, address: { type: "string" } } },
       card_message: { type: "string", description: "text for a card that goes with a gift" },
@@ -193,7 +205,7 @@ export const TOOLS = {
       throw new ToolError("MISSING_ID", "Give order_id (from start_payment) or checkout_token.");
     },
   },
-} satisfies Record<string, { description: string; inputSchema: any; openWorld?: boolean; writes?: boolean; run: (ctx: Ctx, a: any) => any }>;
+} satisfies Record<string, { description: string; inputSchema: any; openWorld?: boolean; writes?: boolean; run: (ctx: Ctx, a: any) => any; modelText?: (out: any) => string }>;
 
 /** Tools that exist only when payments are on. */
 export const PAYMENT_TOOLS = new Set(["start_payment", "get_payment_status"]);
