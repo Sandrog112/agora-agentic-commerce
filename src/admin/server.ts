@@ -102,6 +102,12 @@ const tools: Record<string, ToolDef> = {
       for (const u of picks) {
         try {
           const p = await fetchPage(u);
+          if (imp.parseMany) { // a feed page: show a spread of its products
+            const many = p.status === 200 ? imp.parseMany(u, p.body, p.fetchedAt) : [];
+            if (many.length) products.push(...many.filter((_, i) => i % Math.ceil(many.length / 5) === 0));
+            else skipped.push({ url: u, reason: p.status === 200 ? "no products in this feed page" : `HTTP ${p.status}` });
+            continue;
+          }
           const prod = p.status === 200 ? imp.parse(u, p.body, p.fetchedAt) : null;
           if (prod) products.push(prod); else skipped.push({ url: u, reason: p.status === 200 ? "no product data on page" : `HTTP ${p.status}` });
         } catch (e: any) { skipped.push({ url: u, reason: e.message }); }

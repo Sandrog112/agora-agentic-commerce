@@ -196,7 +196,7 @@
       "this_shop": "/m/8000vintages/mcp",
       "all_shops": "/mcp"
     },
-    "profile_built_at": "2026-11-28T13:21:28.918Z"
+    "profile_built_at": "2026-11-28T14:01:22.079Z"
   },
   {
     "id": "biblusi",
@@ -351,7 +351,7 @@
       "this_shop": "/m/biblusi/mcp",
       "all_shops": "/mcp"
     },
-    "profile_built_at": "2026-11-28T13:21:29.981Z"
+    "profile_built_at": "2026-11-28T14:01:23.137Z"
   },
   {
     "id": "flowerstore",
@@ -527,7 +527,7 @@
       "this_shop": "/m/flowerstore/mcp",
       "all_shops": "/mcp"
     },
-    "profile_built_at": "2026-11-28T13:21:30.223Z"
+    "profile_built_at": "2026-11-28T14:01:23.362Z"
   },
   {
     "id": "amelie",
@@ -700,7 +700,7 @@
       "this_shop": "/m/amelie/mcp",
       "all_shops": "/mcp"
     },
-    "profile_built_at": "2026-11-28T13:21:30.280Z"
+    "profile_built_at": "2026-11-28T14:01:23.413Z"
   },
   {
     "id": "montago",
@@ -836,7 +836,7 @@
       "this_shop": "/m/montago/mcp",
       "all_shops": "/mcp"
     },
-    "profile_built_at": "2026-11-28T13:21:30.854Z"
+    "profile_built_at": "2026-11-28T14:01:23.999Z"
   },
   {
     "id": "songflowers",
@@ -984,7 +984,7 @@
       "this_shop": "/m/songflowers/mcp",
       "all_shops": "/mcp"
     },
-    "profile_built_at": "2026-11-28T13:21:33.092Z"
+    "profile_built_at": "2026-11-28T14:01:24.419Z"
   },
   {
     "id": "camellia",
@@ -1130,7 +1130,7 @@
       "this_shop": "/m/camellia/mcp",
       "all_shops": "/mcp"
     },
-    "profile_built_at": "2026-11-28T13:21:33.328Z"
+    "profile_built_at": "2026-11-28T14:01:24.612Z"
   },
   {
     "id": "lilat",
@@ -1299,6 +1299,707 @@
       "this_shop": "/m/lilat/mcp",
       "all_shops": "/mcp"
     },
-    "profile_built_at": "2026-11-28T13:21:33.610Z"
+    "profile_built_at": "2026-11-28T14:01:24.933Z"
+  },
+  {
+    "id": "orbeliani",
+    "name": "Wine Store Orbeliani",
+    "website": "https://shop.winestoreorbeliani.ge",
+    "logo": "https://shop.winestoreorbeliani.ge/assets/images/og/share.jpg?v=1795332958",
+    "sells": "Wine shop and tasting room in Old Tbilisi (Orbeliani Square): Georgian wines from small producers (classic Rkatsiteli and Saperavi, rare grape varieties, qvevri and amber wines), Pét-Nat sparkling, chacha and late-harvest icewines; sommelier-guided tastings.",
+    "city": "Tbilisi (16 Anton Purtseladze St, Orbeliani Square)",
+    "hours": "Daily 11:00–23:00",
+    "languages": [
+      "Georgian",
+      "English",
+      "Russian"
+    ],
+    "catalog_language": "English",
+    "status": "live",
+    "source": {
+      "kind": "website",
+      "read_method": "product markup (schema.org JSON-LD)",
+      "platform": "custom",
+      "pages_read": "/en/product/",
+      "sitemaps": [
+        "https://shop.winestoreorbeliani.ge/sitemap.xml",
+        "https://shop.winestoreorbeliani.ge/sitemap-pages.xml",
+        "https://shop.winestoreorbeliani.ge/sitemap-images.xml"
+      ],
+      "product_pages_found": 424
+    },
+    "permission": {
+      "robots_allows_us": true,
+      "crawlers_blocked": []
+    },
+    "catalog": {
+      "products": 423,
+      "in_stock": 374,
+      "out_of_stock": 49,
+      "stock_unknown": 0,
+      "with_photos": 423,
+      "price": {
+        "min": 6.5,
+        "median": 42,
+        "max": 2000,
+        "currency": "GEL"
+      },
+      "categories": {
+        "wine": 411,
+        "qvevri": 137,
+        "sparkling": 18,
+        "rosé": 13,
+        "spirits": 12,
+        "chacha": 12,
+        "semi-sweet": 10,
+        "white": 7,
+        "red": 5,
+        "semi-dry": 4,
+        "sweet": 2,
+        "amber": 1,
+        "brandy": 1
+      },
+      "imported_at": "2026-11-28T14:00:53.013Z",
+      "discovered": 424,
+      "skipped": 1,
+      "errors": 0
+    },
+    "highlights": [
+      {
+        "id": "orbeliani:4860118540340",
+        "title": "Mtsvane / Khikhvi 2021",
+        "price": 27,
+        "currency": "GEL",
+        "image": "https://shop.winestoreorbeliani.ge/assets/uploads/products/seo/prod-5fbfd8af9b2fbd23-g.webp?v=1784962007",
+        "url": "https://shop.winestoreorbeliani.ge/en/product/kardanakhi-1888-mtsvane-khikhvi-2021"
+      },
+      {
+        "id": "orbeliani:1001",
+        "title": "Saperavi 2024",
+        "price": 34,
+        "currency": "GEL",
+        "image": "https://shop.winestoreorbeliani.ge/assets/uploads/products/seo/prod-981b5d8c018e3109-g.webp?v=1784962025",
+        "url": "https://shop.winestoreorbeliani.ge/en/product/mvm-wine-saperavi-2024"
+      },
+      {
+        "id": "orbeliani:4860117800155",
+        "title": "Kisi Qvevri 2021",
+        "price": 38,
+        "currency": "GEL",
+        "image": "https://shop.winestoreorbeliani.ge/assets/uploads/products/seo/prod-63423ec832ecfbe7-g.webp?v=1787650370",
+        "url": "https://shop.winestoreorbeliani.ge/en/product/ikalto-winery-kisi-kvevri-2021"
+      },
+      {
+        "id": "orbeliani:5065018339349",
+        "title": "Mukuzani 2021",
+        "price": 45,
+        "currency": "GEL",
+        "image": "https://shop.winestoreorbeliani.ge/assets/uploads/products/seo/prod-48ba6c4d4f7bb3cf-g.webp?v=1789726869",
+        "url": "https://shop.winestoreorbeliani.ge/en/product/tera-qissi-mukuzani-2021"
+      },
+      {
+        "id": "orbeliani:4860006705646",
+        "title": "Saperavi Unfiltered - Sulfite-Free 2021",
+        "price": 55,
+        "currency": "GEL",
+        "image": "https://shop.winestoreorbeliani.ge/assets/uploads/products/seo/prod-71b656eede3aad2e-g.webp?v=1786530208",
+        "url": "https://shop.winestoreorbeliani.ge/en/product/mildiani-saperavi-gaufiltravi-ugogirdo-2021"
+      },
+      {
+        "id": "orbeliani:1640/176",
+        "title": "Mukuzani 2020",
+        "price": 90,
+        "currency": "GEL",
+        "image": "https://shop.winestoreorbeliani.ge/assets/uploads/products/seo/prod-5524affaa9bb8848-g.webp?v=1789725861",
+        "url": "https://shop.winestoreorbeliani.ge/en/product/svanidze-mukuzani-2020"
+      }
+    ],
+    "delivery": [
+      {
+        "area": "Tbilisi",
+        "price_gel": null,
+        "eta": "Same day",
+        "note": "Orders placed during store hours (until 23:00) are delivered the same day; after 23:00, the next day. The fee is calculated at checkout from the order total and the address; larger orders may qualify for free delivery. The courier calls ahead to agree the time and may ask for ID (18+)."
+      }
+    ],
+    "payment": [
+      "Card or cash"
+    ],
+    "order_channels": [
+      {
+        "kind": "website",
+        "address": "https://shop.winestoreorbeliani.ge"
+      },
+      {
+        "kind": "whatsapp",
+        "address": "https://wa.me/995599224407"
+      },
+      {
+        "kind": "phone",
+        "address": "+995 599 224 407"
+      },
+      {
+        "kind": "instagram",
+        "address": "https://www.instagram.com/wine_store__orbeliani",
+        "note": "DM"
+      }
+    ],
+    "contact": {
+      "phone": "+995 599 224 407",
+      "address": [
+        "16 Anton Purtseladze St (Orbeliani Square), Tbilisi"
+      ]
+    },
+    "socials": {
+      "instagram": "https://www.instagram.com/wine_store__orbeliani",
+      "telegram": "https://t.me/+fWVqJUGa8NtmNThi",
+      "whatsapp": "https://wa.me/995599224407"
+    },
+    "policies": {
+      "delivery": "https://shop.winestoreorbeliani.ge/en/delivery-returns",
+      "about": "https://shop.winestoreorbeliani.ge/en/about-us",
+      "terms": "https://shop.winestoreorbeliani.ge/ka/terms"
+    },
+    "age_restricted": {
+      "min_age": 18,
+      "note": "Alcohol: sold and delivered only to people aged 18 or over (Georgian law). Never buy for a minor."
+    },
+    "notes": "Tasting packages on site (Introductory, Classic, Premium, with Georgian cheese and snacks).",
+    "mcp": {
+      "this_shop": "/m/orbeliani/mcp",
+      "all_shops": "/mcp"
+    },
+    "profile_built_at": "2026-11-28T14:01:24.978Z"
+  },
+  {
+    "id": "wineland",
+    "name": "Wineland",
+    "website": "https://wineland.ge",
+    "logo": "https://wineland.ge/og-image.png",
+    "sells": "Online Georgian wine shop: wines from Georgian producers, each with style, grape, region and PDO, plus spirits such as brandy.",
+    "city": "Tbilisi (Davit Gamrekeli St 3); delivers across Georgia",
+    "languages": [
+      "English"
+    ],
+    "catalog_language": "English",
+    "status": "live",
+    "source": {
+      "kind": "website",
+      "read_method": "product markup (schema.org JSON-LD)",
+      "platform": "Next.js app",
+      "pages_read": "/products/",
+      "sitemaps": [
+        "https://wineland.ge/sitemap.xml"
+      ],
+      "product_pages_found": 235
+    },
+    "permission": {
+      "robots_allows_us": true,
+      "crawlers_blocked": []
+    },
+    "catalog": {
+      "products": 235,
+      "in_stock": 208,
+      "out_of_stock": 27,
+      "stock_unknown": 0,
+      "with_photos": 235,
+      "price": {
+        "min": 10.49,
+        "median": 36.49,
+        "max": 309.99,
+        "currency": "GEL"
+      },
+      "categories": {
+        "wine": 218,
+        "dry": 154,
+        "red": 74,
+        "white": 74,
+        "amber": 44,
+        "semi-sweet": 28,
+        "other": 16,
+        "rosé": 12,
+        "semi-dry": 11,
+        "sparkling": 8
+      },
+      "imported_at": "2026-11-28T13:55:08.125Z",
+      "discovered": 235,
+      "skipped": 0,
+      "errors": 0
+    },
+    "highlights": [
+      {
+        "id": "wineland:10020",
+        "title": "Akhmeteli Tibaani",
+        "price": 14.99,
+        "currency": "GEL",
+        "image": "https://media.qnarigroup.com/IQa0UQfPhjzj7ftLCXfI4og1djT1KQ1PO_6m4t_XC60/fn:akhmeteli-tibaani-square/rs:fit:500:500:0:1/el:true/bg:ffffff/pd:15/f:png/Z3M6Ly9xbmFyaWNvbW1lcmNlL3N0YXRpYy8yYWRhYmEyOWU2ZTFiYzRkYzQ2YjE4MzgxYjEwZDQ0MS5wbmc",
+        "url": "https://wineland.ge/products/akhmeteli-tibaani/10020"
+      },
+      {
+        "id": "wineland:10229",
+        "title": "Avandi Avandari Rkatsiteli Amber",
+        "price": 23.49,
+        "currency": "GEL",
+        "image": "https://media.qnarigroup.com/ZnOHUxUaqRvIEhuUszUS7ck4oYbfV3YBkcg978HtsmA/fn:avandi-avandari-rkatsiteli-amber-square/rs:fit:500:500:0:1/el:true/bg:ffffff/pd:15/f:png/Z3M6Ly9xbmFyaWNvbW1lcmNlL3N0YXRpYy85YWY2OWQwMWY0OWIzYzQyYTJlMWQ3NDY3ZTBjNTkwOC5wbmc",
+        "url": "https://wineland.ge/products/avandi-avandari-rkatsiteli-amber/10229"
+      },
+      {
+        "id": "wineland:10223",
+        "title": "Eclipse Estate Esabi-Saperavi",
+        "price": 34.99,
+        "currency": "GEL",
+        "image": "https://media.qnarigroup.com/LsqvxEGlglANhguN10BZYRL4eG94KUhAeO-ZDONnpAk/fn:eclipse-estate-esabi-daperavi-square/rs:fit:500:500:0:1/el:true/bg:ffffff/pd:15/f:png/Z3M6Ly9xbmFyaWNvbW1lcmNlL3N0YXRpYy9hN2FmODMwOWNlZWUzNTZmNTU5ZmExYWVlMWFmZTM5OS5wbmc",
+        "url": "https://wineland.ge/products/eclipse-estate-esabi-daperavi/10223"
+      },
+      {
+        "id": "wineland:10037",
+        "title": "Kardanakhi 1888 Mtsvane",
+        "price": 38.49,
+        "currency": "GEL",
+        "image": "https://media.qnarigroup.com/rzgqkdPdzSOW8l0UCDPOVS0K3XO2MKZt1NW2r3hS98c/fn:kardanakhi-1888-mtsvane-square/rs:fit:500:500:0:1/el:true/bg:ffffff/pd:15/f:png/Z3M6Ly9xbmFyaWNvbW1lcmNlL3N0YXRpYy9kNzI1OGYwMjFjNzYzNjM1N2Y0Y2Y2NDY1NDI2YTg4My5wbmc",
+        "url": "https://wineland.ge/products/kardanakhi-1888-mtsvane/10037"
+      },
+      {
+        "id": "wineland:10128",
+        "title": "Gulordava Family Winery Rkatsiteli Qvevri",
+        "price": 46.49,
+        "currency": "GEL",
+        "image": "https://media.qnarigroup.com/0myMJooTizFVaKNbfa6xvzIeZl0K3jYQLmgJzfD9evM/fn:gulordava-rkatsiteli-qvevri-square/rs:fit:500:500:0:1/el:true/bg:ffffff/pd:15/f:png/Z3M6Ly9xbmFyaWNvbW1lcmNlL3N0YXRpYy9iNDMzN2M1YjZiMDcwMTlmMDA4MTVjYzE3YjM5MzJjYy5wbmc",
+        "url": "https://wineland.ge/products/gulordava-rkatsiteli-qvevri/10128"
+      },
+      {
+        "id": "wineland:10127",
+        "title": "Gulordava Family Winery Kisi Qvevri Oak",
+        "price": 60.99,
+        "currency": "GEL",
+        "image": "https://media.qnarigroup.com/W2H1E_ZNh6QoJFzMPrDY230rGxG-uZqy4YwxuPU2ymA/fn:gulordava-kisi-qvevri-oak-square/rs:fit:500:500:0:1/el:true/bg:ffffff/pd:15/f:png/Z3M6Ly9xbmFyaWNvbW1lcmNlL3N0YXRpYy80MGM4NjU1Y2ZmMGU0MDY2NTVmNzVlMDBiOWUxNmM2ZS5wbmc",
+        "url": "https://wineland.ge/products/gulordava-kisi-qvevri-oak/10127"
+      }
+    ],
+    "delivery": [
+      {
+        "area": "Tbilisi",
+        "price_gel": null,
+        "free_over_gel": 100,
+        "eta": "1–3 business days",
+        "note": "Fee shown at checkout."
+      },
+      {
+        "area": "Regions of Georgia",
+        "price_gel": null,
+        "free_over_gel": 200,
+        "eta": "1–3 business days",
+        "note": "All major regions; fee shown at checkout."
+      },
+      {
+        "area": "Pickup in Tbilisi (Davit Gamrekeli St 3)",
+        "price_gel": 0,
+        "eta": "during business hours",
+        "note": "Free."
+      }
+    ],
+    "payment": [
+      "Card online",
+      "Cash on local pickup"
+    ],
+    "order_channels": [
+      {
+        "kind": "website",
+        "address": "https://wineland.ge"
+      },
+      {
+        "kind": "phone",
+        "address": "+995 591 70 83 04"
+      },
+      {
+        "kind": "instagram",
+        "address": "https://www.instagram.com/wineland.ge",
+        "note": "DM"
+      }
+    ],
+    "contact": {
+      "phone": "+995 591 70 83 04",
+      "address": [
+        "Davit Gamrekeli St 3, Tbilisi"
+      ]
+    },
+    "socials": {
+      "facebook": "https://www.facebook.com/wineland.ge",
+      "instagram": "https://www.instagram.com/wineland.ge",
+      "tiktok": "https://www.tiktok.com/@wineland.ge"
+    },
+    "policies": {
+      "delivery": "https://wineland.ge/delivery",
+      "terms": "https://wineland.ge/terms",
+      "returns": "https://wineland.ge/return-policy",
+      "faq": "https://wineland.ge/faq",
+      "contact": "https://wineland.ge/contact"
+    },
+    "age_restricted": {
+      "min_age": 18,
+      "note": "Alcohol: sold and delivered only to people aged 18 or over (Georgian law). Never buy for a minor."
+    },
+    "mcp": {
+      "this_shop": "/m/wineland/mcp",
+      "all_shops": "/mcp"
+    },
+    "profile_built_at": "2026-11-28T14:01:25.191Z"
+  },
+  {
+    "id": "winedelivery",
+    "name": "WineDelivery.ge",
+    "website": "https://www.winedelivery.ge",
+    "logo": "https://static.wixstatic.com/media/8a71f2_e18fe57f949f4f1b8d1d60510386bfc9%7Emv2.png/v1/fit/w_2500,h_1330,al_c/8a71f2_e18fe57f949f4f1b8d1d60510386bfc9%7Emv2.png",
+    "sells": "Wine delivery in Tbilisi, open 24/7: Georgian wines picked by a sommelier (qvevri, amber, sparkling, red, white, tap wine), gift boxes and accessories.",
+    "city": "Tbilisi (15 Paliashvili St)",
+    "hours": "24/7",
+    "languages": [
+      "English"
+    ],
+    "catalog_language": "English",
+    "status": "live",
+    "source": {
+      "kind": "website",
+      "read_method": "product markup (schema.org JSON-LD)",
+      "platform": "Wix",
+      "pages_read": "/product-page/",
+      "sitemaps": [
+        "https://www.winedelivery.ge/sitemap.xml"
+      ],
+      "product_pages_found": 341
+    },
+    "permission": {
+      "robots_allows_us": true,
+      "crawlers_blocked": [
+        "petalbot"
+      ]
+    },
+    "catalog": {
+      "products": 341,
+      "in_stock": 338,
+      "out_of_stock": 3,
+      "stock_unknown": 0,
+      "with_photos": 341,
+      "price": {
+        "min": 5,
+        "median": 42.5,
+        "max": 2050,
+        "currency": "GEL"
+      },
+      "categories": {
+        "wine": 310,
+        "dry": 75,
+        "white": 50,
+        "qvevri": 40,
+        "red": 38,
+        "spirits": 31,
+        "chacha": 22,
+        "sparkling": 21,
+        "semi-sweet": 18,
+        "rosé": 14,
+        "brandy": 9,
+        "semi-dry": 3,
+        "amber": 3,
+        "sweet": 2
+      },
+      "imported_at": "2026-11-28T14:00:53.947Z",
+      "discovered": 341,
+      "skipped": 0,
+      "errors": 0
+    },
+    "highlights": [
+      {
+        "id": "winedelivery:a9a8f82c1349",
+        "title": "Georgian Sun - Rkatsiteli Mtsvane White Dry",
+        "price": 20,
+        "currency": "GEL",
+        "image": "https://static.wixstatic.com/media/8a71f2_8589a8f4abd74942a11c9a294bc471e0~mv2.png/v1/fit/w_500,h_500,q_90/file.png",
+        "url": "https://www.winedelivery.ge/product-page/georgian-sun-rkatsiteli-mtsvane-white-dry"
+      },
+      {
+        "id": "winedelivery:18771462cd1c",
+        "title": "Lento Winery - Rkatsiteli Qvevri White Dry",
+        "price": 31,
+        "currency": "GEL",
+        "image": "https://static.wixstatic.com/media/8a71f2_2fb5ce8e128549dbb0b2a7be69607f92~mv2.png/v1/fit/w_500,h_500,q_90/file.png",
+        "url": "https://www.winedelivery.ge/product-page/lento-winery-rkatsiteli-qvevri-white-dry"
+      },
+      {
+        "id": "winedelivery:8ef7a4105a23",
+        "title": "Karalashvili 1396 - Rose Semi-Sweet 1+1",
+        "price": 40,
+        "currency": "GEL",
+        "image": "https://static.wixstatic.com/media/8a71f2_e0e7a2a8630a4f2ea436e1351fe16c1a~mv2.png/v1/fit/w_500,h_500,q_90/file.png",
+        "url": "https://www.winedelivery.ge/product-page/karalashvili-1396-rose-semi-sweet-11"
+      },
+      {
+        "id": "winedelivery:56f3cf7e9586",
+        "title": "Kvareli Marani - Saperavi Red Dry",
+        "price": 43,
+        "currency": "GEL",
+        "image": "https://static.wixstatic.com/media/8a71f2_6dc6781945bf46fcb3839f6acfdabaea~mv2.png/v1/fit/w_500,h_500,q_90/file.png",
+        "url": "https://www.winedelivery.ge/product-page/kvareli-marani-saperavi-red-dry"
+      },
+      {
+        "id": "winedelivery:14ac9b3d99c4",
+        "title": "Pirveli Winery - Saperavi Qvevri Red Dry",
+        "price": 51,
+        "currency": "GEL",
+        "image": "https://static.wixstatic.com/media/8a71f2_f972a2b3a02e4164b64e8d2b2ec17545~mv2.png/v1/fit/w_500,h_500,q_90/file.png",
+        "url": "https://www.winedelivery.ge/product-page/pirveli-winery-saperavi-qvevri-red-dry"
+      },
+      {
+        "id": "winedelivery:1826845ccd3f",
+        "title": "Nimbi - Saperavi (Gift Box)",
+        "price": 70,
+        "currency": "GEL",
+        "image": "https://static.wixstatic.com/media/8a71f2_66584b887fde4689a95adc0367c78643~mv2.png/v1/fit/w_500,h_500,q_90/file.png",
+        "url": "https://www.winedelivery.ge/product-page/nimbi-saperavi-gift-box"
+      }
+    ],
+    "delivery": [
+      {
+        "area": "Tbilisi",
+        "price_gel": null,
+        "free_over_gel": 150,
+        "eta": "1–2 hours, 24/7",
+        "note": "The homepage says 'anywhere in Tbilisi in 60 minutes', the FAQ '1–2 hours'. The fee below 150 GEL isn't stated (to confirm)."
+      }
+    ],
+    "payment": [
+      "On the shop's own checkout (methods to confirm)"
+    ],
+    "order_channels": [
+      {
+        "kind": "website",
+        "address": "https://www.winedelivery.ge"
+      },
+      {
+        "kind": "whatsapp",
+        "address": "https://wa.me/+995555559922"
+      },
+      {
+        "kind": "phone",
+        "address": "+995 555 55 99 22"
+      },
+      {
+        "kind": "instagram",
+        "address": "https://www.instagram.com/winedeliveryge",
+        "note": "DM"
+      }
+    ],
+    "contact": {
+      "phone": "+995 555 55 99 22",
+      "address": [
+        "15 Paliashvili St, Tbilisi"
+      ]
+    },
+    "socials": {
+      "facebook": "https://www.facebook.com/winedeliveryge",
+      "instagram": "https://www.instagram.com/winedeliveryge",
+      "whatsapp": "https://wa.me/+995555559922"
+    },
+    "policies": {
+      "faq": "https://www.winedelivery.ge/faq"
+    },
+    "age_restricted": {
+      "min_age": 18,
+      "note": "Alcohol: sold and delivered only to people aged 18 or over (Georgian law). Never buy for a minor."
+    },
+    "mcp": {
+      "this_shop": "/m/winedelivery/mcp",
+      "all_shops": "/mcp"
+    },
+    "profile_built_at": "2026-11-28T14:01:25.350Z"
+  },
+  {
+    "id": "alcozon",
+    "name": "Alcozon",
+    "website": "https://alcozon.ge",
+    "logo": "http://www.alcozon.ge/cdn/shop/files/alcozon_8f363bca-9130-4807-901b-7bcf95e53d2c.png?v=1763050058",
+    "sells": "Online wine and spirits store in Tbilisi: Georgian and imported wines (red, white, amber, rosé, sparkling, Champagne), chacha, whisky, gin, rum, tequila, liqueurs, gift boxes, cocktail sets and bar tools; cold delivery available.",
+    "city": "Tbilisi (8 Dimitri Arakishvili St)",
+    "languages": [
+      "English",
+      "Georgian"
+    ],
+    "catalog_language": "English",
+    "status": "live",
+    "source": {
+      "kind": "website",
+      "read_method": "the shop's product feed (Shopify /products.json)",
+      "platform": "Shopify",
+      "pages_read": "whole sitemap",
+      "sitemaps": [],
+      "product_pages_found": 4
+    },
+    "permission": {
+      "robots_allows_us": true,
+      "crawlers_blocked": []
+    },
+    "catalog": {
+      "products": 841,
+      "in_stock": 841,
+      "out_of_stock": 0,
+      "stock_unknown": 0,
+      "with_photos": 841,
+      "price": {
+        "min": 3.75,
+        "median": 58,
+        "max": 2200,
+        "currency": "GEL"
+      },
+      "categories": {
+        "wine": 471,
+        "dry": 385,
+        "spirits": 264,
+        "red": 162,
+        "white": 153,
+        "sparkling": 99,
+        "whisky": 77,
+        "amber": 42,
+        "rosé": 42,
+        "accessories": 40,
+        "vodka": 34,
+        "gin": 33,
+        "qvevri": 27,
+        "prosecco": 24,
+        "gift set": 24,
+        "tequila": 22,
+        "rum": 20,
+        "semi-sweet": 19,
+        "cocktail": 17,
+        "sweet": 17,
+        "champagne": 15,
+        "liqueur": 14,
+        "chacha": 13,
+        "food": 12,
+        "brandy": 12,
+        "bourbon": 10,
+        "mixer": 9,
+        "bitters": 8,
+        "vermouth": 8,
+        "cava": 6,
+        "gift box": 6,
+        "soft drink": 5,
+        "aperitif": 5,
+        "non-alcoholic": 4,
+        "crémant": 4,
+        "beer": 4,
+        "semi-dry": 3,
+        "pét-nat": 3,
+        "lambrusco": 3,
+        "cognac": 2,
+        "fruit wine": 1,
+        "other": 1,
+        "mezcal": 1,
+        "absinthe": 1
+      },
+      "imported_at": "2026-11-28T14:00:51.408Z",
+      "discovered": 4,
+      "skipped": 0,
+      "errors": 0
+    },
+    "highlights": [
+      {
+        "id": "alcozon:8660115652762",
+        "title": "Vacu Vin Bottle Stoppers Set (Netherlands)",
+        "price": 22,
+        "currency": "GEL",
+        "image": "https://cdn.shopify.com/s/files/1/0663/7053/5578/files/1_e4ccc80d-cb38-4e6f-bfba-7105fbaee0aa.png?v=1761496206",
+        "url": "https://alcozon.ge/products/vacu-vin-bottle-stoppers-set"
+      },
+      {
+        "id": "alcozon:8805125652634",
+        "title": "Tiko Estate Wine Orange Kisi 2023 750ml 13% (Georgia)",
+        "price": 38,
+        "currency": "GEL",
+        "image": "https://cdn.shopify.com/s/files/1/0663/7053/5578/files/8805125652634-cold-ready-20261009.png?v=1791550175",
+        "url": "https://alcozon.ge/products/tiko-estate-wine-orange-kisi"
+      },
+      {
+        "id": "alcozon:8520339587226",
+        "title": "Berceo Crianza Tempranillo 2020 Dry Red wine 750ml 13.5% (Spain)",
+        "price": 50,
+        "currency": "GEL",
+        "image": "https://cdn.shopify.com/s/files/1/0663/7053/5578/files/berceo-crianza-2020-front.png?v=1790873608",
+        "url": "https://alcozon.ge/products/berceo-crianza-tempranillo-2020-dry-red-wine"
+      },
+      {
+        "id": "alcozon:8521845211290",
+        "title": "Bimbili Aleksandrouli Red Wine 750ml 14% (2020, Georgia)",
+        "price": 70,
+        "currency": "GEL",
+        "image": "https://cdn.shopify.com/s/files/1/0663/7053/5578/files/571dfae4e48a21371fc3a8e3ef5b8818873ce2928b62b3ccde0ad80d5c65b845.png?v=1783232769",
+        "url": "https://alcozon.ge/products/bimbili-aleksandrouli-red-wine-750ml-14-2020-georgia"
+      },
+      {
+        "id": "alcozon:8588992577690",
+        "title": "Monticino Rosso Conte Brutti Metodo Classico Rose Sparkling (Italy)",
+        "price": 110,
+        "currency": "GEL",
+        "image": "https://cdn.shopify.com/s/files/1/0663/7053/5578/files/25fd637802b0d1caa875b2957d4e40cd4b3df3ab8b5d603e944de9232806567b.png?v=1783232558",
+        "url": "https://alcozon.ge/products/fattoria-monticino-rosso-conte-brutti-metodo-classico-rose-sparkling-wine-italy-750ml"
+      },
+      {
+        "id": "alcozon:8731795914906",
+        "title": "Speymhor 12 Year Old Single Malt Scotch Whisky 700ml 40%",
+        "price": 220,
+        "currency": "GEL",
+        "image": "https://cdn.shopify.com/s/files/1/0663/7053/5578/files/speymhor-12-front-gift-tube-white.png?v=1789904732",
+        "url": "https://alcozon.ge/products/speymhor-12-year-old-single-malt-scotch-whisky-700ml-40-scotland"
+      }
+    ],
+    "delivery": [
+      {
+        "area": "Tbilisi",
+        "price_gel": 5,
+        "free_over_gel": 200,
+        "eta": "15–60 minutes",
+        "note": "Minimum order 50 GEL for delivery: 5 GEL for orders of 50–199.99 GEL, free from 200 GEL. Pickup available, with no minimum.",
+        "min_order_gel": 50
+      }
+    ],
+    "payment": [
+      "Secure online payment on the shop's checkout (methods to confirm)"
+    ],
+    "order_channels": [
+      {
+        "kind": "website",
+        "address": "https://alcozon.ge"
+      },
+      {
+        "kind": "phone",
+        "address": "+995 574 000 919"
+      },
+      {
+        "kind": "instagram",
+        "address": "https://www.instagram.com/alcozon.store",
+        "note": "DM"
+      }
+    ],
+    "contact": {
+      "phone": "+995 574 000 919",
+      "address": [
+        "8 Dimitri Arakishvili St, 0179 Tbilisi"
+      ]
+    },
+    "socials": {
+      "instagram": "https://www.instagram.com/alcozon.store"
+    },
+    "policies": {
+      "delivery": "https://alcozon.ge/policies/shipping-policy",
+      "contact": "https://alcozon.ge/policies/contact-information",
+      "about": "https://alcozon.ge/pages/about-us"
+    },
+    "age_restricted": {
+      "min_age": 18,
+      "note": "Alcohol: sold and delivered only to people aged 18 or over (Georgian law). Never buy for a minor."
+    },
+    "mcp": {
+      "this_shop": "/m/alcozon/mcp",
+      "all_shops": "/mcp"
+    },
+    "profile_built_at": "2026-11-28T14:01:25.881Z"
   }
 ]

@@ -50,6 +50,8 @@ node src/importer/run.ts example
 
 Use `run.ts` for the import, not `start_import` through `mcp-call.ts`: that script stops the server when the call returns, which would stop a background import too.
 
+If the shop runs on Shopify (`/products.json` answers), don't read its pages: use the feed. The recipe needs only `"discovery": { "feed": { "kind": "shopify" } }` and a `category.by_type` map from the shop's product types to our words. The whole catalog arrives in a few requests.
+
 If the shop belongs to a field with a vocabulary in `data/vocab/` (for example flowers), add `"vocab": "flowers"` to its recipe, so every product gets English tags at import. A Georgian-only shop then turns up for English searches too.
 
 Then rebuild the merchant profiles for the dashboard (and `GET /merchants`):

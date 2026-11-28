@@ -84,6 +84,8 @@ When product URLs carry no category (Biblusi: `/products/<id>`), the category co
   - the category comes from the URL path words, then `by_attribute`, then `fallback`.
 - A page without Product JSON-LD is skipped. Reading such pages without structured data is a roadmap item.
 
+**Feeds (`src/importer/shopify.ts`).** A recipe with `"discovery": { "feed": { "kind": "shopify" } }` is read from the shop's public product feed instead of its pages: `/products.json?limit=250&page=N`, 250 products per request (Alcozon: 841 products in 4 requests). Each product gives the price of the cheapest available variant, the regular price when it's on sale (`attributes.regular_price`), stock across variants, photos, producer (`vendor`), description and single-value options as attributes (Country, Sweetness…). The category comes from the shop's product type through the recipe's `category.by_type` map (`"Red Wine": ["wine", "red"]`), else the type itself. `source.method` is `feed`. Live checks read `/products/<handle>.js`. The importer interface grew two optional members for this: `parseMany` (one feed page → many products) and `liveUrl`.
+
 ## 3. Fetching: `src/lib/http.ts`
 
 Every request goes through `fetchPage()`:

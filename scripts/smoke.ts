@@ -59,7 +59,9 @@ const co = await tool("create_checkout", { items: [{ id: ids[0], quantity: 2 }, 
 for (const c of co.checkouts ?? []) console.log("  ", c.merchant, "| items", c.subtotal.amount, "| delivery", c.delivery.cost_gel, c.delivery.arrives ?? "", "| total", c.total.amount, LIVE ? "| live: " + c.items.map((i: any) => i.live?.status).join(",") : "");
 check(co.checkouts?.[0]?.items?.[0]?.quantity === 3, "repeated items are merged");
 check(co.totals?.total > 0 && co.checkouts.length === 2, "totals across two shops");
-const region = await tool("create_checkout", { items: [{ id: ids[0], quantity: 8 }], delivery_area: "ბათუმი", verify: false });
+// 8000 Vintages prices regional delivery by bottle count (other wine shops deliver in Tbilisi only).
+const v8000 = wine.results.find((r: any) => r.merchant_id === "8000vintages")?.id ?? ids[0];
+const region = await tool("create_checkout", { items: [{ id: v8000, quantity: 8 }], delivery_area: "ბათუმი", verify: false });
 check(region.checkouts?.[0]?.delivery?.cost_gel === 30, "Batumi in Georgian: 8 bottles = 30 ₾ regional delivery");
 const flower = roses.results.find((r: any) => r.merchant_id === "lilat" || r.merchant_id === "flowerstore" || r.merchant_id === "amelie");
 if (flower) {

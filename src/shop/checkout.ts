@@ -63,6 +63,7 @@ export interface DeliveryQuote {
   arrives?: string;                   // estimate, in Tbilisi time
   free_over_gel?: number;
   free_delivery_gap_gel?: number;     // add this much to get free delivery
+  below_minimum_gel?: number;         // the order is this much below the shop's minimum for delivery
   note?: string;
   other_options?: string[];           // express, exact time, pickup…
 }
@@ -92,6 +93,9 @@ export function quoteDelivery(m: Merchant, area: string, itemCount: number, subt
     if (mm) { cost = Number(mm[1]); costNote = "typical price for this district; the shop confirms it"; }
   }
   if (cost == null) costNote = rule.note ?? "the shop confirms the price";
+  // Below the shop's minimum order for delivery: say so (the buyer adds items or picks up instead).
+  const short = rule.min_order_gel != null && subtotal < rule.min_order_gel ? round(rule.min_order_gel - subtotal) : 0;
+  if (short) costNote = `below the ${rule.min_order_gel} ₾ minimum for delivery: add ${short.toFixed(2)} ₾ more, or pick up`;
   let gap: number | undefined;
   if (rule.free_over_gel != null && cost != null) {
     if (subtotal >= rule.free_over_gel) { cost = 0; costNote = `free over ${rule.free_over_gel} ₾`; }
@@ -105,6 +109,7 @@ export function quoteDelivery(m: Merchant, area: string, itemCount: number, subt
     ...(arrivalEstimate(rule, now) ? { arrives: arrivalEstimate(rule, now) } : {}),
     ...(rule.free_over_gel != null ? { free_over_gel: rule.free_over_gel } : {}),
     ...(gap ? { free_delivery_gap_gel: gap } : {}),
+    ...(short ? { below_minimum_gel: short } : {}),
     ...(rule.note && rule.note !== costNote ? { note: rule.note } : {}),
     ...(pool.length > 1 ? { other_options: pool.filter(r => r !== rule).map(describe) } : {}),
   };
@@ -265,6 +270,7 @@ export async function buildCheckout(products: Product[], merchants: Merchant[], 
       changed.length ? `Prices changed on the shop's site since our catalog read them: ${changed.join("; ")}. Say so.` : "",
       problems.length ? "Some items can't be bought now (see problems): offer alternatives with search_catalog." : "",
       checkouts.some(c => (c.delivery.free_delivery_gap_gel ?? Infinity) <= 60) ? "Free delivery is within 60 ₾ for at least one shop (free_delivery_gap_gel): you may suggest one more item to reach it." : "",
+      checkouts.some(c => c.delivery.below_minimum_gel) ? "At least one shop won't deliver an order this small (below_minimum_gel): say so, and suggest adding items or picking up." : "",
       checkouts.some(c => c.age_restricted) ? "Alcohol is 18+: the buyer confirms their age on the shop's site; never buy for a minor." : "",
     ].filter(Boolean).join(" "),
   };

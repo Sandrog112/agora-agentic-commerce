@@ -36,11 +36,13 @@ export async function checkLive(p: Product): Promise<LiveCheck> {
   const recipe = loadRecipe(p.merchant_id);
   if (!recipe) return { ...base, status: "not_checked", reason: "no recipe for this shop" };
   try {
-    const url = withQuery(p.url, recipe.discovery.url_query);
+    const imp = recipeImporter(recipe);
+    // Feed shops (e.g. Shopify) are read from their product endpoint; the rest from the product page.
+    const url = imp.liveUrl ? imp.liveUrl(p.url) : withQuery(p.url, recipe.discovery.url_query);
     const page = await fetchPage(url, { ttlHours: LIVE_TTL_HOURS });
     if (page.status === 404 || page.status === 410) return { ...base, status: "out_of_stock", in_stock: false, checked_at: page.fetchedAt, reason: "the product page is gone" };
     if (page.status !== 200) return { ...base, status: "not_checked", reason: `the shop answered ${page.status}` };
-    const now = recipeImporter(recipe).parse(url, page.body, page.fetchedAt);
+    const now = imp.parse(url, page.body, page.fetchedAt);
     if (!now) return { ...base, status: "not_checked", checked_at: page.fetchedAt, reason: "couldn't read the price on the page" };
     const price = now.price;
     const status: LiveStatus = now.in_stock === false ? "out_of_stock"

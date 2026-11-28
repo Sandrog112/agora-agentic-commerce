@@ -48,7 +48,7 @@
 | Path | Detected by | How it reads | Model used for | `source.method` |
 |---|---|---|---|---|
 | **Website: markup** | Product data (JSON-LD) on sample pages | The existing importer | Category and attribute mapping (once) | `jsonld` |
-| **Website: feed** | `/products.json` answers (Shopify) | Feed reader: whole catalog in a few requests | Mapping tags and options to attributes (once) | `feed` |
+| **Website: feed** ✅ built | `/products.json` answers (Shopify) | Feed reader (`src/importer/shopify.ts`): whole catalog in a few requests | Mapping the shop's product types to categories (once, `by_type`) | `feed` |
 | **Website: page** | Prices and cart buttons in the HTML, no markup | Importer applies CSS selectors from the recipe | **Agent** finds and tests the selectors | `selectors` |
 | **Website: browser** | Page is an empty shell, or 403 to plain fetchers | Playwright renders the page under our honest bot name, then markup or page | Same as above | `rendered` |
 | **Instagram** | `instagram.com/<name>` or `@name` | **Business Discovery** (official API, no seller login): bio, website, posts (caption, link, date, photo) | One call per post: is this a product? name, price, flowers, colours, size | `llm`, needs review |

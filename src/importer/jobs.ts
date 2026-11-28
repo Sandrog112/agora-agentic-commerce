@@ -59,8 +59,13 @@ export async function runImport(imp: Importer, limit: number, onProgress?: (s: J
     for (const url of urls) {
       try {
         const page = await fetchPage(url);
-        const p = page.status === 200 ? imp.parse(url, page.body, page.fetchedAt) : null;
-        if (p) { products.push(p); s.imported++; } else s.skipped++;
+        if (imp.parseMany) {   // a feed page: many products at once
+          const ps = page.status === 200 ? imp.parseMany(url, page.body, page.fetchedAt) : [];
+          if (ps.length) { products.push(...ps); s.imported += ps.length; } else s.skipped++;
+        } else {
+          const p = page.status === 200 ? imp.parse(url, page.body, page.fetchedAt) : null;
+          if (p) { products.push(p); s.imported++; } else s.skipped++;
+        }
       } catch (e: any) { s.errors++; s.last_error = `${url}: ${e.message}`; }
       s.done++;
       s.eta_minutes = Math.round(((Date.now() - t0) / s.done) * (s.total - s.done) / 60000);

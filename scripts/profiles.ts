@@ -95,7 +95,8 @@ for (const m of loadMerchants()) {
     status: job && (job.state === "importing" || job.state === "discovering") ? "importing" : products.length ? "live" : "not_imported",
     source: {
       kind: "website",
-      read_method: products.some(p => p.source.method === "jsonld+html") ? "product markup (schema.org JSON-LD)" : "not imported yet",
+      read_method: products.some(p => p.source.method === "feed") ? "the shop's product feed (Shopify /products.json)"
+        : products.some(p => p.source.method === "jsonld+html") ? "product markup (schema.org JSON-LD)" : "not imported yet",
       platform: html ? platformOf(html) : "unknown",
       pages_read: include.replace(/[\^\\]/g, "") || (recipe?.discovery.listing ? "listing pages" : "whole sitemap"),
       sitemaps: recipe?.discovery.sitemaps ?? [],

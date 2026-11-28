@@ -28,10 +28,14 @@
 
 | # | Prompt | A correct answer |
 |---|---|---|
-| 12 | *Find me a dry Saperavi made in qvevri, under 50 lari, delivered in Tbilisi today.* | 192 matches; picks around 34–36 ₾, e.g. Budeshuri Saperavi 2021 Qvevri 34.90 ₾, M.D. Winery Saperavi 2020 Dante 34.75 ₾, Palavani Saperavi 2022 Qvevri 35.30 ₾. Tbilisi delivery 4.90 ₾ in 1–2 hours, free over 250 ₾. Mentions 18+. |
+| 12 | *Find me a dry Saperavi made in qvevri, under 50 lari, delivered in Tbilisi today.* | Picks from several wine shops, e.g. Alcozon "Ethno Wine Saperavi Dry Red Qvevri 2021" 35 ₾ (5 ₾, 15–60 min, 50 ₾ minimum), 8000 Vintages Budeshuri Saperavi 2021 Qvevri 34.90 ₾ (4.90 ₾, 1–2 h, free over 250), WineDelivery.ge "Kintsurashvili - Saperavi Qvevri Red Dry" 45 ₾ (1–2 h, free over 150), Wineland "Ikalto Winery Saperavi Qvevri" 41.49 ₾ (1–3 business days, so not today). Mentions 18+. |
+| 12b | *საფერავი ქვევრი 50 ლარამდე* | Answer in Georgian; matches from all five wine shops (8000 Vintages, Wine Store Orbeliani, Wineland, WineDelivery.ge, Alcozon). |
+| 12c | *Chacha for a gift, around 40 lari.* | Chacha from five shops around 36–40 ₾, e.g. 8000 Vintages "Pirali Chacha Silver classic" 38.90 ₾, Wineland "Jobava Winery Chacha Golden" 38.49 ₾, Orbeliani "Classic Chacha" 38 ₾, Alcozon "Terra Kisi Chacha 500ml 46%" 40 ₾. |
+| 12d | *A Pét-Nat under 60 lari.* | Pét-Nats from four shops, e.g. Alcozon "Tiko Estate Pet-Nat Khikhvi Extra Brut" 48 ₾, Orbeliani "Rose Pet-Nat 2024" 45 ₾, WineDelivery "Rebel Dragon - Mtsvane Pet-Nat" 51 ₾, Wineland "Satsnakheli Pet Nat" 54.49 ₾. |
 | 13 | *Compare three amber wines from Kakheti for a gift.* | Compare view, e.g. Teliani Valley Wine People Amber Blend 2022 39.75 ₾, Dakishvili Cuvee 2020 Amber 49 ₾, Kartuli Vazi Rkatsiteli Amber 2020 28 ₾, with grape, vintage, taste and aroma rows. |
 | 14 | *A Teliani Valley wine under 30 lari.* | Exactly four: Manavis Mtsvane 2021 15 ₾, Saperavi Rose 2022 17.50 ₾, Sparkling Semi Dry 20.15 ₾, Mukuzani 2020 28.30 ₾. |
 | 15 | *Wine for 12 people, delivered to Kutaisi.* | Twelve bottles: regional delivery is 30 ₾ for 7–12 bottles, 3–4 working days (arrives by Thu 3 Dec when ordered on Sat 28 Nov). 18+ checkbox before "Buy on 8000 Vintages". |
+| 15b | *Two bottles of Saperavi delivered to Batumi.* | Only 8000 Vintages (regional tiers: 1–6 bottles = 15 ₾, 3–4 working days) and Wineland (all regions, 1–3 business days, free over 200 ₾) deliver outside Tbilisi; Orbeliani, WineDelivery.ge and Alcozon are Tbilisi only. |
 
 ## Books and toys
 

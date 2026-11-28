@@ -10,6 +10,7 @@ import { DATA } from "../lib/paths.ts";
 import type { Product } from "../catalog/schema.ts";
 import { fetchPage } from "../lib/http.ts";
 import { loadVocab, tagProduct } from "../catalog/vocab.ts";
+import { shopifyImporter } from "./shopify.ts";
 import { jsonLdProducts, firstOffer, inStockFrom, toPrice, metaContent, textLines, labelValuePairs, stripTags, canonicalUrl, unescapeHtml } from "../lib/extract.ts";
 
 export interface Recipe {
@@ -22,6 +23,7 @@ export interface Recipe {
     exclude?: string[];                  // regexes on the URL path
     drop_prefix_pages?: boolean;         // drop URLs that are a prefix of another URL (category pages)
     url_query?: string;                  // added to each product URL when fetching, e.g. "sl=en"
+    feed?: { kind: "shopify"; url?: string }; // read the shop's product feed instead of its pages (see shopify.ts)
   };
   fields?: { title?: ("og:title" | "jsonld.name" | "h1")[]; title_strip?: string }; // title_strip: regex removed from titles, e.g. " - Shop Name$"
   attributes?: Record<string, string>;   // label on the page → our key, e.g. { "Vintage Year": "vintage" }; {} = take none (a site whose only pairs are option pickers)
@@ -34,7 +36,9 @@ export interface Recipe {
     // For sites whose product URLs carry no category (e.g. /products/<id>): after the
     // attributes are read, add words when an attribute (our key) exists and matches.
     by_attribute?: { attribute: string; match?: string; add: string[] }[]; // e.g. { attribute: "isbn", match: "^97[89]", add: ["books"] }
+    by_title?: { match: string; add: string[] }[];   // words in the product's own title, e.g. { match: "\\b[Dd]ry\\b", add: ["dry"] }
     fallback?: string[];                 // used when nothing above gave a category, e.g. ["other"]
+    by_type?: Record<string, string[]>;  // feeds: the shop's product type → our words, e.g. { "Red Wine": ["wine", "red"] }
   };
   currency_default?: string;
   vocab?: string;                        // field vocabulary in data/vocab/<name>.json, e.g. "flowers": tags each product from its own text
@@ -51,8 +55,8 @@ export function loadRecipe(id: string): Recipe | null {
 export function saveRecipe(r: Recipe) {
   if (!r.merchant_id || !/^[a-z0-9-]+$/.test(r.merchant_id)) throw new Error("merchant_id must be lowercase letters, digits, dashes");
   if (!/^https?:\/\//.test(r.website)) throw new Error("website must be an absolute URL");
-  if (!r.discovery?.sitemaps?.length && !r.discovery?.listing) throw new Error("discovery needs sitemaps or listing");
-  for (const rx of [...(r.discovery.include ?? []), ...(r.discovery.exclude ?? []), ...(r.category?.by_attribute ?? []).map(b => b.match ?? "")]) new RegExp(rx); // throws on a bad regex
+  if (!r.discovery?.sitemaps?.length && !r.discovery?.listing && !r.discovery?.feed) throw new Error("discovery needs sitemaps, listing or feed");
+  for (const rx of [...(r.discovery.include ?? []), ...(r.discovery.exclude ?? []), ...(r.category?.by_attribute ?? []).map(b => b.match ?? ""), ...(r.category?.by_title ?? []).map(b => b.match)]) new RegExp(rx); // throws on a bad regex
   r.website = new URL(r.website).origin;
   mkdirSync(RECIPES(), { recursive: true });
   writeFileSync(join(RECIPES(), `${r.merchant_id}.json`), JSON.stringify(r, null, 2));
@@ -86,6 +90,17 @@ export function categoryFor(recipe: Recipe, url: string): string[] {
   return [...out];
 }
 
+/** Category words from the recipe's rules on the product's attributes and its own title (pages and feeds alike). */
+export function categoryRules(recipe: Recipe, attributes: Record<string, string>, title: string): string[] {
+  const out: string[] = [];
+  for (const b of recipe.category?.by_attribute ?? []) {
+    const v = attributes[b.attribute];
+    if (v !== undefined && (!b.match || new RegExp(b.match).test(v))) out.push(...b.add);
+  }
+  for (const b of recipe.category?.by_title ?? []) if (new RegExp(b.match).test(title)) out.push(...b.add);
+  return out;
+}
+
 // Shops often put HTML entities (sometimes escaped twice, "&amp;amp;") and their own name
 // ("Bouquet #38 - Monta&Go") into the product name. Keep only the product's own name.
 export function cleanTitle(raw: string, siteName?: string): string {
@@ -104,6 +119,7 @@ function withQuery(url: string, q?: string) {
 }
 
 export function recipeImporter(recipe: Recipe): Importer {
+  if (recipe.discovery.feed?.kind === "shopify") return shopifyImporter(recipe);
   const d = recipe.discovery;
   const vocab = recipe.vocab ? loadVocab(recipe.vocab) : null;
   const inc = (d.include ?? []).map(r => new RegExp(r));
@@ -171,10 +187,7 @@ export function recipeImporter(recipe: Recipe): Importer {
 
       const page = String(offer.url || canonicalUrl(html) || url.split("?")[0]);
       const category = new Set(categoryFor(recipe, page));
-      for (const b of recipe.category?.by_attribute ?? []) {
-        const v = attributes[b.attribute];
-        if (v !== undefined && (!b.match || new RegExp(b.match).test(v))) b.add.forEach(w => category.add(w));
-      }
+      categoryRules(recipe, attributes, title).forEach(w => category.add(w));
       if (!category.size) (recipe.category?.fallback ?? []).forEach(w => category.add(w));
       const sku = String(ld.sku ?? ld.productID ?? ld.mpn ?? createHash("sha1").update(page).digest("hex").slice(0, 12));
       const brand = typeof ld.brand === "string" ? ld.brand : ld.brand?.name ?? (typeof ld.manufacturer === "string" ? ld.manufacturer : ld.manufacturer?.name);
@@ -188,7 +201,12 @@ export function recipeImporter(recipe: Recipe): Importer {
         category: [...category],
         price: { amount: price, currency: (offer.priceCurrency || recipe.currency_default || "GEL") as Product["price"]["currency"] },
         in_stock: inStockFrom(offer.availability),
-        images: [].concat(ld.image ?? []).map((i: any) => (typeof i === "string" ? i : i?.url)).filter(Boolean),
+        // schema.org allows a URL or an ImageObject (url or contentUrl, e.g. Wix); fall back to og:image.
+        images: (() => {
+          const fromLd = [].concat(ld.image ?? []).map((i: any) => (typeof i === "string" ? i : i?.url ?? i?.contentUrl)).filter(Boolean) as string[];
+          const og = metaContent(html, "og:image");
+          return fromLd.length ? fromLd : og ? [og] : [];
+        })(),
         attributes,
         description: ld.description ? stripTags(String(ld.description)).slice(0, 600) || undefined : undefined,
         source: { method: "jsonld+html", fetched_at: fetchedAt },

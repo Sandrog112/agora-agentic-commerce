@@ -552,5 +552,275 @@
         "note": "DM"
       }
     ]
+  },
+  {
+    "id": "orbeliani",
+    "name": "Wine Store Orbeliani",
+    "website": "https://shop.winestoreorbeliani.ge",
+    "sells": "Wine shop and tasting room in Old Tbilisi (Orbeliani Square): Georgian wines from small producers (classic Rkatsiteli and Saperavi, rare grape varieties, qvevri and amber wines), Pét-Nat sparkling, chacha and late-harvest icewines; sommelier-guided tastings.",
+    "city": "Tbilisi (16 Anton Purtseladze St, Orbeliani Square)",
+    "hours": "Daily 11:00–23:00",
+    "languages": [
+      "Georgian",
+      "English",
+      "Russian"
+    ],
+    "catalog_language": "English",
+    "age_restricted": {
+      "min_age": 18,
+      "note": "Alcohol: sold and delivered only to people aged 18 or over (Georgian law). Never buy for a minor."
+    },
+    "delivery": [
+      {
+        "area": "Tbilisi",
+        "price_gel": null,
+        "eta": "Same day",
+        "note": "Orders placed during store hours (until 23:00) are delivered the same day; after 23:00, the next day. The fee is calculated at checkout from the order total and the address; larger orders may qualify for free delivery. The courier calls ahead to agree the time and may ask for ID (18+)."
+      }
+    ],
+    "payment": [
+      "Card or cash"
+    ],
+    "checkout": {
+      "kind": "product_page"
+    },
+    "contact": {
+      "phone": "+995 599 224 407",
+      "address": [
+        "16 Anton Purtseladze St (Orbeliani Square), Tbilisi"
+      ]
+    },
+    "policies": {
+      "delivery": "https://shop.winestoreorbeliani.ge/en/delivery-returns",
+      "about": "https://shop.winestoreorbeliani.ge/en/about-us",
+      "terms": "https://shop.winestoreorbeliani.ge/ka/terms"
+    },
+    "notes": "Tasting packages on site (Introductory, Classic, Premium, with Georgian cheese and snacks).",
+    "socials": {
+      "instagram": "https://www.instagram.com/wine_store__orbeliani",
+      "telegram": "https://t.me/+fWVqJUGa8NtmNThi",
+      "whatsapp": "https://wa.me/995599224407"
+    },
+    "order_channels": [
+      {
+        "kind": "website",
+        "address": "https://shop.winestoreorbeliani.ge"
+      },
+      {
+        "kind": "whatsapp",
+        "address": "https://wa.me/995599224407"
+      },
+      {
+        "kind": "phone",
+        "address": "+995 599 224 407"
+      },
+      {
+        "kind": "instagram",
+        "address": "https://www.instagram.com/wine_store__orbeliani",
+        "note": "DM"
+      }
+    ]
+  },
+  {
+    "id": "wineland",
+    "name": "Wineland",
+    "website": "https://wineland.ge",
+    "sells": "Online Georgian wine shop: wines from Georgian producers, each with style, grape, region and PDO, plus spirits such as brandy.",
+    "city": "Tbilisi (Davit Gamrekeli St 3); delivers across Georgia",
+    "languages": [
+      "English"
+    ],
+    "catalog_language": "English",
+    "age_restricted": {
+      "min_age": 18,
+      "note": "Alcohol: sold and delivered only to people aged 18 or over (Georgian law). Never buy for a minor."
+    },
+    "delivery": [
+      {
+        "area": "Tbilisi",
+        "price_gel": null,
+        "free_over_gel": 100,
+        "eta": "1–3 business days",
+        "note": "Fee shown at checkout."
+      },
+      {
+        "area": "Regions of Georgia",
+        "price_gel": null,
+        "free_over_gel": 200,
+        "eta": "1–3 business days",
+        "note": "All major regions; fee shown at checkout."
+      },
+      {
+        "area": "Pickup in Tbilisi (Davit Gamrekeli St 3)",
+        "price_gel": 0,
+        "eta": "during business hours",
+        "note": "Free."
+      }
+    ],
+    "payment": [
+      "Card online",
+      "Cash on local pickup"
+    ],
+    "checkout": {
+      "kind": "product_page"
+    },
+    "contact": {
+      "phone": "+995 591 70 83 04",
+      "address": [
+        "Davit Gamrekeli St 3, Tbilisi"
+      ]
+    },
+    "policies": {
+      "delivery": "https://wineland.ge/delivery",
+      "terms": "https://wineland.ge/terms",
+      "returns": "https://wineland.ge/return-policy",
+      "faq": "https://wineland.ge/faq",
+      "contact": "https://wineland.ge/contact"
+    },
+    "socials": {
+      "facebook": "https://www.facebook.com/wineland.ge",
+      "instagram": "https://www.instagram.com/wineland.ge",
+      "tiktok": "https://www.tiktok.com/@wineland.ge"
+    },
+    "order_channels": [
+      {
+        "kind": "website",
+        "address": "https://wineland.ge"
+      },
+      {
+        "kind": "phone",
+        "address": "+995 591 70 83 04"
+      },
+      {
+        "kind": "instagram",
+        "address": "https://www.instagram.com/wineland.ge",
+        "note": "DM"
+      }
+    ]
+  },
+  {
+    "id": "winedelivery",
+    "name": "WineDelivery.ge",
+    "website": "https://www.winedelivery.ge",
+    "sells": "Wine delivery in Tbilisi, open 24/7: Georgian wines picked by a sommelier (qvevri, amber, sparkling, red, white, tap wine), gift boxes and accessories.",
+    "city": "Tbilisi (15 Paliashvili St)",
+    "hours": "24/7",
+    "languages": [
+      "English"
+    ],
+    "catalog_language": "English",
+    "age_restricted": {
+      "min_age": 18,
+      "note": "Alcohol: sold and delivered only to people aged 18 or over (Georgian law). Never buy for a minor."
+    },
+    "delivery": [
+      {
+        "area": "Tbilisi",
+        "price_gel": null,
+        "free_over_gel": 150,
+        "eta": "1–2 hours, 24/7",
+        "note": "The homepage says 'anywhere in Tbilisi in 60 minutes', the FAQ '1–2 hours'. The fee below 150 GEL isn't stated (to confirm)."
+      }
+    ],
+    "payment": [
+      "On the shop's own checkout (methods to confirm)"
+    ],
+    "checkout": {
+      "kind": "product_page"
+    },
+    "contact": {
+      "phone": "+995 555 55 99 22",
+      "address": [
+        "15 Paliashvili St, Tbilisi"
+      ]
+    },
+    "policies": {
+      "faq": "https://www.winedelivery.ge/faq"
+    },
+    "socials": {
+      "facebook": "https://www.facebook.com/winedeliveryge",
+      "instagram": "https://www.instagram.com/winedeliveryge",
+      "whatsapp": "https://wa.me/+995555559922"
+    },
+    "order_channels": [
+      {
+        "kind": "website",
+        "address": "https://www.winedelivery.ge"
+      },
+      {
+        "kind": "whatsapp",
+        "address": "https://wa.me/+995555559922"
+      },
+      {
+        "kind": "phone",
+        "address": "+995 555 55 99 22"
+      },
+      {
+        "kind": "instagram",
+        "address": "https://www.instagram.com/winedeliveryge",
+        "note": "DM"
+      }
+    ]
+  },
+  {
+    "id": "alcozon",
+    "name": "Alcozon",
+    "website": "https://alcozon.ge",
+    "sells": "Online wine and spirits store in Tbilisi: Georgian and imported wines (red, white, amber, rosé, sparkling, Champagne), chacha, whisky, gin, rum, tequila, liqueurs, gift boxes, cocktail sets and bar tools; cold delivery available.",
+    "city": "Tbilisi (8 Dimitri Arakishvili St)",
+    "languages": [
+      "English",
+      "Georgian"
+    ],
+    "catalog_language": "English",
+    "age_restricted": {
+      "min_age": 18,
+      "note": "Alcohol: sold and delivered only to people aged 18 or over (Georgian law). Never buy for a minor."
+    },
+    "delivery": [
+      {
+        "area": "Tbilisi",
+        "price_gel": 5,
+        "free_over_gel": 200,
+        "eta": "15–60 minutes",
+        "note": "Minimum order 50 GEL for delivery: 5 GEL for orders of 50–199.99 GEL, free from 200 GEL. Pickup available, with no minimum.",
+        "min_order_gel": 50
+      }
+    ],
+    "payment": [
+      "Secure online payment on the shop's checkout (methods to confirm)"
+    ],
+    "checkout": {
+      "kind": "product_page"
+    },
+    "contact": {
+      "phone": "+995 574 000 919",
+      "address": [
+        "8 Dimitri Arakishvili St, 0179 Tbilisi"
+      ]
+    },
+    "policies": {
+      "delivery": "https://alcozon.ge/policies/shipping-policy",
+      "contact": "https://alcozon.ge/policies/contact-information",
+      "about": "https://alcozon.ge/pages/about-us"
+    },
+    "socials": {
+      "instagram": "https://www.instagram.com/alcozon.store"
+    },
+    "order_channels": [
+      {
+        "kind": "website",
+        "address": "https://alcozon.ge"
+      },
+      {
+        "kind": "phone",
+        "address": "+995 574 000 919"
+      },
+      {
+        "kind": "instagram",
+        "address": "https://www.instagram.com/alcozon.store",
+        "note": "DM"
+      }
+    ]
   }
 ]

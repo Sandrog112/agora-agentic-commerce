@@ -42,9 +42,11 @@ Demo: *"Cheapest MacBook Air in Tbilisi, in stock today"*, compared across Elit,
 |---|---|---|---|---|
 | **8000 Vintages** | Website | 8000vintages.ge | **Live** | 1,442 wines |
 | **Teliani Valley, Château Mukhrani, Tbilvino, Askaneli, Badagoni, Shilda** | Website | teliani.com, chateaumukhrani.com, tbilvino.ge, askaneli.ge, badagoni.com, shilda.com | **Via 8000 Vintages** | Information sites, no shop. Already in Agora: 26 Teliani Valley, 19 Château Mukhrani, 17 Tbilvino, 14 Askaneli, 12 Badagoni, 3 Shilda wines |
-| **Alcozon** | Website | alcozon.ge | **Feed** | Spirits, chacha, amber wine; 250+ products |
-| **winedelivery.ge** | Website | winedelivery.ge | Wix | Agent-ready through its platform already |
-| **Wine Store Orbeliani** | Website | shop.winestoreorbeliani.ge | **Markup** ✓ | 7/8 with price and stock, ~6,000 pages. Smaller, but the best natural-wine catalog |
+| **Alcozon** | Website | alcozon.ge | **Live** (feed) | Wine and spirits store, Tbilisi in 15–60 min; 841 products from its Shopify feed |
+| **WineDelivery.ge** | Website | www.winedelivery.ge | **Live** (markup) | Wix store, 24/7, Tbilisi in 1–2 h; ~340 wines |
+| **Wine Store Orbeliani** | Website | shop.winestoreorbeliani.ge | **Live** (markup) | Natural and qvevri wines from small producers; ~420 wines with region, grape, method, vintage |
+| **Wineland** | Website | wineland.ge | **Live** (markup) | Georgian wines with style, grape, region and PDO; ~235 products; delivers across Georgia |
+| Living Vino | Website | livingvino.com | Skipped | Now a delivery-only kitchen (Bolt, Wolt, Glovo); its contact page carries injected spam |
 | **Wine Gallery** | Website | winegallery.ge | **Browser** | Shop chain; ~140 catalog pages with cart buttons, but no prices in the HTML |
 | Wine Not? | Instagram | @winenottbilisi | **IG** | Wine bar and shop, 4,848 followers; delivers via Glovo |
 | Karalashvili Wine Shop & Bar | Instagram | @karalashvili.wine.cellar | **IG** | Family wines, DM orders, 2,178 followers |

@@ -16,7 +16,7 @@ export interface Product {
   attributes: Record<string, string>; // grape, region, vintage, volume_ml, abv | isbn, publisher, year, pages, cover, language…
   description?: string;       // plain text, short
   source: {
-    method: "jsonld+html" | "inferred";
+    method: "jsonld+html" | "feed" | "inferred"; // feed: the shop's own product feed (e.g. Shopify /products.json)
     fetched_at: string;       // ISO time the page was read
     derived?: string[];       // attribute keys we derived from the shop's own text with a field vocabulary (data/vocab), not given by the shop
   };
@@ -26,6 +26,7 @@ export interface DeliveryRule {
   area: string;               // "Tbilisi", "Regions of Georgia", …
   price_gel: number | null;   // null = depends; see note
   free_over_gel?: number;
+  min_order_gel?: number;     // the shop delivers only orders of at least this much
   price_by_items?: { up_to: number; price_gel: number }[]; // price by item count, e.g. 1–6 bottles = 15, 7–12 = 30 (last tier covers everything above)
   eta: string;                // "1–2 hours", "3–4 working days"
   note?: string;

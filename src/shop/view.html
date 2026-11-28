@@ -363,6 +363,7 @@
           el("span", {}, "Delivery" + (del.area && del.area !== "not given" ? " · " + del.area : ""), del.arrives ? el("span", { className: "small", textContent: " · arrives " + del.arrives + " (estimate)" }) : null),
           el("span", { textContent: del.cost_gel === 0 ? "Free" : del.cost_gel == null ? "to confirm" : gel(del.cost_gel) })),
         del.cost_gel == null && del.cost_note ? el("div", { className: "small", textContent: del.cost_note }) : null,
+        del.below_minimum_gel ? el("div", { className: "small", style: "color:var(--warn)", textContent: "Below the shop's minimum for delivery: add " + gel(del.below_minimum_gel) + " more, or pick up" }) : null,
         gap ? el("div", { style: "margin:4px 0" }, el("div", { className: "progress" }, el("span", { style: "width:" + Math.round((c.subtotal.amount / del.free_over_gel) * 100) + "%" })), el("div", { className: "small", style: "margin-top:3px", textContent: "Add " + gel(gap) + " more for free delivery" })) : null,
         el("div", { className: "sum total" }, el("span", { textContent: "Total" + (c.total.delivery_included ? "" : " (without delivery)") }), el("span", { textContent: gel(c.total.amount) }))),
       del.other_options && del.other_options.length ? el("details", {}, el("summary", { textContent: "Other delivery options" }), ...del.other_options.map((o) => el("div", { className: "small", textContent: o }))) : null,
