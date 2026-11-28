@@ -21,7 +21,8 @@ Tick boxes as you go. Each milestone ends with something you can show.
 ## M1 — Full imports, clean data
 
 - [x] 8000 Vintages: full import. About a quarter of sitemap URLs are 404 (removed wines); counted, not fixed.
-- [ ] Biblusi: full import (raise `discovery.listing.max_pages` to 900, ~6 h at 1 page/s).
+- [ ] Biblusi: full import (raise `discovery.listing.max_pages` to 900, ~6 h at 1 page/s). Now 240 pages (~6,000 newest items).
+- [x] Titles: stray leading punctuation removed (",კაშია"); 8000 Vintages gift certificates filed as `gift card`, not `wine`.
 - [x] Biblusi: details table. `cover: "660"` was the shop's own page, not our bug; the importer never takes a known label as a value.
 - [x] Biblusi: category. The shop also sells toys and stationery, so `category.by_attribute` gives `books` (978/979 ISBN, publisher or book language) or `other`.
 - [ ] Biblusi: author (only the text of a `/author/<id>` link; the recipe can't read it yet).
@@ -65,10 +66,22 @@ Tick boxes as you go. Each milestone ends with something you can show.
 - [x] Fixed-height photo box (no cropping in Safari); the view reports its own height
 - [x] Content-hashed view address, and older addresses still answered (survives cached connectors)
 
+## M4.7 — Shopping in the conversation ✅
+
+- [x] Basket in the cards (+/−, subtotal, free-delivery progress, "Deliver to"), reported to the assistant as context
+- [x] Checkout from the cards: the order summary appears in place
+- [x] Live check: `create_checkout` and `check_availability` re-read the shop's page now (price changed / sold out / ✓ confirmed)
+- [x] Delivery worked out per city and Tbilisi district, English or Georgian (per-bottle tiers, countrywide rules, district prices), arrival estimate in Tbilisi time, grand total across shops
+- [x] 18+ checkbox before alcohol links unlock
+- [x] WhatsApp order draft for florists that take orders there, with a form for address, time, recipient and card text
+- [x] Reasons on cards, compare table, suggestion chips that continue the chat, fullscreen browse with filters
+- [x] Photos through a resizer (≈6 KB instead of ≈500 KB), with the original as fallback
+
 ## M5 — Language and smarts
 
 - [ ] Biblusi: `title_en` and English categories, translated at import time and marked `source.method: "inferred"`.
-- [ ] Wine: normalise grape and region spellings (Saperavi/საფერავი, Kakheti/კახეთი).
+- [x] Search across scripts and typos: Georgian script is transliterated (საფერავი = Saperavi, ქვევრი = qvevri), near-misses match (saperavy), rare words weigh more than common ones, numbers match whole (50 ≠ 750ml); `sort`, `offset`, `total` and facets for browsing.
+- [ ] Wine: normalise grape and region spellings in the data itself (Saperavi/საფერავი, Kakheti/კახეთი).
 - [ ] Read product pages that have no structured data, on one more site, to show the approach generalises.
 
 ## M6 — Demo

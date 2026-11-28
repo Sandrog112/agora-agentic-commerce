@@ -25,6 +25,32 @@
       {
         "area": "Regions of Georgia",
         "price_gel": null,
+        "price_by_items": [
+          {
+            "up_to": 6,
+            "price_gel": 15
+          },
+          {
+            "up_to": 12,
+            "price_gel": 30
+          },
+          {
+            "up_to": 18,
+            "price_gel": 45
+          },
+          {
+            "up_to": 24,
+            "price_gel": 60
+          },
+          {
+            "up_to": 30,
+            "price_gel": 75
+          },
+          {
+            "up_to": 100000,
+            "price_gel": 90
+          }
+        ],
         "eta": "3–4 working days",
         "note": "By bottle count: 1–6 = 15 GEL, 7–12 = 30, 13–18 = 45, 19–24 = 60, 25–30 = 75, 31+ = 90."
       },
@@ -340,7 +366,7 @@
     "hours": "Dighomi and Gldani shops 24 hours; Zghvis Ubani 08:00–23:00",
     "delivery": [
       {
-        "area": "Georgia (whole country)",
+        "area": "Tbilisi and all of Georgia",
         "price_gel": 10,
         "eta": "Same day if ordered before 14:00; otherwise the next day or a chosen day",
         "note": "The delivery page also says the fee depends on the products ordered."

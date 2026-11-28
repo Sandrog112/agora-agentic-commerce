@@ -26,6 +26,7 @@ export interface DeliveryRule {
   area: string;               // "Tbilisi", "Regions of Georgia", …
   price_gel: number | null;   // null = depends; see note
   free_over_gel?: number;
+  price_by_items?: { up_to: number; price_gel: number }[]; // price by item count, e.g. 1–6 bottles = 15, 7–12 = 30 (last tier covers everything above)
   eta: string;                // "1–2 hours", "3–4 working days"
   note?: string;
 }

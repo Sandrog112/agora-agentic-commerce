@@ -236,7 +236,7 @@ Only **MORE is LOVE** (Shopify) and **winedelivery.ge** (Wix) publish an agent-r
 ## 9. Gotchas we hit (and fixed)
 
 1. **Claude caches a connector's tool list.** After changing tools or descriptions, **remove and re-add** the connector; "Refresh" isn't enough. Symptom: old behaviour after a deploy.
-2. **Cached view address.** Claude also remembers the card view's address. It now carries a hash of its design (`ui://georgian-shops/products-<hash>`), and the server answers older addresses with the current design. Without that we got *"Unable to reach Georgian Shops"*.
+2. **Cached view address.** Claude also remembers the card view's address. It now carries a hash of its design (`ui://georgian-shops/products-<hash>`), and the server answers older addresses with the current design. Without that we got *"Unable to reach Georgian Shops"*. The client caches the view's CSP with it, so the hash also covers the allowed image hosts: when the florists were added under the old address, their photos stayed blank in claude.ai (the cached CSP only allowed the wine and book hosts).
 3. **Cropped photos in Safari.** A photo box based on `aspect-ratio` let the image stretch the box. Fixed with a fixed-height box and `max-width`/`max-height` images.
 4. **The view must report its height.** In strict sandboxes the client library's automatic resize didn't fire, so the view now reports its size after every render.
 5. **robots.txt parser bug.** Groups were merged when a site allowed `*` and then blocked specific crawlers (e.g. Lovely Roses), which falsely blocked us. Rewritten: proper groups, Allow and Disallow, longest match wins.

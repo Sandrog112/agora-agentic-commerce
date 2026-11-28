@@ -1065,7 +1065,8 @@
       "url": "https://8000vintages.ge/category-60/qorenishi-shereulitafli/",
       "title": "Qorenishi Mixed Honey",
       "category": [
-        "wine"
+        "other",
+        "gift card"
       ],
       "price": {
         "amount": 26.55,
@@ -1088,7 +1089,8 @@
       "url": "https://8000vintages.ge/category-60/qorenishi-shereulitaflinigvzit/",
       "title": "Qorenishi Mixed Honey with Walnut",
       "category": [
-        "wine"
+        "other",
+        "gift card"
       ],
       "price": {
         "amount": 29.9,
@@ -3199,7 +3201,7 @@
       "merchant_id": "8000vintages",
       "source_id": "3001088",
       "url": "https://8000vintages.ge/qvevri/qvevriwiteli/vasadze-tanini-saperavi-2018/",
-      "title": "QVEVRI ::   RED ::   Saperavi -",
+      "title": "QVEVRI :: RED :: Saperavi -",
       "brand": "Tanini",
       "category": [
         "wine",
@@ -3518,7 +3520,7 @@
       "merchant_id": "8000vintages",
       "source_id": "4860065015823",
       "url": "https://8000vintages.ge/witeli/witelimshrali/teliani-collection-saperavi-2018/",
-      "title": "Wine People  Saperavi  2018",
+      "title": "Wine People Saperavi 2018",
       "brand": "Wine People",
       "category": [
         "wine",
@@ -3905,7 +3907,7 @@
       "merchant_id": "8000vintages",
       "source_id": "8714793185708",
       "url": "https://8000vintages.ge/otherproducts/accessories/product-3199/",
-      "title": "OTHER PRODUCTS ::   ACCESSORIES ::   Slow Wine Pourer -",
+      "title": "OTHER PRODUCTS :: ACCESSORIES :: Slow Wine Pourer -",
       "category": [
         "other",
         "accessories"
@@ -3929,7 +3931,7 @@
       "merchant_id": "8000vintages",
       "source_id": "8714793185463",
       "url": "https://8000vintages.ge/otherproducts/accessories/product-3200/",
-      "title": "OTHER PRODUCTS ::   ACCESSORIES ::   Wine Aerator -",
+      "title": "OTHER PRODUCTS :: ACCESSORIES :: Wine Aerator -",
       "category": [
         "other",
         "accessories"
@@ -3953,7 +3955,7 @@
       "merchant_id": "8000vintages",
       "source_id": "8714793185401",
       "url": "https://8000vintages.ge/otherproducts/accessories/crystal.-.-2/",
-      "title": "OTHER PRODUCTS ::   ACCESSORIES ::   Wine Server Crystal -",
+      "title": "OTHER PRODUCTS :: ACCESSORIES :: Wine Server Crystal -",
       "category": [
         "other",
         "accessories"
@@ -3977,7 +3979,7 @@
       "merchant_id": "8000vintages",
       "source_id": "8714793088504",
       "url": "https://8000vintages.ge/otherproducts/accessories/.-.-3/",
-      "title": "OTHER PRODUCTS ::   ACCESSORIES ::   Wine Stoppers (3) -",
+      "title": "OTHER PRODUCTS :: ACCESSORIES :: Wine Stoppers (3) -",
       "category": [
         "other",
         "accessories"
@@ -6452,7 +6454,8 @@
       "url": "https://8000vintages.ge/category-60/pitted-prunes-150gr/",
       "title": "Pitted Prunes 150gr",
       "category": [
-        "wine"
+        "other",
+        "gift card"
       ],
       "price": {
         "amount": 9.95,
@@ -6473,7 +6476,7 @@
       "merchant_id": "8000vintages",
       "source_id": "4868403011490",
       "url": "https://8000vintages.ge/witeli/witelimshrali/binekhi-saperavi-qvevri-2016/",
-      "title": "RED ::   DRY ::   Saperavi -",
+      "title": "RED :: DRY :: Saperavi -",
       "brand": "Binekhi",
       "category": [
         "wine",
@@ -10707,7 +10710,8 @@
       "url": "https://8000vintages.ge/category-60/dried-fig-in-chocolate/",
       "title": "Dried Fig in Chocolate 150gr",
       "category": [
-        "wine"
+        "other",
+        "gift card"
       ],
       "price": {
         "amount": 9.4,
@@ -10730,7 +10734,8 @@
       "url": "https://8000vintages.ge/category-60/dried-apricot-in-chocolate/",
       "title": "Dried Apricot in Chocolate",
       "category": [
-        "wine"
+        "other",
+        "gift card"
       ],
       "price": {
         "amount": 10.8,
@@ -10774,9 +10779,10 @@
       "merchant_id": "8000vintages",
       "source_id": "4860112622103",
       "url": "https://8000vintages.ge/category-60/product-5393/",
-      "title": "სხვა ::   Isabela Juice -",
+      "title": "სხვა :: Isabela Juice -",
       "category": [
-        "wine"
+        "other",
+        "gift card"
       ],
       "price": {
         "amount": 10.25,
@@ -10799,7 +10805,8 @@
       "url": "https://8000vintages.ge/category-60/onion-jam/",
       "title": "Onion Jam",
       "category": [
-        "wine"
+        "other",
+        "gift card"
       ],
       "price": {
         "amount": 17.45,
@@ -10822,7 +10829,8 @@
       "url": "https://8000vintages.ge/category-60/fig-jam/",
       "title": "Fig Jam",
       "category": [
-        "wine"
+        "other",
+        "gift card"
       ],
       "price": {
         "amount": 21.2,
@@ -10845,7 +10853,8 @@
       "url": "https://8000vintages.ge/category-60/lemon-jam/",
       "title": "Lemon Jam",
       "category": [
-        "wine"
+        "other",
+        "gift card"
       ],
       "price": {
         "amount": 23.25,
@@ -10868,7 +10877,8 @@
       "url": "https://8000vintages.ge/category-60/pumpkin-jam/",
       "title": "Pumpkin Jam",
       "category": [
-        "wine"
+        "other",
+        "gift card"
       ],
       "price": {
         "amount": 21.2,
@@ -10996,7 +11006,7 @@
       "merchant_id": "8000vintages",
       "source_id": "4860004903587",
       "url": "https://8000vintages.ge/rose/rosemshrali/kindzmarauli-marani-363-rose-2019/",
-      "title": "ROSE ::   DRY ::   Rose -",
+      "title": "ROSE :: DRY :: Rose -",
       "brand": "Kindzmarauli Marani",
       "category": [
         "wine",
@@ -11059,7 +11069,8 @@
       "url": "https://8000vintages.ge/category-60/mixed-honey-with-hazelnut/",
       "title": "Mixed Honey with Hazelnut",
       "category": [
-        "wine"
+        "other",
+        "gift card"
       ],
       "price": {
         "amount": 29.9,
@@ -18904,7 +18915,7 @@
       "merchant_id": "8000vintages",
       "source_id": "310003",
       "url": "https://8000vintages.ge/otherproducts/accessories/alco-service-corkscrew-wooden-thin/",
-      "title": "OTHER PRODUCTS ::   ACCESSORIES ::   Corkscrew -",
+      "title": "OTHER PRODUCTS :: ACCESSORIES :: Corkscrew -",
       "category": [
         "other",
         "accessories"
@@ -30467,7 +30478,8 @@
       "url": "https://8000vintages.ge/category-60/gift-certificate-50/",
       "title": "Gift Card",
       "category": [
-        "wine"
+        "other",
+        "gift card"
       ],
       "price": {
         "amount": 50,
@@ -30490,7 +30502,8 @@
       "url": "https://8000vintages.ge/category-60/gift-certificate-200/",
       "title": "Gift Card",
       "category": [
-        "wine"
+        "other",
+        "gift card"
       ],
       "price": {
         "amount": 200,
@@ -30513,7 +30526,8 @@
       "url": "https://8000vintages.ge/category-60/gift-certificate-300/",
       "title": "Gift Card",
       "category": [
-        "wine"
+        "other",
+        "gift card"
       ],
       "price": {
         "amount": 300,
@@ -30536,7 +30550,8 @@
       "url": "https://8000vintages.ge/category-60/gift-certificate-500/",
       "title": "Gift Card",
       "category": [
-        "wine"
+        "other",
+        "gift card"
       ],
       "price": {
         "amount": 500,
@@ -30559,7 +30574,8 @@
       "url": "https://8000vintages.ge/category-60/gift-certificate-100/",
       "title": "Gift Card",
       "category": [
-        "wine"
+        "other",
+        "gift card"
       ],
       "price": {
         "amount": 100,
@@ -35677,7 +35693,7 @@
       "merchant_id": "8000vintages",
       "source_id": "1115",
       "url": "https://8000vintages.ge/otherproducts/accessories/grape-magnet/",
-      "title": "OTHER PRODUCTS ::   ACCESSORIES ::   Grape Magnet -",
+      "title": "OTHER PRODUCTS :: ACCESSORIES :: Grape Magnet -",
       "category": [
         "other",
         "accessories"
@@ -49327,7 +49343,7 @@
       "merchant_id": "8000vintages",
       "source_id": "3003405",
       "url": "https://8000vintages.ge/tetri/tetrinaxevradtkbili/ancient-valley-tvishi-2023/",
-      "title": "WHITE ::   SEMI-SWEET ::   Tvishi -",
+      "title": "WHITE :: SEMI-SWEET :: Tvishi -",
       "brand": "Ancient Valley",
       "category": [
         "wine",
@@ -50712,7 +50728,7 @@
       "merchant_id": "8000vintages",
       "source_id": "3002312",
       "url": "https://8000vintages.ge/tetri/tetrinaxevradmshrali/eclipse-rkatsiteli-2022-semi-dry-narnari-tsiskari/",
-      "title": "WHITE ::   SEMI-DRY ::   Rkatsiteli • Narnari Tsiskari -",
+      "title": "WHITE :: SEMI-DRY :: Rkatsiteli • Narnari Tsiskari -",
       "brand": "Eclipse",
       "category": [
         "wine",

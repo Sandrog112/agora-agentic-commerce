@@ -1,6 +1,6 @@
 {
   "merchant_id": "camellia",
-  "imported_at": "2026-11-28T12:35:10.561Z",
+  "imported_at": "2026-11-28T13:20:55.730Z",
   "stats": {
     "discovered": 69,
     "imported": 68,
@@ -165,7 +165,7 @@
         "https://camellia.ge/wp-content/uploads/2020/12/T-57-1-e1615907009698.webp"
       ],
       "attributes": {
-        "dimensions": "60 cm",
+        "height": "60 cm",
         "flowers": "rose",
         "arrangement": "bouquet"
       },
@@ -500,7 +500,7 @@
         "https://camellia.ge/wp-content/uploads/2026/02/R-19-e1779537863937.webp"
       ],
       "attributes": {
-        "dimensions": "60 cm",
+        "height": "60 cm",
         "flowers": "rose",
         "colours": "mixed colours",
         "arrangement": "bouquet",
@@ -635,7 +635,7 @@
         "https://camellia.ge/wp-content/uploads/2026/02/R-12-e1779547193448.webp"
       ],
       "attributes": {
-        "dimensions": "60 cm",
+        "height": "60 cm",
         "flowers": "rose",
         "stems": "12"
       },
@@ -795,7 +795,7 @@
         "https://camellia.ge/wp-content/uploads/2026/02/R-17-e1781303907871.webp"
       ],
       "attributes": {
-        "dimensions": "60 cm",
+        "height": "60 cm",
         "flowers": "rose, chrysanthemum",
         "stems": "15"
       },
@@ -1049,7 +1049,6 @@
         "https://camellia.ge/wp-content/uploads/2026/02/R-21.webp"
       ],
       "attributes": {
-        "size": "Choose an option Large Small",
         "flowers": "rose"
       },
       "description": "Packaging: Craft paper",
@@ -1295,7 +1294,7 @@
         "https://camellia.ge/wp-content/uploads/2026/02/T-03.webp"
       ],
       "attributes": {
-        "dimensions": "50 cm",
+        "height": "50 cm",
         "flowers": "orchid",
         "colours": "blue",
         "arrangement": "bouquet"
@@ -1362,7 +1361,7 @@
         "https://camellia.ge/wp-content/uploads/2026/02/T-05-e1782165185235.webp"
       ],
       "attributes": {
-        "dimensions": "60 cm",
+        "height": "60 cm",
         "flowers": "rose, chrysanthemum"
       },
       "description": "Dutch Chrysanthemums:: Amount Roses",
@@ -1392,7 +1391,7 @@
         "https://camellia.ge/wp-content/uploads/2026/02/T-06-e1782166094714.webp"
       ],
       "attributes": {
-        "dimensions": "60 cm",
+        "height": "60 cm",
         "flowers": "eustoma",
         "arrangement": "bouquet"
       },
@@ -1452,7 +1451,7 @@
         "https://camellia.ge/wp-content/uploads/2026/02/T-08-e1785749780116.webp"
       ],
       "attributes": {
-        "dimensions": "30 cm",
+        "height": "30 cm",
         "flowers": "tulip",
         "arrangement": "bouquet",
         "stems": "20"

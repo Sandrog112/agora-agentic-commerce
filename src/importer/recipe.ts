@@ -24,7 +24,7 @@ export interface Recipe {
     url_query?: string;                  // added to each product URL when fetching, e.g. "sl=en"
   };
   fields?: { title?: ("og:title" | "jsonld.name" | "h1")[]; title_strip?: string }; // title_strip: regex removed from titles, e.g. " - Shop Name$"
-  attributes?: Record<string, string>;   // label on the page → our key, e.g. { "Vintage Year": "vintage" }
+  attributes?: Record<string, string>;   // label on the page → our key, e.g. { "Vintage Year": "vintage" }; {} = take none (a site whose only pairs are option pickers)
   category?: {
     base?: string[];                     // e.g. ["wine"]
     base_by_first_segment?: Record<string, string[]>; // e.g. { "otherproducts": ["other"] }
@@ -159,7 +159,7 @@ export function recipeImporter(recipe: Recipe): Importer {
 
       const attributes: Record<string, string> = {};
       const pairs = labelValuePairs(html);
-      if (recipe.attributes && Object.keys(recipe.attributes).length) {
+      if (recipe.attributes) { // a map, even an empty one, means "only these labels"; leave it out to take every label/value pair
         const lines = textLines(html);
         for (const [label, key] of Object.entries(recipe.attributes)) {
           const v = pairs.find(([l]) => l === label)?.[1] ?? (() => { const i = lines.indexOf(label); return i >= 0 ? lines[i + 1] : undefined; })();

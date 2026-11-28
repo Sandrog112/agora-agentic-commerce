@@ -42,19 +42,20 @@
         "currency": "GEL"
       },
       "categories": {
-        "wine": 1369,
+        "wine": 1353,
         "dry": 908,
         "white": 563,
         "red": 558,
         "qvevri": 169,
         "semi-sweet": 114,
         "amber": 93,
+        "other": 89,
         "rosé": 81,
-        "other": 73,
         "family cellar": 44,
         "sparkling": 35,
         "semi-dry": 30,
         "accessories": 22,
+        "gift card": 16,
         "sweet": 11,
         "fortified": 9,
         "on sale": 6,
@@ -126,6 +127,32 @@
       {
         "area": "Regions of Georgia",
         "price_gel": null,
+        "price_by_items": [
+          {
+            "up_to": 6,
+            "price_gel": 15
+          },
+          {
+            "up_to": 12,
+            "price_gel": 30
+          },
+          {
+            "up_to": 18,
+            "price_gel": 45
+          },
+          {
+            "up_to": 24,
+            "price_gel": 60
+          },
+          {
+            "up_to": 30,
+            "price_gel": 75
+          },
+          {
+            "up_to": 100000,
+            "price_gel": 90
+          }
+        ],
         "eta": "3–4 working days",
         "note": "By bottle count: 1–6 = 15 GEL, 7–12 = 30, 13–18 = 45, 19–24 = 60, 25–30 = 75, 31+ = 90."
       },
@@ -169,7 +196,7 @@
       "this_shop": "/m/8000vintages/mcp",
       "all_shops": "/mcp"
     },
-    "profile_built_at": "2026-11-28T12:40:17.814Z"
+    "profile_built_at": "2026-11-28T13:21:28.918Z"
   },
   {
     "id": "biblusi",
@@ -190,83 +217,83 @@
       "platform": "Nuxt app",
       "pages_read": "/products/d+$",
       "sitemaps": [],
-      "product_pages_found": 200
+      "product_pages_found": 700
     },
     "permission": {
       "robots_allows_us": true,
       "crawlers_blocked": []
     },
     "catalog": {
-      "products": 200,
-      "in_stock": 200,
+      "products": 700,
+      "in_stock": 700,
       "out_of_stock": 0,
       "stock_unknown": 0,
-      "with_photos": 200,
+      "with_photos": 700,
       "price": {
-        "min": 9.95,
-        "median": 34.99,
-        "max": 1091.27,
+        "min": 1.5,
+        "median": 34.95,
+        "max": 1143.4,
         "currency": "GEL"
       },
       "categories": {
-        "other": 124,
-        "books": 76,
-        "georgian": 46,
-        "english": 11
+        "other": 407,
+        "books": 293,
+        "georgian": 116,
+        "english": 112
       },
-      "imported_at": "2026-11-27T09:17:08.101Z",
-      "discovered": 200,
+      "imported_at": "2026-11-28T13:13:26.395Z",
+      "discovered": 700,
       "skipped": 0,
       "errors": 0
     },
     "highlights": [
       {
-        "id": "biblusi:28633",
-        "title": "დაუსრულებელი ქრონიკა - თათა ჭოჭუა",
-        "price": 14.95,
+        "id": "biblusi:28452",
+        "title": "20 ამბავი და კიდევ ერთიც",
+        "price": 11.9,
         "currency": "GEL",
-        "image": "https://apiv1.biblusi.ge/storage/book/RG5JhceGa8s1ZeYlT3ae6HLLOpY3qtma93AoK4WA.png",
-        "url": "https://biblusi.ge/products/28633/dausrulebeli-qronika-tata-chochua"
+        "image": "https://apiv1.biblusi.ge/storage/book/128Zc7ZgtfsnzbmHPwckJ1rVIBKTrfC4f3XJx8OK.jpg",
+        "url": "https://biblusi.ge/products/28452/20-ambavi-da-kidev-ertits"
       },
       {
-        "id": "biblusi:28680",
-        "title": "ეგრე გააგრძელე, ჯივზ!",
-        "price": 22.95,
+        "id": "biblusi:28287",
+        "title": "იზრუნე საკუთარ თავზე",
+        "price": 16.95,
         "currency": "GEL",
-        "image": "https://apiv1.biblusi.ge/storage/book/QH8FnkXmd3fLh6VZ0ci9SXJ4Y38DNvsaxPsgDfTH.png",
-        "url": "https://biblusi.ge/products/28680/egre-gaagrdzele-jivz"
+        "image": "https://apiv1.biblusi.ge/storage/book/6CGoY50uRAYwAQRAunD3HNvVrT6WoxY4cFafCs5M.webp",
+        "url": "https://biblusi.ge/products/28287/%E1%83%98%E1%83%96%E1%83%A0%E1%83%A3%E1%83%9C%E1%83%94-%E1%83%A1%E1%83%90%E1%83%99%E1%83%A3%E1%83%97%E1%83%90%E1%83%A0-%E1%83%97%E1%83%90%E1%83%95%E1%83%96%E1%83%94"
       },
       {
-        "id": "biblusi:28714",
-        "title": "ფერის შემცვლელი ეარფრაიერი",
-        "price": 29.98,
+        "id": "biblusi:28759",
+        "title": "უცხო",
+        "price": 27.99,
         "currency": "GEL",
-        "image": "https://apiv1.biblusi.ge/storage/book/cF8xCjBwtwZQ0qH5vusCgHAtdAwsqU4xCrUHnqt3.jpg",
-        "url": "https://biblusi.ge/products/28714/feris-shemtsvleli-earfraieri"
+        "image": "https://apiv1.biblusi.ge/storage/book/vN4ah6umYOeLxvEHzGUpXAiatQ90kj7R8ZHGmPmE.jpg",
+        "url": "https://biblusi.ge/products/28759/utskho"
       },
       {
-        "id": "biblusi:28535",
-        "title": "ხის სათამაშო ხელსაწყოების ნაკრები,Classic World",
-        "price": 48.97,
+        "id": "biblusi:28350",
+        "title": "საახალწლო დეკორატიული ფიგურა - ჯამბაზი",
+        "price": 39.99,
         "currency": "GEL",
-        "image": "https://apiv1.biblusi.ge/storage/book/0Izc1hW4toSr8mPHhdiD8mhhGoUZlVceTYOve8t6.jpg",
-        "url": "https://biblusi.ge/products/28535/khis-satamasho-khelsatsyoebis-nakrebi-classic-world"
+        "image": "https://apiv1.biblusi.ge/storage/book/dUF6vm1gJi3m7nIWU5Z0vxB5mOaONFtEFSYu59vz.png",
+        "url": "https://biblusi.ge/products/28350/jambazi-tsiteli-40sm"
       },
       {
-        "id": "biblusi:28409",
-        "title": "Funko ნამის საკოლექციო ფიგურა Going Merry #2335",
-        "price": 74.95,
+        "id": "biblusi:28721",
+        "title": "ელექტრონული სამიზნე თამაში – Arcade Hover Shot",
+        "price": 69.97,
         "currency": "GEL",
-        "image": "https://apiv1.biblusi.ge/storage/book/WnlmBAvPoaqc7CRxrlnMDvhPWKSqhDAFi6vXh2fk.jpg",
-        "url": "https://biblusi.ge/products/28409/funko-namis-sakoleqtsio-figura-going-merry-2335"
+        "image": "https://apiv1.biblusi.ge/storage/book/dIE5Wlp9pSzLHpjaRGU7G4VgkX9X8bqeWURaERra.jpg",
+        "url": "https://biblusi.ge/products/28721/eleqtronuli-samizne-tamashi-arcade-hover-shot"
       },
       {
-        "id": "biblusi:28553",
-        "title": "Rock Covers",
-        "price": 195.93,
+        "id": "biblusi:28583",
+        "title": "Small Stories of Great Artists",
+        "price": 164.9,
         "currency": "GEL",
-        "image": "https://apiv1.biblusi.ge/storage/book/HdysqE9vWPDxCkJ6La0GAIqh5evHYK5yRrofhqUQ.jpg",
-        "url": "https://biblusi.ge/products/28553/rock-covers"
+        "image": "https://apiv1.biblusi.ge/storage/book/IO1pCCZGaIZ1KSNjk3QdzVOgDGX0mm2RTP7ED5sE.jpg",
+        "url": "https://biblusi.ge/products/28583/small-stories-of-great-artists"
       }
     ],
     "delivery": [
@@ -324,7 +351,7 @@
       "this_shop": "/m/biblusi/mcp",
       "all_shops": "/mcp"
     },
-    "profile_built_at": "2026-11-28T12:40:18.869Z"
+    "profile_built_at": "2026-11-28T13:21:29.981Z"
   },
   {
     "id": "flowerstore",
@@ -500,7 +527,7 @@
       "this_shop": "/m/flowerstore/mcp",
       "all_shops": "/mcp"
     },
-    "profile_built_at": "2026-11-28T12:40:19.037Z"
+    "profile_built_at": "2026-11-28T13:21:30.223Z"
   },
   {
     "id": "amelie",
@@ -673,7 +700,7 @@
       "this_shop": "/m/amelie/mcp",
       "all_shops": "/mcp"
     },
-    "profile_built_at": "2026-11-28T12:40:19.084Z"
+    "profile_built_at": "2026-11-28T13:21:30.280Z"
   },
   {
     "id": "montago",
@@ -809,7 +836,7 @@
       "this_shop": "/m/montago/mcp",
       "all_shops": "/mcp"
     },
-    "profile_built_at": "2026-11-28T12:40:19.607Z"
+    "profile_built_at": "2026-11-28T13:21:30.854Z"
   },
   {
     "id": "songflowers",
@@ -853,7 +880,7 @@
       "categories": {
         "flowers": 268
       },
-      "imported_at": "2026-11-28T12:38:43.953Z",
+      "imported_at": "2026-11-28T13:20:56.177Z",
       "discovered": 335,
       "skipped": 67,
       "errors": 0
@@ -910,7 +937,7 @@
     ],
     "delivery": [
       {
-        "area": "Georgia (whole country)",
+        "area": "Tbilisi and all of Georgia",
         "price_gel": 10,
         "eta": "Same day if ordered before 14:00; otherwise the next day or a chosen day",
         "note": "The delivery page also says the fee depends on the products ordered."
@@ -957,7 +984,7 @@
       "this_shop": "/m/songflowers/mcp",
       "all_shops": "/mcp"
     },
-    "profile_built_at": "2026-11-28T12:40:20.061Z"
+    "profile_built_at": "2026-11-28T13:21:33.092Z"
   },
   {
     "id": "camellia",
@@ -1002,7 +1029,7 @@
       "categories": {
         "flowers": 68
       },
-      "imported_at": "2026-11-28T12:35:10.561Z",
+      "imported_at": "2026-11-28T13:20:55.730Z",
       "discovered": 69,
       "skipped": 1,
       "errors": 0
@@ -1103,7 +1130,7 @@
       "this_shop": "/m/camellia/mcp",
       "all_shops": "/mcp"
     },
-    "profile_built_at": "2026-11-28T12:40:20.239Z"
+    "profile_built_at": "2026-11-28T13:21:33.328Z"
   },
   {
     "id": "lilat",
@@ -1272,6 +1299,6 @@
       "this_shop": "/m/lilat/mcp",
       "all_shops": "/mcp"
     },
-    "profile_built_at": "2026-11-28T12:40:20.595Z"
+    "profile_built_at": "2026-11-28T13:21:33.610Z"
   }
 ]

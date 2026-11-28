@@ -22,6 +22,9 @@
       "flowers"
     ]
   },
-  "notes": "WooCommerce with /en/ copies of every product; the recipe reads English. /tag/ and /size/ pages are not products.",
-  "vocab": "flowers"
+  "notes": "WooCommerce with /en/ copies of every product; the recipe reads English. /tag/ and /size/ pages are not products. Only \"Dimensions\" (the bouquet height) is kept; \"Size\" is the option picker text.",
+  "vocab": "flowers",
+  "attributes": {
+    "Dimensions": "height"
+  }
 }

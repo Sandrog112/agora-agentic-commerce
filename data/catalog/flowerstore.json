@@ -265,7 +265,6 @@
         "https://flowerstore.ge/assets/img/products/65a87d218d38c6885dd39900-0.webp"
       ],
       "attributes": {
-        "flowers": "dried flowers",
         "colours": "white",
         "includes": "chocolate, strawberries"
       },
@@ -274,7 +273,6 @@
         "method": "jsonld+html",
         "fetched_at": "2026-11-28T12:33:25.503Z",
         "derived": [
-          "flowers",
           "colours",
           "includes"
         ]
@@ -407,7 +405,7 @@
         "https://flowerstore.ge/assets/img/products/ea564b05307e00fd1c97a1c4-0.webp"
       ],
       "attributes": {
-        "flowers": "rose, spray rose, peony",
+        "flowers": "rose, spray rose",
         "colours": "peach",
         "arrangement": "basket"
       },
@@ -510,7 +508,7 @@
         "https://flowerstore.ge/assets/img/products/80070a8d533cc15ba67cc6f3-0.webp"
       ],
       "attributes": {
-        "flowers": "rose, dried flowers",
+        "flowers": "rose",
         "colours": "mixed colours",
         "includes": "chocolate, strawberries"
       },
@@ -582,7 +580,6 @@
         "https://flowerstore.ge/assets/img/products/2554355055415977b3e931a0-0.webp"
       ],
       "attributes": {
-        "flowers": "dried flowers",
         "colours": "white",
         "arrangement": "basket",
         "includes": "chocolate, strawberries"
@@ -592,7 +589,6 @@
         "method": "jsonld+html",
         "fetched_at": "2026-11-28T12:33:33.557Z",
         "derived": [
-          "flowers",
           "colours",
           "arrangement",
           "includes"
@@ -903,7 +899,7 @@
         "https://flowerstore.ge/assets/img/products/89ed12eaa27a2118d06e99ff-0.webp"
       ],
       "attributes": {
-        "flowers": "rose, spray rose, dried flowers",
+        "flowers": "rose, spray rose",
         "colours": "pink",
         "arrangement": "bouquet",
         "includes": "chocolate, strawberries"
@@ -1115,7 +1111,6 @@
         "https://flowerstore.ge/assets/img/products/9761c17ee2ee0f3fc1e08b3b-0.webp"
       ],
       "attributes": {
-        "flowers": "dried flowers",
         "colours": "white, pink",
         "includes": "chocolate, strawberries"
       },
@@ -1124,7 +1119,6 @@
         "method": "jsonld+html",
         "fetched_at": "2026-11-28T12:33:48.541Z",
         "derived": [
-          "flowers",
           "colours",
           "includes"
         ]

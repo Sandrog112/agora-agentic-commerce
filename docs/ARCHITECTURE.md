@@ -20,14 +20,14 @@ The split: **judgment once per shop, code for the volume.** The onboarding assis
 
 | Folder | Part | Runs where |
 |---|---|---|
-| `src/shop/` | Shop MCP: the buyer tools (`tools.ts`), one shop or all (`spec.ts`), served locally (`local.ts`) or over HTTP (`http.ts`) | Public: Cloud Run (Dockerfile) |
+| `src/shop/` | Shop MCP: the buyer tools (`tools.ts`), search (`search.ts`), checkout (`checkout.ts`), live page checks (`live.ts`), the card view (`view.ts` + `view.html`), one shop or all (`spec.ts`), served locally (`local.ts`) or over HTTP (`http.ts`) | Public: Cloud Run (Dockerfile) |
 | `src/admin/` | Admin MCP: onboarding tools (`server.ts`) and site analysis (`analyze.ts`) | Private: operator's machine |
 | `src/importer/` | Recipe-driven importer (`recipe.ts`), background jobs (`jobs.ts`), terminal runner (`run.ts`) | Private |
 | `src/catalog/` | The catalog format (`schema.ts`) and file storage (`store.ts`) | Both |
 | `src/mcp/` | Shared MCP protocol handling: JSON-RPC (`rpc.ts`), stdio transport (`stdio.ts`) | Both |
 | `src/lib/` | Polite fetcher (`http.ts`), HTML helpers (`extract.ts`), project paths (`paths.ts`) | Both |
 
-The Dockerfile copies only `src/shop`, `src/mcp`, `src/catalog`, `src/lib` and the data the shop server reads.
+The Dockerfile copies only `src/shop`, `src/mcp`, `src/catalog`, `src/lib`, `src/importer` (its page reader re-checks a product's live page at checkout) and the data the shop server reads, recipes included.
 
 ## 1. Admin MCP: `src/admin/server.ts`
 
@@ -59,7 +59,7 @@ One JSON file per website. It describes the site; it isn't code:
     "url_query": "sl=en"                                     // read the English version
   },
   "fields": { "title": ["og:title", "jsonld.name"] },
-  "attributes": { "Grape": "grape", "Vintage Year": "vintage", … },   // page label → our key
+  "attributes": { "Grape": "grape", "Vintage Year": "vintage", … },   // page label → our key; {} = take none, leave out = take every pair
   "category": { "base": ["wine"], "exact": { "tetri": "white" }, "prefix": { … }, "suffix": { "mshrali": "dry" } }
 }
 ```
@@ -117,19 +117,32 @@ JSON files for now. `store.ts` can be swapped for SQLite later without touching 
 
 | Tool | What it does |
 |---|---|
-| `search_catalog` | Text (weighted: title/brand > category/attributes > description), category, price range, in stock, and attribute filters like `{"grape": "saperavi", "vintage": "<=2020"}` or `{"flowers": "rose", "stems": ">=101"}`. On products tagged with a vocabulary, each query word also matches its other forms and languages ("roses" finds ვარდები). Results mix shops: among the strong matches, each shop's next best in turn |
-| `show_products` | The final 3–5 picks, shown as product cards below the answer |
+| `search_catalog` | `src/shop/search.ts`. Text in English or Georgian, either script: Georgian is transliterated and folded (საფერავი = Saperavi, ქვევრი = qvevri), Georgian endings and English plurals are stemmed, a small bilingual word list plus the field vocabularies in `data/vocab` (on tagged products only, so "roses" doesn't find rosé) bridge languages, and a word with no hit tries near spellings (saperavy → saperavi, reported in `also_matched`). Rare words weigh more than common ones (title > category/attributes > description); numbers match whole (50 ≠ 750ml) and price words are ignored. Filters: category, price range, in stock, attributes like `{"grape": "saperavi", "vintage": "<=2020"}` or `{"flowers": "rose", "stems": ">=101"}`. Sort by relevance (shops mixed among the strong matches; with a price window, the middle first), price or vintage; `offset` paging, `total`, and facets (price range, categories, shops). About 3 ms a query |
+| `show_products` | The final 3–5 picks, shown as product cards below the answer, each with a short reason; `layout: "compare"` shows them side by side; `search` lets the buyer browse every match |
+| `check_availability` | Re-reads products' pages on the shop's own site now and compares price and stock with the catalog |
 | `get_product` | Every field of one product |
 | `get_merchant` | Delivery, payment, age rules, policies, plus catalog size, top categories and the attribute keys you can filter on |
-| `create_checkout` | Groups items by shop, applies delivery rules (including free-delivery thresholds), and returns `status: requires_escalation` and `continue_urls`: the shop's product pages, where the buyer pays |
+| `create_checkout` | Merges repeated items, re-checks every item's price and stock on the shop's live page, groups by shop, quotes delivery for the buyer's city or Tbilisi district (in English or Georgian: free-delivery thresholds, per-bottle tiers, countrywide rules), estimates arrival in Tbilisi time from the shop's terms and cutoffs, totals across shops, and returns `status: requires_escalation`, `continue_urls` (the shop's product pages, where the buyer pays) and, for shops that take orders on WhatsApp, a ready-written order (`whatsapp_order`) the buyer sends themselves |
 
-Names follow the UCP shopping vocabulary. Every tool is marked read-only. Each merchant records its `catalog_language` (the language of the imported titles). The server instructions list it per shop, so the assistant searches in the catalog's language rather than the buyer's, and an empty search returns a `hint` saying which language to use. Both transports pass the official MCP Inspector.
+Names follow the UCP shopping vocabulary. Every tool is marked read-only; `create_checkout` and `check_availability` are also marked open-world, because they read the shop's live pages (through the polite fetcher, cached for five minutes). Each merchant records its `catalog_language` (the language of the imported titles). The server instructions list it per shop, so the assistant searches in the catalog's language rather than the buyer's, and an empty search returns a `hint` saying which language to use. Both transports pass the official MCP Inspector.
 
 ### Product cards in the chat (MCP Apps)
 
-Research tools (`search_catalog`, `get_product`, `get_merchant`) return text only. When the assistant has chosen, it calls **`show_products`** once with its **3–5 best picks**, best first. The buyer sees them as product cards (photo, name, key details, price, stock, a "Top pick" label on the first, and "View in shop"), and **below the cards the assistant writes its recommendation**. `show_products` returns each pick's full details (taste, aroma, colour, how it's made, the shop's description) plus a `next` note asking for that comparison, so the answer gives real advice rather than just a list. The photos themselves aren't sent to the model: the wine photos are 200–900 KB each, and the shop's tasting data says more. `create_checkout` shows a per-shop summary with thumbnails, subtotal, delivery, the age rule and links.
+Research tools (`search_catalog`, `get_product`, `get_merchant`) return text only. When the assistant has chosen, it calls **`show_products`** once with its **3–5 best picks**, best first. The buyer sees them as product cards (photo, name, key details, price, stock, a "Top pick" label on the first, and "View in shop"), and **below the cards the assistant writes its recommendation**. `show_products` returns each pick's full details (taste, aroma, colour, how it's made, the shop's description) plus a `next` note asking for that comparison, so the answer gives real advice rather than just a list. The photos themselves aren't sent to the model: the wine photos are 200–900 KB each, and the shop's tasting data says more.
 
-Both point at one view, `ui://georgian-shops/products-<hash>` (`src/shop/view.ts`; the hash of its HTML changes with every design change, so clients never reuse a stale cached copy), and return `structuredContent`. The view loads the official MCP Apps client (`@modelcontextprotocol/ext-apps`, pinned) from unpkg. Its CSP allows only that host and the shops' image hosts, worked out from the catalog. The photo box has a fixed height so whole bottles and covers fit in every browser. The view follows the host's theme and fonts, opens links through the host (`ui/open-link`), and reports its height after each render. Assistants without MCP Apps support get the same data as text.
+The cards are interactive, using what the host allows (the view checks the host's capabilities and hides what it can't do):
+
+- **Basket.** "Add to basket" and +/− on every card, and a basket bar with the subtotal, a free-delivery progress bar and a "Deliver to" city. The basket is reported to the assistant (`ui/update-model-context`), so "make it six bottles" just works; it is shared between card views where the browser allows storage.
+- **Checkout in the cards.** "Checkout" calls `create_checkout` from the view (`tools/call` through the host) and shows the order summary in place.
+- **Suggestion chips** ("Compare the top two", "Something cheaper", "What food goes with these?", "Can it arrive today?", "Why this?") send a message as the buyer (`ui/message`), so the conversation continues with a tap.
+- **Compare**: a switch between cards and a side-by-side table; rows where the picks differ are bold, the lowest price is marked.
+- **Browse**: "See all N" opens a fullscreen catalog (`ui/request-display-mode`) with a search box in any language, shop, sort, price and category filters, calling `search_catalog` directly.
+
+`create_checkout` shows an order summary per shop: each line with its live check ("✓ In stock at this price on 8000vintages.ge, checked 16:54", or the new price, or sold out), delivery and arrival, a free-delivery progress bar, totals and a grand total across shops, an 18+ checkbox that unlocks the buy buttons for alcohol, "Open all N on <shop>", and "Order on WhatsApp" with a small form (address, time, recipient, card text) that rewrites the message.
+
+Photos come through a resizer (wsrv.nl: about 6 KB instead of 500 KB), falling back to the shop's original if it fails.
+
+Both point at one view, `ui://georgian-shops/products-<hash>` (`src/shop/view.ts` serves `src/shop/view.html`; the hash covers the HTML and the CSP's allowed sites, so a design change or a new shop's image host gives a new address and clients never reuse a stale cached copy), and return `structuredContent`. The view loads the official MCP Apps client (`@modelcontextprotocol/ext-apps`, pinned) from unpkg. Its CSP allows only that host, the photo resizer and the shops' image hosts, worked out from the catalog. The photo box has a fixed height so whole bottles and covers fit in every browser. The view follows the host's theme and fonts, opens links through the host (`ui/open-link`), and reports its height after each render. Assistants without MCP Apps support get the same data as text.
 
 ## 7. Hosting
 

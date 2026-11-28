@@ -474,16 +474,12 @@
       "images": [
         "https://amelie.ge/assets/img/uploads/girlanda-khavsis-mwwhpz2x.jpg"
       ],
-      "attributes": {
-        "flowers": "dried flowers"
-      },
+      "attributes": {},
       "description": "Fresh, clean dried moss decor - for candle holders, walls, fireplaces, and tables. Price: 270 ₾. Same-day delivery in Tbilisi.",
       "source": {
         "method": "jsonld+html",
         "fetched_at": "2026-11-28T12:33:32.514Z",
-        "derived": [
-          "flowers"
-        ]
+        "derived": []
       }
     },
     {
@@ -819,7 +815,6 @@
         "https://amelie.ge/assets/img/uploads/the-holiday-mwwfg65i.jpg"
       ],
       "attributes": {
-        "flowers": "dried flowers",
         "arrangement": "bouquet"
       },
       "description": "A bouquet of fully natural dried materials and fresh flowers. Price: 350 ₾. Same-day delivery in Tbilisi.",
@@ -827,7 +822,6 @@
         "method": "jsonld+html",
         "fetched_at": "2026-11-28T12:31:29.018Z",
         "derived": [
-          "flowers",
           "arrangement"
         ]
       }
@@ -1127,7 +1121,6 @@
         "https://amelie.ge/assets/img/uploads/qinulis-dedopali-mwjtdzl1.jpg"
       ],
       "attributes": {
-        "flowers": "dried flowers",
         "colours": "blue, burgundy"
       },
       "description": "Burgundy amaryllis paired beautifully with dried blue decor and fir. Price: 167 ₾. Same-day delivery in Tbilisi.",
@@ -1135,7 +1128,6 @@
         "method": "jsonld+html",
         "fetched_at": "2026-11-28T12:33:52.494Z",
         "derived": [
-          "flowers",
           "colours"
         ]
       }
@@ -1923,7 +1915,6 @@
         "https://amelie.ge/assets/img/uploads/shemdogoma-patara-qutshi-mugv54o3.jpg"
       ],
       "attributes": {
-        "flowers": "dried flowers",
         "colours": "orange",
         "arrangement": "box, basket"
       },
@@ -1932,7 +1923,6 @@
         "method": "jsonld+html",
         "fetched_at": "2026-11-28T12:34:17.607Z",
         "derived": [
-          "flowers",
           "colours",
           "arrangement"
         ]
@@ -2173,7 +2163,7 @@
         "https://amelie.ge/assets/img/uploads/ori-kheli-ert-jibeshi-mu9szewi.jpg"
       ],
       "attributes": {
-        "flowers": "rose, dried flowers",
+        "flowers": "rose",
         "colours": "orange, purple"
       },
       "description": "Autumn leaves, orange roses, purple accents and dried wheat in warm autumn tones. Price: 167 ₾. Same-day delivery in Tbilisi.",
@@ -5175,7 +5165,7 @@
         "https://amelie.ge/assets/img/wp/202311-2X8A6959.jpg"
       ],
       "attributes": {
-        "flowers": "rose, lily, anthurium, dried flowers",
+        "flowers": "rose, lily, anthurium",
         "colours": "white"
       },
       "description": "Composition: rose, dried material, anthurium, lily. The flower type, color and packaging in the composition may vary. Order preparation takes 2 to 3 hours.",
@@ -6043,7 +6033,7 @@
         "https://amelie.ge/assets/img/wp/202602-2X8A5092.jpg"
       ],
       "attributes": {
-        "flowers": "rose, dried flowers",
+        "flowers": "rose",
         "colours": "red, pink",
         "arrangement": "bouquet",
         "occasion": "love"
@@ -9269,7 +9259,7 @@
         "https://amelie.ge/assets/img/wp/202602-2X8A5416-2.jpg"
       ],
       "attributes": {
-        "flowers": "rose, spray rose, chrysanthemum, carnation, dried flowers",
+        "flowers": "rose, spray rose, chrysanthemum, carnation",
         "colours": "white, pink"
       },
       "description": "Pink and white roses, spray roses, chrysanthemum and carnations, with greenery and dried elements. Price: 230 ₾. Same-day delivery in Tbilisi.",
@@ -11285,7 +11275,7 @@
         "https://amelie.ge/assets/img/wp/202602-2X8A5083.jpg"
       ],
       "attributes": {
-        "flowers": "rose, dried flowers",
+        "flowers": "rose",
         "colours": "red",
         "arrangement": "bouquet",
         "occasion": "love"
@@ -11321,7 +11311,7 @@
         "https://amelie.ge/assets/img/wp/202203-2X8A6770.jpg"
       ],
       "attributes": {
-        "flowers": "rose, dried flowers",
+        "flowers": "rose",
         "colours": "pink"
       },
       "description": "Composition: rose, dried limonium. The flower type, color and packaging in the composition may vary. Price: 145 ₾. Same-day delivery in Tbilisi.",

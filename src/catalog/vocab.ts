@@ -10,8 +10,8 @@ import { DATA } from "../lib/paths.ts";
 import type { Product } from "./schema.ts";
 
 interface Entry { key: string; patterns: string[] }
-interface VocabFile { groups: Record<string, Entry[]>; counts?: { attribute: string; group: string; units: string[] } }
-interface Compiled { name: string; groups: Record<string, { key: string; res: RegExp[] }[]>; counts?: VocabFile["counts"] }
+interface VocabFile { groups: Record<string, Entry[]>; counts?: { attribute: string; group: string; units: string[] }; required_groups?: string[] }
+interface Compiled { name: string; groups: Record<string, { key: string; res: RegExp[] }[]>; counts?: VocabFile["counts"]; required_groups?: string[] }
 
 const DIR = join(DATA, "vocab");
 const cache = new Map<string, Compiled>();
@@ -21,7 +21,7 @@ export function loadVocab(name: string): Compiled | null {
   const f = join(DIR, `${name}.json`);
   if (!existsSync(f)) return null;
   const v: VocabFile = JSON.parse(readFileSync(f, "utf8"));
-  const c: Compiled = { name, counts: v.counts, groups: Object.fromEntries(Object.entries(v.groups).map(([g, es]) =>
+  const c: Compiled = { name, counts: v.counts, required_groups: v.required_groups, groups: Object.fromEntries(Object.entries(v.groups).map(([g, es]) =>
     [g, es.map(e => ({ key: e.key, res: e.patterns.map(p => new RegExp(p, "iu")) }))])) };
   cache.set(name, c);
   return c;
@@ -73,12 +73,22 @@ export function tagProduct(p: Product, v: Compiled): Product {
  * (`tagged`), any form of the vocabulary entry it belongs to. Untagged products (wine, books)
  * only match the word itself, so "roses" doesn't turn up a rosé wine.
  */
-export type Term = (text: string, tagged: boolean) => boolean;
+// `required`: the word names something from a vocabulary's required_groups (a flower), so a
+// product must match it. `numeric`: a bare number ("16"), which alone shouldn't count as a match.
+export type Term = ((text: string, tagged: boolean) => boolean) & { word: string; required: boolean; numeric: boolean };
 export function termMatchers(words: string[]): Term[] {
   const vocabs = allVocabs();
   return words.map(w => {
-    const entries = vocabs.flatMap(v => Object.values(v.groups).flat()).filter(e => e.key === w || e.res.some(r => r.test(w)));
-    if (!entries.length) return (t: string) => t.includes(w);
-    return (t: string, tagged: boolean) => t.includes(w) || (tagged && entries.some(e => t.includes(e.key) || e.res.some(r => r.test(t))));
+    let required = false;
+    const entries: { key: string; res: RegExp[] }[] = [];
+    for (const v of vocabs) for (const [group, es] of Object.entries(v.groups)) for (const e of es) {
+      if (e.key !== w && !e.res.some(r => r.test(w))) continue;
+      entries.push(e);
+      if (v.required_groups?.includes(group)) required = true;
+    }
+    const match = entries.length
+      ? (t: string, tagged: boolean) => t.includes(w) || (tagged && entries.some(e => e.res.some(r => r.test(t)))) // the patterns also match the English tag names
+      : (t: string) => t.includes(w);
+    return Object.assign(match, { word: w, required, numeric: /^\d+$/.test(w) });
   });
 }

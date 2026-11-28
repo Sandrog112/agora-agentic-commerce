@@ -1,6 +1,6 @@
 {
   "merchant_id": "songflowers",
-  "imported_at": "2026-11-28T12:38:43.953Z",
+  "imported_at": "2026-11-28T13:20:56.177Z",
   "stats": {
     "discovered": 335,
     "imported": 268,
@@ -695,7 +695,6 @@
         "https://songflowers.ge/wp-content/uploads/2025/04/თაიგული-წითელი-ვარდით.jpg"
       ],
       "attributes": {
-        "რაოდენობა": "პარამეტრის არჩევა 12 ვარდი 4 ვარდი 8 ვარდი გასუფთავება",
         "flowers": "rose",
         "colours": "red",
         "arrangement": "bouquet",
@@ -704,7 +703,7 @@
       "description": "წითელი ვარდის კლასიკური თაიგული, ხელმისაწვდომი 4, 8 და 12 ღეროიან ვარიანტში — 65 ლარიდან. ვარდი ჰოლანდიური და ეკვადორული ჩამოტანისაა: გრძელღეროიანი, მკვრივკვირტიანი, ვაზაში ერთიდან სამ კვირამდე.4 ღერო კომპლიმენტისთვისაა, 8 — დაბადების დღისთვის, 12 კი უკვე სრულფასოვანი რომანტიკული ჟესტი. რაოდენობა შეკვეთისას აირჩიეთ. მიწოდება 10 ლარი, 14:00-მდე გაფორმებული შეკვეთა იმავე დღეს იგზავნება.",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:33:38.587Z",
+        "fetched_at": "2026-11-28T13:01:14.549Z",
         "derived": [
           "flowers",
           "colours",
@@ -872,7 +871,6 @@
         "https://songflowers.ge/wp-content/uploads/2025/04/თაიგული-6-8-ვარდით.jpg"
       ],
       "attributes": {
-        "რაოდენობა": "პარამეტრის არჩევა 6 ვარდი 8 ვარდი გასუფთავება",
         "flowers": "rose",
         "arrangement": "bouquet",
         "stems": "6"
@@ -907,7 +905,6 @@
         "https://songflowers.ge/wp-content/uploads/2025/04/თაიგული-ვარდით.jpg"
       ],
       "attributes": {
-        "რაოდენობა": "პარამეტრის არჩევა 6 ვარდი 8 ვარდი გასუფთავება",
         "flowers": "rose",
         "arrangement": "bouquet"
       },
@@ -3028,7 +3025,6 @@
         "https://songflowers.ge/wp-content/uploads/2025/05/თაიგული-და-სიძის-ბუტონიერკა.jpg"
       ],
       "attributes": {
-        "რაოდენობა": "პარამეტრის არჩევა თაიგული 20 მიხაკით სიძის ბუტონიერკა გასუფთავება",
         "flowers": "carnation",
         "arrangement": "bouquet",
         "stems": "20"
@@ -3151,7 +3147,6 @@
         "https://songflowers.ge/wp-content/uploads/2025/05/თაიგულიმიხაკებით.jpg"
       ],
       "attributes": {
-        "რაოდენობა": "პარამეტრის არჩევა ასიმეტრიული თაიგული მიხაკებით სიძის ბუტონიერკა გასუფთავება",
         "flowers": "carnation",
         "arrangement": "bouquet"
       },
@@ -3184,7 +3179,6 @@
         "https://songflowers.ge/wp-content/uploads/2025/05/IMG_6054.jpg"
       ],
       "attributes": {
-        "რაოდენობა": "პარამეტრის არჩევა თაიგული მიხაკებით და ევკალიპტით სიძის ბუტონიერკა გასუფთავება",
         "flowers": "carnation",
         "colours": "green",
         "arrangement": "bouquet",
@@ -3277,7 +3271,6 @@
         "https://songflowers.ge/wp-content/uploads/2025/04/საპატარძლო-თაიგულები.jpg"
       ],
       "attributes": {
-        "რაოდენობა": "პარამეტრის არჩევა თაიგული ჰორტენზიებით მეჯვარეს ბრასლეტი გასუფთავება",
         "flowers": "hydrangea",
         "arrangement": "bouquet",
         "occasion": "wedding"
@@ -5012,7 +5005,6 @@
         "https://songflowers.ge/wp-content/uploads/2025/04/თაიგული-ტიტებით-და-ქრიზანტემებით.jpg"
       ],
       "attributes": {
-        "რაოდენობა": "პარამეტრის არჩევა დიდი პატარა გასუფთავება",
         "flowers": "tulip, chrysanthemum",
         "arrangement": "bouquet"
       },
@@ -7671,7 +7663,6 @@
         "https://songflowers.ge/wp-content/uploads/2026/02/IMG_5085-scaled.jpg"
       ],
       "attributes": {
-        "რაოდენობა": "პარამეტრის არჩევა დიდი პატარა გასუფთავება",
         "flowers": "tulip",
         "colours": "white, pink, yellow, mixed colours",
         "arrangement": "bouquet"
@@ -8172,7 +8163,6 @@
         "https://songflowers.ge/wp-content/uploads/2026/03/Aurea-Harmonia-scaled.jpeg"
       ],
       "attributes": {
-        "რაოდენობა": "პარამეტრის არჩევა 5 ვარდი 8 ვარდი გასუფთავება",
         "flowers": "rose",
         "colours": "pink",
         "arrangement": "bouquet"
@@ -8241,7 +8231,6 @@
         "https://songflowers.ge/wp-content/uploads/2026/03/Aurora-Rosa-scaled.jpeg"
       ],
       "attributes": {
-        "რაოდენობა": "პარამეტრის არჩევა 6 ვარდი 8 ვარდი გასუფთავება",
         "flowers": "rose",
         "colours": "pink, cream"
       },
@@ -9018,7 +9007,6 @@
         "https://songflowers.ge/wp-content/uploads/2026/02/Lumen-Cordis.jpeg"
       ],
       "attributes": {
-        "რაოდენობა": "პარამეტრის არჩევა 10 ვარდი 12 ვარდი 16 ვარდი 20 ვარდი 30 ვარდი 40 ვარდი 6 ვარდი 8 ვარდი გასუფთავება",
         "flowers": "rose",
         "colours": "red"
       },

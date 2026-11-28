@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><meta name="color-scheme" content="light dark"><title>Georgian Shops</title>
+<style>
+  :root {
+    /* The host's theme variables when it sends them; sensible fallbacks otherwise. */
+    --fg: var(--color-text-primary, CanvasText);
+    --muted: var(--color-text-secondary, color-mix(in srgb, CanvasText 62%, transparent));
+    --line: var(--color-border-tertiary, color-mix(in srgb, CanvasText 14%, transparent));
+    --tint: var(--color-background-secondary, color-mix(in srgb, CanvasText 4%, transparent));
+    --bg: var(--color-background-primary, Canvas);
+    --ok: var(--color-text-success, #1f7a4d);
+    --warn: var(--color-text-warning, #9a5b00);
+    --no: var(--color-text-danger, #b3261e);
+    --accent: var(--color-text-info, #2457c5);
+    --inv-bg: var(--color-background-inverse, #1a1a1a);
+    --inv-fg: var(--color-text-inverse, #fff);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: transparent; color: var(--fg); font: 14px/1.4 var(--font-sans, system-ui, -apple-system, "Segoe UI", sans-serif); }
+  button, input, select { font: inherit; color: inherit; }
+  #root { padding: 4px 2px 8px; }
+  .full #root { padding: 12px 16px 80px; max-width: 1100px; margin: 0 auto; }
+
+  /* Header */
+  .head { display: flex; align-items: flex-end; justify-content: space-between; gap: 8px; margin: 0 2px 10px; flex-wrap: wrap; }
+  .h-title { font-weight: 650; font-size: 15px; }
+  .h-sub { color: var(--muted); font-size: 12px; }
+  .h-actions { display: flex; gap: 6px; align-items: center; }
+  .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+  .seg button { border: 0; background: transparent; padding: 4px 10px; font-size: 12px; cursor: pointer; }
+  .seg button.on { background: var(--inv-bg); color: var(--inv-fg); }
+
+  /* Cards: one row that scrolls sideways when it doesn't fit, so 5 picks never leave an orphan. */
+  .row-cards { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(158px, 1fr); gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 4px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); gap: 10px; }
+  .card { position: relative; min-width: 0; scroll-snap-align: start; background: var(--tint); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; }
+  .card.inb { border-color: color-mix(in srgb, var(--accent) 55%, transparent); }
+  .pic { height: 168px; padding: 8px; background: #fff; display: flex; align-items: center; justify-content: center; overflow: hidden; cursor: pointer; }
+  .pic img { display: block; max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; }
+  .top { position: absolute; top: 8px; left: 8px; font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: var(--inv-bg); color: var(--inv-fg); }
+  .body { padding: 8px 10px 10px; display: flex; flex-direction: column; gap: 4px; flex: 1; }
+  .reason { color: var(--accent); font-size: 12px; font-weight: 600; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .title { font-weight: 600; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .meta { color: var(--muted); font-size: 12px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .row { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-top: auto; padding-top: 4px; }
+  .price { font-weight: 700; font-size: 15px; white-space: nowrap; }
+  .badge { font-size: 11px; padding: 2px 7px; border-radius: 999px; border: 1px solid var(--line); white-space: nowrap; }
+  .badge.in { color: var(--ok); border-color: color-mix(in srgb, var(--ok) 45%, transparent); }
+  .badge.out { color: var(--no); border-color: color-mix(in srgb, var(--no) 45%, transparent); }
+  .actions { display: flex; gap: 6px; margin-top: 6px; }
+  .btn { padding: 6px 10px; border-radius: 8px; border: 1px solid var(--line); background: transparent; cursor: pointer; font-weight: 600; white-space: nowrap; }
+  .btn:hover { background: var(--tint); }
+  .btn.primary { background: var(--inv-bg); color: var(--inv-fg); border-color: transparent; }
+  .btn.primary:hover { opacity: .9; }
+  .btn.wa { background: #1f9d55; color: #fff; border-color: transparent; }
+  .btn[disabled] { opacity: .45; cursor: not-allowed; }
+  .btn.grow { flex: 1; }
+  .btn.small { padding: 3px 8px; font-size: 12px; }
+  .stepper { flex: 1; display: flex; align-items: center; justify-content: space-between; border: 1px solid color-mix(in srgb, var(--accent) 55%, transparent); border-radius: 8px; }
+  .stepper button { border: 0; background: transparent; width: 30px; height: 30px; cursor: pointer; font-size: 16px; }
+  .stepper span { font-weight: 700; }
+  .link { border: 0; background: transparent; padding: 0; color: var(--accent); cursor: pointer; font-size: 12px; text-align: left; }
+  .link:hover { text-decoration: underline; }
+  .links { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 8px; margin-top: 2px; }
+  .links .link { white-space: nowrap; }
+  .small { font-size: 12px; color: var(--muted); }
+  .empty { color: var(--muted); padding: 8px 2px; }
+  .spin { display: inline-block; width: 12px; height: 12px; border: 2px solid var(--line); border-top-color: var(--fg); border-radius: 50%; animation: s 0.8s linear infinite; vertical-align: -2px; margin-right: 6px; }
+  @keyframes s { to { transform: rotate(360deg); } }
+
+  /* Suggestion chips */
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 2px 0; }
+  .chip { border: 1px solid var(--line); background: transparent; border-radius: 999px; padding: 4px 10px; font-size: 12px; cursor: pointer; }
+  .chip:hover { background: var(--tint); }
+  .chip.on { background: var(--inv-bg); color: var(--inv-fg); border-color: transparent; }
+
+  /* Basket bar */
+  .bar { position: sticky; bottom: 0; margin-top: 12px; border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; background: var(--bg); box-shadow: 0 -4px 16px color-mix(in srgb, CanvasText 6%, transparent); display: flex; flex-direction: column; gap: 6px; }
+  .bar-main { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .bar-actions { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+  .bar select { padding: 5px 6px; border-radius: 8px; border: 1px solid var(--line); background: transparent; }
+  .progress { height: 5px; border-radius: 99px; background: var(--line); overflow: hidden; }
+  .progress span { display: block; height: 100%; background: var(--ok); }
+
+  /* Compare table */
+  .cmp { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; }
+  .cmp table { border-collapse: collapse; width: 100%; font-size: 13px; }
+  .cmp th, .cmp td { padding: 6px 8px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; min-width: 130px; }
+  .cmp th:first-child, .cmp td:first-child { min-width: 92px; color: var(--muted); font-weight: 500; position: sticky; left: 0; background: var(--bg); }
+  .cmp tr.same td:not(:first-child) { color: var(--muted); }
+  .cmp tr.diff td:not(:first-child) { font-weight: 600; }
+  .cmp .thumb { height: 90px; background: #fff; border-radius: 8px; display: flex; align-items: center; justify-content: center; padding: 4px; margin-bottom: 4px; }
+  .cmp .thumb img { max-height: 100%; max-width: 100%; object-fit: contain; }
+  .best { color: var(--ok); font-size: 11px; font-weight: 600; margin-left: 4px; }
+
+  /* Checkout */
+  .shop { border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; margin-bottom: 10px; }
+  .shop-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 2px; }
+  .line { display: flex; gap: 10px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--line); }
+  .line img { width: 44px; height: 56px; object-fit: contain; background: #fff; border-radius: 6px; flex: none; }
+  .live { font-size: 12px; }
+  .live.ok { color: var(--ok); }
+  .live.warn { color: var(--warn); }
+  .live.no { color: var(--no); }
+  .sum { display: flex; justify-content: space-between; gap: 8px; padding: 3px 0; }
+  .sum > :last-child { white-space: nowrap; flex: none; } /* "6.00 ₾" stays on one line on narrow screens */
+  .sum.total { font-weight: 700; font-size: 15px; border-top: 1px solid var(--line); margin-top: 4px; padding-top: 6px; }
+  .gate { display: flex; gap: 6px; align-items: center; margin: 8px 0 2px; font-size: 13px; }
+  .shop-actions { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+  .problems { border: 1px solid color-mix(in srgb, var(--no) 40%, transparent); color: var(--no); border-radius: 12px; padding: 8px 12px; margin-bottom: 10px; font-size: 13px; }
+  .grand { border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; background: var(--tint); margin-bottom: 8px; }
+  details summary { cursor: pointer; font-size: 12px; color: var(--muted); }
+  .form { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 8px; }
+  .form input { padding: 6px 8px; border-radius: 8px; border: 1px solid var(--line); background: transparent; min-width: 0; }
+  .form .wide { grid-column: 1 / -1; }
+  @media (max-width: 480px) { .form { grid-template-columns: 1fr; } }
+
+  /* Browse */
+  .toolbar { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin-bottom: 8px; }
+  .toolbar input, .toolbar select { padding: 6px 8px; border-radius: 8px; border: 1px solid var(--line); background: transparent; }
+  .toolbar input[type=search] { flex: 1; min-width: 180px; }
+  .toolbar input[type=number] { width: 84px; }
+</style></head>
+<body><div id="root"><div class="empty">Loading…</div></div>
+<script type="module">
+  import { App, applyDocumentTheme, applyHostStyleVariables, applyHostFonts } from "__APP_CLIENT__";
+  const app = new App({ name: "Georgian Shops", version: "2.0.0" });
+  const root = document.getElementById("root");
+
+  // ---------- helpers ----------
+  const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); for (const k of kids.flat()) if (k != null && k !== false) n.append(k); return n; };
+  const money = (p) => !p ? "" : (p.currency === "GEL" || !p.currency) ? Number(p.amount).toFixed(2) + " ₾" : Number(p.amount).toFixed(2) + " " + p.currency;
+  const gel = (n) => money({ amount: n, currency: "GEL" });
+  const open = (url) => app.openLink({ url }).catch(() => window.open(url, "_blank", "noopener"));
+  const time = (iso) => { try { return new Date(iso).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", hourCycle: "h23" }); } catch { return ""; } };
+  const quote = (s) => "“" + s + "”";
+  // Smaller photos load much faster than the shops' full-size originals; fall back to the original if the resizer fails.
+  const thumb = (src, w) => "https://wsrv.nl/?url=" + encodeURIComponent(src) + "&w=" + w + "&h=" + w + "&fit=inside&we&output=webp&q=82";
+  const img = (src, alt, w = 340) => {
+    if (!src) return null;
+    // Picks load at once (there are only a few); the long browse grid loads as you scroll.
+    const lazy = S.view && S.view.kind === "browse";
+    const i = el("img", { src: thumb(src, w), alt: alt || "", loading: lazy ? "lazy" : "eager", referrerPolicy: "no-referrer" });
+    i.addEventListener("error", () => { if (i.src !== src) i.src = src; }, { once: true });
+    i.addEventListener("load", reportSize, { once: true });
+    return i;
+  };
+  const badge = (s) => s === false ? el("span", { className: "badge out", textContent: "Out of stock" }) : s ? el("span", { className: "badge in", textContent: "In stock" }) : null;
+  const short = (d) => d ? d.split(", ").map((s) => s.split(": ")[1]).filter(Boolean).slice(0, 3).join(" · ") : "";
+  const label = (k) => k === "abv_percent" ? "Alcohol" : k.replace(/_/g, " ").replace(/^./, (c) => c.toUpperCase());
+  const parse = (r) => { if (!r) return null; if (r.isError) { try { return JSON.parse(r.content[0].text); } catch { return { error: "ERROR", message: "Something went wrong." }; } } if (r.structuredContent) return r.structuredContent; try { return JSON.parse(r.content[0].text); } catch { return null; } };
+
+  // What the host lets this view do. Everything degrades: no tool calls = no in-card checkout, and so on.
+  const caps = () => app.getHostCapabilities() || {};
+  const can = {
+    tools: () => !!caps().serverTools,
+    message: () => !!caps().message,
+    context: () => !!caps().updateModelContext,
+    fullscreen: () => ((app.getHostContext() || {}).availableDisplayModes || []).includes("fullscreen"),
+  };
+  const ask = (text) => app.sendMessage({ role: "user", content: [{ type: "text", text }] }).catch(() => {});
+
+  // ---------- state ----------
+  const S = { view: null, prev: null, layout: "cards", area: "Tbilisi", ageOk: {}, browse: null, busy: "" };
+  const AREAS = ["Tbilisi", "Batumi", "Kutaisi", "Rustavi", "Gori", "Zugdidi", "Telavi", "Mtskheta", "Other region of Georgia"];
+
+  // ---------- basket (kept in this view; shared with the other card views when the browser allows) ----------
+  const KEY = "georgian-shops-basket";
+  const basket = new Map();
+  try { const saved = JSON.parse(localStorage.getItem(KEY) || "null"); if (saved) { for (const it of saved.items || []) basket.set(it.id, it); if (saved.area) S.area = saved.area; } } catch {}
+  let channel = null;
+  try { channel = new BroadcastChannel(KEY); channel.onmessage = (e) => { basket.clear(); for (const it of (e.data && e.data.items) || []) basket.set(it.id, it); if (e.data && e.data.area) S.area = e.data.area; draw(); }; } catch {}
+  function saveBasket() {
+    const snap = { items: [...basket.values()], area: S.area };
+    try { localStorage.setItem(KEY, JSON.stringify(snap)); } catch {}
+    try { if (channel) channel.postMessage(snap); } catch {}
+    tellModel();
+  }
+  function setQty(r, q, d) {
+    if (q <= 0) basket.delete(r.id);
+    else {
+      const m = (d && d.merchants && d.merchants[r.merchant_id]) || {};
+      const shop = (d && d.shops && d.shops[r.merchant_id]) || m.name || r.merchant_id;
+      basket.set(r.id, { id: r.id, merchant_id: r.merchant_id, shop, free_over: m.free_over_gel, title: r.title, price: r.price, image: r.image, url: r.url, qty: Math.min(99, q) });
+    }
+    saveBasket(); draw();
+  }
+  const basketList = () => [...basket.values()];
+  const basketSum = () => basketList().reduce((s, i) => s + i.price.amount * i.qty, 0);
+
+  // Keep the assistant up to date with what the buyer put in the basket.
+  let tellTimer = 0;
+  function tellModel() {
+    if (!can.context()) return;
+    clearTimeout(tellTimer);
+    tellTimer = setTimeout(() => {
+      const items = basketList();
+      const text = items.length
+        ? "The buyer's basket in the product cards: " + items.map((i) => i.qty + " × " + i.title + " [" + i.id + "] at " + money(i.price)).join("; ") + ". Subtotal " + gel(basketSum()) + ". Deliver to: " + S.area + ". To buy, call create_checkout with these ids and quantities."
+        : "The buyer's basket in the product cards is empty.";
+      app.updateModelContext({ content: [{ type: "text", text }], structuredContent: { basket: items.map((i) => ({ id: i.id, quantity: i.qty })), delivery_area: S.area } }).catch(() => {});
+    }, 500);
+  }
+
+  function basketBar() {
+    const items = basketList();
+    if (!items.length) return null;
+    const count = items.reduce((s, i) => s + i.qty, 0);
+    const byShop = {};
+    for (const i of items) (byShop[i.merchant_id] = byShop[i.merchant_id] || { shop: i.shop, free: i.free_over, sum: 0 }).sum += i.price.amount * i.qty;
+    const near = Object.values(byShop).filter((x) => x.free && S.area === "Tbilisi").map((x) => ({ ...x, gap: x.free - x.sum }));
+    const hint = near.find((x) => x.gap > 0) || near.find((x) => x.gap <= 0);
+    const areaSel = el("select", { title: "Deliver to", onchange: (e) => { S.area = e.target.value; saveBasket(); draw(); } },
+      ...AREAS.map((a) => el("option", { value: a, textContent: a, selected: a === S.area })));
+    return el("div", { className: "bar" },
+      el("div", { className: "bar-main" },
+        el("div", {}, el("b", { textContent: "Basket · " + count + " item" + (count === 1 ? "" : "s") }), el("span", { className: "small", textContent: "  " + Object.values(byShop).map((x) => x.shop).join(", ") })),
+        el("span", { className: "price", textContent: gel(basketSum()) })),
+      hint ? el("div", {},
+        el("div", { className: "progress" }, el("span", { style: "width:" + Math.min(100, Math.round((hint.sum / hint.free) * 100)) + "%" })),
+        el("div", { className: "small", style: "margin-top:3px", textContent: hint.gap > 0 ? "Add " + gel(hint.gap) + " more at " + hint.shop + " for free delivery in Tbilisi" : "Free delivery in Tbilisi from " + hint.shop })) : null,
+      el("div", { className: "bar-actions" },
+        el("span", { className: "small", textContent: "Deliver to" }), areaSel,
+        el("span", { style: "flex:1" }),
+        el("button", { className: "btn small", textContent: "Clear", onclick: () => { basket.clear(); saveBasket(); draw(); } }),
+        (can.tools() || can.message()) ? el("button", { className: "btn primary", textContent: S.busy === "checkout" ? "Checking…" : "Checkout", disabled: S.busy === "checkout", onclick: checkoutBasket }) : null));
+  }
+
+  async function checkoutBasket() {
+    const items = basketList().map((i) => ({ id: i.id, quantity: i.qty }));
+    const area = S.area.startsWith("Other region") ? "regions of Georgia" : S.area;
+    if (!can.tools()) return ask("Please prepare checkout for my basket: " + basketList().map((i) => i.qty + " × " + i.title).join(", ") + ". Deliver to " + area + ".");
+    S.busy = "checkout"; draw();
+    try {
+      const d = parse(await app.callServerTool({ name: "create_checkout", arguments: { items, delivery_area: area } }));
+      S.busy = "";
+      if (!d || d.error) { S.busy = ""; draw(); return flash((d && d.message) || "Couldn't prepare the order."); }
+      go({ kind: "checkout", data: d, inView: true });
+      tellCheckout(d);
+    } catch (e) { S.busy = ""; draw(); flash("Couldn't reach the shops. Try again."); }
+  }
+  function tellCheckout(d) {
+    if (!can.context()) return;
+    const t = d.totals || {};
+    const text = "The buyer opened an order summary in the cards: " + d.checkouts.map((c) => c.merchant + " " + gel(c.total.amount) + (c.delivery && c.delivery.arrives ? " (arrives " + c.delivery.arrives + ")" : "")).join("; ") + ". Grand total " + gel(t.total || 0) + ". Prices were checked on the shops' sites. They finish on each shop's site" + (d.checkouts.some((c) => c.whatsapp_order) ? " or by WhatsApp" : "") + ".";
+    app.updateModelContext({ content: [{ type: "text", text }] }).catch(() => {});
+  }
+
+  let flashMsg = "";
+  function flash(m) { flashMsg = m; draw(); setTimeout(() => { flashMsg = ""; draw(); }, 4000); }
+
+  // ---------- views ----------
+  function go(v) { if (S.view && v.kind !== S.view.kind) S.prev = S.view; S.view = v; draw(); }
+  function back() { S.view = S.prev && S.prev !== S.view ? S.prev : S.view; S.prev = null; draw(); }
+
+  function metaLine(r) {
+    return [r.brand, short(r.details)].filter(Boolean).join(" · ");
+  }
+
+  function stepper(r, q, d) {
+    return el("div", { className: "stepper" },
+      el("button", { textContent: "−", title: "One less", onclick: () => setQty(r, q - 1, d) }),
+      el("span", { textContent: q + " in basket", style: "font-size:12px" }),
+      el("button", { textContent: "+", title: "One more", onclick: () => setQty(r, q + 1, d) }));
+  }
+
+  function card(r, i, d) {
+    const inB = basket.get(r.id);
+    const shop = (d.shops && d.shops[r.merchant_id]) || r.merchant_id;
+    return el("div", { className: "card" + (inB ? " inb" : "") },
+      d.picks && i === 0 && d.results.length > 1 ? el("span", { className: "top", textContent: "Top pick" }) : null,
+      el("div", { className: "pic", title: "Open on " + shop, onclick: () => open(r.url) }, img(r.image, r.title)),
+      el("div", { className: "body" },
+        r.reason ? el("div", { className: "reason", textContent: r.reason }) : null,
+        el("div", { className: "title", textContent: r.title, title: r.title }),
+        el("div", { className: "meta", textContent: metaLine(r) || shop }),
+        el("div", { className: "row" }, el("span", { className: "price", textContent: money(r.price) }), badge(r.in_stock)),
+        el("div", { className: "actions" },
+          r.in_stock === false ? el("span", { className: "small", style: "flex:1", textContent: "Sold out" })
+            : inB ? stepper(r, inB.qty, d)
+            : el("button", { className: "btn grow", textContent: "Add to basket", onclick: () => setQty(r, 1, d) })),
+        el("div", { className: "links" },
+          el("button", { className: "link", title: "Open on " + shop, textContent: "View in shop ↗", onclick: () => open(r.url) }),
+          can.message() && d.picks ? el("button", { className: "link", textContent: "Why this?", onclick: () => ask("Tell me more about " + quote(r.title) + ": why is it a good pick for me?") }) : null)));
+  }
+
+  function chips(d) {
+    if (!can.message() || !d.results.length) return null;
+    const cats = new Set(d.results.flatMap((r) => r.category || []));
+    const first = d.results[0], second = d.results[1];
+    const list = [];
+    if (second) list.push(["Compare the top two", "Compare " + quote(first.title) + " and " + quote(second.title) + " for me. Which should I choose?"]);
+    list.push(["Something cheaper", "Show me similar options that cost less."]);
+    if (cats.has("wine")) list.push(["What food goes with these?", "What food goes with these wines?"]);
+    if (cats.has("flowers")) list.push(["Can it arrive today?", "Can the top pick be delivered today? To which areas, by when and for how much?"]);
+    if (cats.has("books")) list.push(["Who is it for?", "Who would enjoy the top pick most, and is it right for my age group?"]);
+    list.push(["More like the top pick", "Show me more like " + quote(first.title) + "."]);
+    return el("div", { className: "chips" }, ...list.map(([t, msg]) => el("button", { className: "chip", textContent: t, onclick: () => ask(msg) })));
+  }
+
+  function picksView(d) {
+    const names = [...new Set(d.results.map((r) => (d.shops && d.shops[r.merchant_id]) || r.merchant_id))];
+    const total = d.search && d.search.total;
+    const head = el("div", { className: "head" },
+      el("div", {},
+        el("div", { className: "h-title", textContent: d.heading || (d.picks ? "Top picks" : d.count + " products") }),
+        el("div", { className: "h-sub", textContent: names.join(", ") + (total && total > d.results.length ? " · " + total + " matches in all" : "") })),
+      el("div", { className: "h-actions" },
+        d.results.length > 1 ? el("div", { className: "seg" },
+          el("button", { className: S.layout === "cards" ? "on" : "", textContent: "Cards", onclick: () => { S.layout = "cards"; draw(); } }),
+          el("button", { className: S.layout === "compare" ? "on" : "", textContent: "Compare", onclick: () => { S.layout = "compare"; draw(); } })) : null,
+        can.tools() ? el("button", { className: "btn small", textContent: total && total > d.results.length ? "See all " + total + " →" : "Browse →", onclick: () => openBrowse(d) }) : null));
+    return [head, S.layout === "compare" ? compare(d) : el("div", { className: "row-cards" }, ...d.results.map((r, i) => card(r, i, d))), chips(d)];
+  }
+
+  // Side by side, with the rows where the picks differ in bold.
+  const ORDER = ["grape", "region", "vintage", "colour", "technology", "taste", "aroma", "abv_percent", "volume", "family_cellar", "origin", "publisher", "year", "language", "cover", "pages", "age", "translator", "brand", "size", "pieces", "material"];
+  function compare(d) {
+    const rs = d.results;
+    const keys = [...new Set(rs.flatMap((r) => Object.keys(r.attributes || {})))].sort((a, b) => ((ORDER.indexOf(a) + 1) || 99) - ((ORDER.indexOf(b) + 1) || 99));
+    const cheapest = Math.min(...rs.map((r) => r.price.amount));
+    const row = (name, cells, diff) => el("tr", { className: diff == null ? "" : diff ? "diff" : "same" }, el("td", { textContent: name }), ...cells.map((c) => el("td", {}, c)));
+    const vals = (k) => rs.map((r) => (r.attributes || {})[k] || "—");
+    return el("div", { className: "cmp" }, el("table", {}, el("tbody", {},
+      el("tr", {}, el("td", {}), ...rs.map((r) => el("td", {}, el("div", { className: "thumb", onclick: () => open(r.url) }, img(r.image, r.title, 180)), el("div", { style: "font-weight:600", textContent: r.title })))),
+      row("Price", rs.map((r) => el("span", {}, el("b", { textContent: money(r.price) }), r.price.amount === cheapest && rs.length > 1 ? el("span", { className: "best", textContent: "lowest" }) : null)), null),
+      r_reason(rs, row),
+      row("Shop", rs.map((r) => (d.shops && d.shops[r.merchant_id]) || r.merchant_id), new Set(rs.map((r) => r.merchant_id)).size > 1),
+      row("Stock", rs.map((r) => r.in_stock === false ? "Out of stock" : r.in_stock ? "In stock" : "—"), null),
+      ...keys.map((k) => { const v = vals(k); return row(label(k), v, new Set(v).size > 1); }),
+      el("tr", {}, el("td", {}), ...rs.map((r) => el("td", {}, r.in_stock === false ? "" : basket.get(r.id) ? stepper(r, basket.get(r.id).qty, d) : el("button", { className: "btn small", textContent: "Add to basket", onclick: () => setQty(r, 1, d) })))))));
+  }
+  function r_reason(rs, row) { return rs.some((r) => r.reason) ? row("Why", rs.map((r) => el("span", { style: "color:var(--accent)", textContent: r.reason || "" })), null) : null; }
+
+  // ---------- checkout ----------
+  function liveLine(i) {
+    const l = i.live;
+    if (!l) return i.price_read_at ? el("div", { className: "live small", textContent: "Price as read " + new Date(i.price_read_at).toLocaleDateString() }) : null;
+    if (l.status === "confirmed") return el("div", { className: "live ok", textContent: "✓ In stock at this price on " + l.source + (l.checked_at ? ", checked " + time(l.checked_at) : "") });
+    if (l.status === "price_changed") return el("div", { className: "live warn", textContent: "Price now " + gel(i.unit_price.amount) + " on " + l.source + " (was " + gel(l.was) + ")" });
+    if (l.status === "out_of_stock") return el("div", { className: "live no", textContent: "Sold out on " + l.source });
+    return el("div", { className: "live small", textContent: "Couldn't check live (" + (l.reason || "no answer") + ")" });
+  }
+
+  function shopBlock(c, d) {
+    const gated = !!c.requires_age_confirmation && !S.ageOk[c.merchant_id];
+    const del = c.delivery || {};
+    const host = c.website ? c.website.replace(/^https?:..(www.)?/, "") : "";
+    const gap = del.free_delivery_gap_gel;
+    const openAll = async () => { for (const u of c.continue_urls || c.items.map((i) => i.url)) await open(u); };
+    return el("div", { className: "shop" },
+      el("div", { className: "shop-head" }, el("div", { className: "title", textContent: c.merchant }), el("span", { className: "small", textContent: host })),
+      ...c.items.map((i) => el("div", { className: "line" },
+        img(i.image, i.title, 120),
+        el("div", { style: "flex:1;min-width:0" },
+          el("div", { textContent: i.title }),
+          el("div", { className: "small", textContent: i.quantity + " × " + money(i.unit_price) + " = " + gel(i.line_total) }),
+          liveLine(i)),
+        el("button", { className: "btn small", textContent: "Open", disabled: gated, onclick: () => open(i.url) }))),
+      el("div", { style: "margin-top:6px" },
+        el("div", { className: "sum" }, el("span", { textContent: "Items" }), el("span", { textContent: gel(c.subtotal.amount) })),
+        el("div", { className: "sum" },
+          el("span", {}, "Delivery" + (del.area && del.area !== "not given" ? " · " + del.area : ""), del.arrives ? el("span", { className: "small", textContent: " · arrives " + del.arrives + " (estimate)" }) : null),
+          el("span", { textContent: del.cost_gel === 0 ? "Free" : del.cost_gel == null ? "to confirm" : gel(del.cost_gel) })),
+        del.cost_gel == null && del.cost_note ? el("div", { className: "small", textContent: del.cost_note }) : null,
+        gap ? el("div", { style: "margin:4px 0" }, el("div", { className: "progress" }, el("span", { style: "width:" + Math.round((c.subtotal.amount / del.free_over_gel) * 100) + "%" })), el("div", { className: "small", style: "margin-top:3px", textContent: "Add " + gel(gap) + " more for free delivery" })) : null,
+        el("div", { className: "sum total" }, el("span", { textContent: "Total" + (c.total.delivery_included ? "" : " (without delivery)") }), el("span", { textContent: gel(c.total.amount) }))),
+      del.other_options && del.other_options.length ? el("details", {}, el("summary", { textContent: "Other delivery options" }), ...del.other_options.map((o) => el("div", { className: "small", textContent: o }))) : null,
+      c.requires_age_confirmation ? el("label", { className: "gate" },
+        el("input", { type: "checkbox", checked: !!S.ageOk[c.merchant_id], onchange: (e) => { S.ageOk[c.merchant_id] = e.target.checked; draw(); } }),
+        el("span", { textContent: "I'm " + c.age_restricted.min_age + " or older (" + c.merchant + " sells alcohol)" })) : null,
+      el("div", { className: "shop-actions" },
+        el("button", { className: "btn primary", disabled: gated, textContent: c.items.length > 1 ? "Open all " + c.items.length + " on " + c.merchant : "Buy on " + c.merchant, onclick: openAll }),
+        c.whatsapp_order ? el("button", { className: "btn wa", disabled: gated, textContent: "Order on WhatsApp", title: "Opens WhatsApp with the order written out; you press send", onclick: () => open(c.whatsapp_order.url) }) : null),
+      c.whatsapp_order && can.tools() ? detailsForm(c, d) : null,
+      c.whatsapp_order ? el("details", {}, el("summary", { textContent: "Message to " + c.merchant }), el("pre", { className: "small", style: "white-space:pre-wrap;margin:6px 0 0", textContent: c.whatsapp_order.text })) : null);
+  }
+
+  // Delivery details for shops that take orders on WhatsApp: rewrites the message with them.
+  function detailsForm(c, d) {
+    const req = d.request || {};
+    const r = req.recipient || {};
+    const f = (name, ph, val, wide) => el("input", { name, placeholder: ph, value: val || "", className: wide ? "wide" : "" });
+    const form = el("form", { className: "form", onsubmit: async (e) => {
+      e.preventDefault();
+      const v = Object.fromEntries(new FormData(form));
+      const items = d.checkouts.flatMap((x) => x.items.map((i) => ({ id: i.id, quantity: i.quantity })));
+      try {
+        const nd = parse(await app.callServerTool({ name: "create_checkout", arguments: { items, delivery_area: req.delivery_area || S.area, verify: false,
+          deliver_at: v.deliver_at || undefined, card_message: v.card || undefined, note: v.note || undefined,
+          recipient: { name: v.name || undefined, phone: v.phone || undefined, address: v.address || undefined } } }));
+        if (!nd || nd.error) return flash((nd && nd.message) || "Couldn't update the order.");
+        // Keep the live price checks from the first summary.
+        const live = {}; for (const x of d.checkouts) for (const i of x.items) if (i.live) live[i.id] = i;
+        for (const x of nd.checkouts) x.items = x.items.map((i) => live[i.id] ? { ...i, live: live[i.id].live, unit_price: live[i.id].unit_price, line_total: live[i.id].line_total } : i);
+        nd.checked_live = d.checked_live;
+        S.view = { ...S.view, data: nd }; draw(); flash("Message updated. Press “Order on WhatsApp” to send it.");
+      } catch { flash("Couldn't update the order."); }
+    } },
+      f("address", "Delivery address", r.address, true), f("deliver_at", "When (e.g. today 19:00)", req.deliver_at), f("name", "Recipient's name", r.name),
+      f("phone", "Recipient's phone", r.phone), f("card", "Card text", req.card_message), f("note", "Note for the shop", req.note, true),
+      el("button", { className: "btn wide", type: "submit", textContent: "Update the WhatsApp message" }));
+    return el("details", { open: !(req.recipient || req.deliver_at) }, el("summary", { textContent: "Add delivery details" }), form);
+  }
+
+  function checkoutView(d, inView) {
+    const t = d.totals;
+    return [
+      inView ? el("button", { className: "link", style: "margin:0 2px 8px", textContent: "← Back", onclick: back }) : null,
+      el("div", { className: "head" }, el("div", {},
+        el("div", { className: "h-title", textContent: "Your order" }),
+        el("div", { className: "h-sub", textContent: (d.checked_live ? "Prices and stock checked on the shops' own sites" : "Prices as last read from the shops' sites") + (d.prepared_at ? " · " + time(d.prepared_at) : "") }))),
+      d.problems && d.problems.length ? el("div", { className: "problems" }, el("b", { textContent: "Can't be bought right now" }), ...d.problems.map((p) => el("div", { textContent: p.title + ": " + p.reason }))) : null,
+      ...d.checkouts.map((c) => shopBlock(c, d)),
+      t && d.checkouts.length > 1 ? el("div", { className: "grand" },
+        el("div", { className: "sum" }, el("span", { textContent: "Items from " + d.checkouts.length + " shops" }), el("span", { textContent: gel(t.items) })),
+        el("div", { className: "sum" }, el("span", { textContent: "Delivery" + (t.delivery_to_confirm ? " (plus " + t.delivery_to_confirm.join(", ") + " to confirm)" : "") }), el("span", { textContent: gel(t.delivery) })),
+        el("div", { className: "sum total" }, el("span", { textContent: "Grand total" }), el("span", { textContent: gel(t.total) }))) : null,
+      el("div", { className: "small", textContent: "Nothing is ordered or charged here: you finish and pay on each shop's own site" + (d.checkouts.some((c) => c.whatsapp_order) ? ", or by sending the WhatsApp message." : ".") }),
+    ];
+  }
+
+  // ---------- browse (fullscreen when the host allows it) ----------
+  async function openBrowse(d) {
+    const s = d.search || {};
+    const ids = new Set(d.results.map((r) => r.merchant_id));
+    S.browse = { query: s.query || "", merchant_id: s.merchant_id || (ids.size === 1 ? [...ids][0] : ""), category: s.category || "", min_price: s.min_price ?? "", max_price: s.max_price ?? "", sort: "relevance", in_stock_only: s.in_stock_only !== false, results: [], total: 0, facets: null, shops: { ...(d.shops || {}) }, merchants: d.merchants || {}, loading: true };
+    S.full = false;
+    if (can.fullscreen()) { try { const r = await app.requestDisplayMode({ mode: "fullscreen" }); S.full = r && r.mode === "fullscreen"; } catch {} }
+    document.documentElement.classList.toggle("full", !!S.full);
+    go({ kind: "browse" });
+    runBrowse(false);
+  }
+  async function closeBrowse() {
+    if (S.full) { try { await app.requestDisplayMode({ mode: "inline" }); } catch {} }
+    S.full = false; document.documentElement.classList.remove("full");
+    back();
+  }
+  let browseSeq = 0;
+  async function runBrowse(more) {
+    const b = S.browse, seq = ++browseSeq;
+    const args = { query: b.query || undefined, merchant_id: b.merchant_id || undefined, category: b.category || undefined, sort: b.sort, in_stock_only: b.in_stock_only, limit: 24, offset: more ? b.results.length : 0 };
+    if (b.min_price !== "") args.min_price = Number(b.min_price);
+    if (b.max_price !== "") args.max_price = Number(b.max_price);
+    b.loading = true; draw();
+    try {
+      const d = parse(await app.callServerTool({ name: "search_catalog", arguments: args }));
+      if (seq !== browseSeq) return;
+      b.loading = false;
+      if (!d || d.error) { b.results = []; b.total = 0; b.hint = (d && d.message) || "Search failed."; return draw(); }
+      b.results = more ? b.results.concat(d.results) : d.results;
+      b.total = d.total ?? d.count; b.hint = d.hint; b.expanded = d.expanded;
+      if (d.facets) b.facets = d.facets;
+      Object.assign(b.shops, d.shops || {});
+      draw();
+    } catch { b.loading = false; b.hint = "Couldn't reach the shops."; draw(); }
+  }
+  let typing = 0;
+  function browseView() {
+    const b = S.browse;
+    const set = (k, v, now) => { b[k] = v; clearTimeout(typing); typing = setTimeout(() => runBrowse(false), now ? 0 : 350); };
+    const shopIds = Object.keys(b.shops);
+    const cats = (b.facets && b.facets.categories) || [];
+    const d = { shops: b.shops, merchants: b.merchants, results: b.results, picks: false };
+    return [
+      el("div", { className: "head" },
+        el("div", {}, el("div", { className: "h-title", textContent: "Browse the shops" }),
+          el("div", { className: "h-sub" }, b.loading ? el("span", {}, el("span", { className: "spin" }), "Searching…") : (b.total + " match" + (b.total === 1 ? "" : "es")) + (b.expanded ? " · also matched " + Object.entries(b.expanded).map(([k, v]) => k + " → " + v.join("/")).join(", ") : ""))),
+        el("button", { className: "btn small", textContent: "Done", onclick: closeBrowse })),
+      el("div", { className: "toolbar" },
+        el("input", { type: "search", placeholder: "Search, in any language: saperavi, საფერავი, roses…", value: b.query, oninput: (e) => set("query", e.target.value) }),
+        shopIds.length ? el("select", { onchange: (e) => set("merchant_id", e.target.value, true) }, el("option", { value: "", textContent: "All shops" }), ...shopIds.map((id) => el("option", { value: id, textContent: b.shops[id], selected: id === b.merchant_id }))) : null,
+        el("select", { onchange: (e) => set("sort", e.target.value, true) }, ...[["relevance", "Best match"], ["price_low", "Price: low to high"], ["price_high", "Price: high to low"], ["vintage_old", "Oldest vintage"], ["vintage_new", "Newest vintage"]].map(([v, t]) => el("option", { value: v, textContent: t, selected: v === b.sort }))),
+        el("input", { type: "number", placeholder: "Min ₾", value: b.min_price, oninput: (e) => set("min_price", e.target.value) }),
+        el("input", { type: "number", placeholder: "Max ₾", value: b.max_price, oninput: (e) => set("max_price", e.target.value) }),
+        el("label", { className: "small" }, el("input", { type: "checkbox", checked: b.in_stock_only, onchange: (e) => set("in_stock_only", e.target.checked, true) }), " In stock")),
+      cats.length ? el("div", { className: "chips", style: "margin:0 0 10px" }, ...cats.slice(0, 12).map(([c, n]) => el("button", { className: "chip" + (b.category === c ? " on" : ""), textContent: c + " · " + n, onclick: () => set("category", b.category === c ? "" : c, true) }))) : null,
+      b.results.length ? el("div", { className: "grid" }, ...b.results.map((r, i) => card(r, i, d))) : el("div", { className: "empty", textContent: b.loading ? "" : (b.hint || "No matches.") }),
+      b.results.length < b.total ? el("div", { style: "text-align:center;margin-top:10px" }, el("button", { className: "btn", textContent: b.loading ? "Loading…" : "Show more", onclick: () => runBrowse(true) })) : null,
+    ];
+  }
+
+  function productView(p) {
+    const r = { ...p, image: (p.images || [])[0], details: "" };
+    return [el("div", { className: "row-cards" }, card(r, 0, { shops: { [p.merchant_id]: p.merchant_name }, results: [r] }))];
+  }
+
+  // ---------- drawing ----------
+  function draw() {
+    const v = S.view;
+    let parts;
+    if (!v) parts = [el("div", { className: "empty", textContent: "Loading…" })];
+    else if (v.kind === "message") parts = [el("div", { className: "empty" }, v.spin ? el("span", { className: "spin" }) : null, v.text)];
+    else if (v.kind === "picks") parts = picksView(v.data);
+    else if (v.kind === "checkout") parts = checkoutView(v.data, v.inView);
+    else if (v.kind === "browse") parts = browseView();
+    else if (v.kind === "product") parts = productView(v.data);
+    else parts = [];
+    parts.push(flashMsg ? el("div", { className: "small", style: "margin:8px 2px;color:var(--accent)", textContent: flashMsg }) : null, v && (v.kind === "picks" || v.kind === "browse" || v.kind === "product") ? basketBar() : null);
+    root.replaceChildren(...parts.filter(Boolean));
+    reportSize();
+  }
+
+  function showResult(result) {
+    const d = parse(result);
+    if (!d) return go({ kind: "message", text: "Nothing to show." });
+    if (d.error) return go({ kind: "message", text: d.message || "Something went wrong." });
+    if (Array.isArray(d.checkouts)) { S.prev = null; return go({ kind: "checkout", data: d }); }
+    if (Array.isArray(d.results)) {
+      if (!d.results.length) return go({ kind: "message", text: "No matching products." });
+      if (d.layout === "compare") S.layout = "compare";
+      return go({ kind: "picks", data: d });
+    }
+    if (d.id && d.price) return go({ kind: "product", data: d });
+    go({ kind: "message", text: "Nothing to show." });
+  }
+
+  // Tell the host our height right after drawing. The client also does this on its own,
+  // but some sandboxes delay its animation-frame timer, which would leave the frame collapsed.
+  function reportSize() {
+    if (S.full) return;
+    const de = document.documentElement, prev = de.style.height;
+    de.style.height = "max-content";
+    const height = Math.ceil(de.getBoundingClientRect().height);
+    de.style.height = prev;
+    app.sendSizeChanged({ width: Math.ceil(window.innerWidth), height }).catch(() => {});
+  }
+
+  const applyTheme = (ctx) => {
+    if (!ctx) return;
+    if (ctx.theme) applyDocumentTheme(ctx.theme);
+    if (ctx.styles && ctx.styles.variables) applyHostStyleVariables(ctx.styles.variables);
+    if (ctx.styles && ctx.styles.css && ctx.styles.css.fonts) applyHostFonts(ctx.styles.css.fonts);
+    // The host left fullscreen on its own (e.g. the buyer pressed Escape): go back to the inline view.
+    if (ctx.displayMode === "inline" && S.full) { S.full = false; document.documentElement.classList.remove("full"); if (S.view && S.view.kind === "browse") back(); }
+  };
+  app.ontoolinput = (params) => {
+    const a = (params && params.arguments) || {};
+    go({ kind: "message", spin: true, text: a.items ? "Checking prices and stock on the shops' own sites…" : "Getting your picks ready…" });
+  };
+  app.ontoolresult = showResult;
+  app.onhostcontextchanged = applyTheme;
+  await app.connect();
+  applyTheme(app.getHostContext());
+  if (basket.size) tellModel();
+</script>
+</body></html>

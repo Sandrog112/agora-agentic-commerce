@@ -4,55 +4,16 @@
 
 import type { Merchant, Product } from "../catalog/schema.ts";
 import { ToolError } from "../mcp/rpc.ts";
-import { termMatchers, type Term } from "../catalog/vocab.ts";
+import { buildCheckout } from "./checkout.ts";
+import { checkLiveAll } from "./live.ts";
+import { searchProducts } from "./search.ts";
 
 export interface Ctx { products: Product[]; merchants: Merchant[]; scope?: string }
 
-const lc = (s: unknown) => String(s ?? "").toLowerCase();
-const tokens = (q: string) => lc(q).split(/[^\p{L}\p{N}]+/u).filter(t => t.length > 1);
-
-// Title and brand count most, then category and attributes, then the description.
-// Each query word is a matcher: the word itself, or (through data/vocab) any of its forms in
-// another language, e.g. "roses" also matches "ვარდი", "ვარდების" and the tag "rose".
-// Only products tagged with a vocabulary match through it, so "roses" doesn't find a rosé wine.
-function score(p: Product, q: Term[]) {
-  const title = lc([p.title, p.title_en, p.brand].join(" "));
-  const facets = lc([p.category.join(" "), Object.values(p.attributes).join(" ")].join(" "));
-  const desc = lc(p.description);
-  const tagged = !!p.source.derived?.length;
-  let s = 0, matched = 0;
-  for (const t of q) {
-    const w = t(title, tagged) ? 3 : t(facets, tagged) ? 2 : t(desc, tagged) ? 1 : 0;
-    s += w; if (w) matched++;
-  }
-  return matched ? s + matched * 10 : 0; // matching more of the words beats matching one word well
-}
-
-// Don't let one shop fill the whole list: among the strong matches (within 60% of the best
-// score), take each shop's next best in turn, shops ordered by their best match.
-function mixShops<T extends { p: Product; score: number }>(ranked: T[], limit: number): T[] {
-  if (!ranked.length) return ranked;
-  const strong = ranked.filter(x => x.score >= ranked[0].score * 0.6);
-  const queues = new Map<string, T[]>();
-  for (const x of strong) { const k = x.p.merchant_id; if (!queues.has(k)) queues.set(k, []); queues.get(k)!.push(x); }
-  const out: T[] = [];
-  while (out.length < limit && [...queues.values()].some(q => q.length)) for (const q of queues.values()) if (q.length && out.length < limit) out.push(q.shift()!);
-  const taken = new Set(out);
-  return [...out, ...ranked.filter(x => !taken.has(x) && !strong.includes(x))].slice(0, limit);
-}
-
-function attrMatches(p: Product, filters: Record<string, unknown> | undefined) {
-  if (!filters) return true;
-  return Object.entries(filters).every(([k, v]) => {
-    const have = p.attributes[k];
-    if (have == null) return false;
-    const m = String(v).match(/^(<=|>=|<|>)\s*(\d+(?:\.\d+)?)$/);
-    if (m) {
-      const n = parseFloat(have), x = parseFloat(m[2]);
-      return Number.isFinite(n) && (m[1] === "<=" ? n <= x : m[1] === ">=" ? n >= x : m[1] === "<" ? n < x : n > x);
-    }
-    return lc(have).includes(lc(v));
-  });
+// What the cards need to know about a shop: its name, free delivery threshold in Tbilisi, 18+.
+function shopInfo(m: Merchant) {
+  const free = m.delivery.find(d => /tbilisi/i.test(d.area) && d.free_over_gel != null)?.free_over_gel;
+  return { name: m.name, ...(free != null ? { free_over_gel: free } : {}), ...(m.age_restricted ? { age_restricted: true } : {}) };
 }
 
 function summary(p: Product) {
@@ -68,41 +29,34 @@ function summary(p: Product) {
 
 export const TOOLS = {
   search_catalog: {
-    description: "Search products from Georgian shops' own websites (wine, books, flowers and gifts, more over time). Returns text for you to compare; to show the buyer cards, call show_products with your final picks. Prices are what the shop's site showed at the time in `fetched_at`. Write the query in the shop's catalog language (see the server instructions or get_merchant's catalog_language), not necessarily the buyer's language.",
+    description: "Search products from Georgian shops' own websites (wine, books, flowers and gifts, more over time). Understands English and Georgian in either script (საფერავი = Saperavi) and small typos; the shop's catalog language (see the server instructions) still works best. Returns text for you to compare, with `total` matches and `facets` (price range, categories, shops); to show the buyer cards, call show_products with your final picks. Prices are what the shop's site showed at the time in `fetched_at`.",
     inputSchema: { type: "object", properties: {
-      query: { type: "string", description: "free text, e.g. 'saperavi qvevri', 'children science', 'red roses', 'ვარდები' (roses, for a Georgian catalog), an ISBN" },
+      query: { type: "string", description: "free text, e.g. 'saperavi qvevri', 'children science', 'red roses', 'ვარდები', an ISBN" },
       merchant_id: { type: "string", description: "limit to one shop, e.g. 8000vintages, biblusi" },
       category: { type: "string", description: "e.g. wine, red, white, dry, semi-sweet, sparkling, qvevri, amber, books, flowers" },
       attributes: { type: "object", description: "filters on product attributes, e.g. {\"grape\": \"saperavi\", \"region\": \"kakheti\", \"vintage\": \"<=2020\"} or, for flowers (English tags on every florist, whatever the catalog language), {\"flowers\": \"rose\", \"colours\": \"red\", \"stems\": \">=11\", \"arrangement\": \"box\", \"occasion\": \"birthday\"}. Text matches if it contains the value; numbers accept <, <=, >, >=. Call get_merchant to see a shop's attribute keys." },
-      min_price: { type: "number" }, max_price: { type: "number", description: "in the product's currency (usually GEL)" },
+      min_price: { type: "number" }, max_price: { type: "number", description: "in the product's currency (usually GEL). With both min and max, products near the middle come first" },
       in_stock_only: { type: "boolean", description: "default true" },
-      limit: { type: "number", description: "default 10, max 30" } } },
+      sort: { type: "string", enum: ["relevance", "price_low", "price_high", "vintage_old", "vintage_new"], description: "default relevance" },
+      limit: { type: "number", description: "default 10, max 30" },
+      offset: { type: "number", description: "skip this many results, for the next page" } } },
     run(ctx: Ctx, a: any) {
-      const q = termMatchers(tokens(a.query || ""));
+      const r = searchProducts(ctx.products, a);
       const inStockOnly = a.in_stock_only !== false;
-      const limit = Math.min(Number(a.limit) || 10, 30);
-      const ranked = ctx.products
-        .filter(p => !a.merchant_id || p.merchant_id === a.merchant_id)
-        .filter(p => !a.category || p.category.some(c => lc(c) === lc(a.category)))
-        .filter(p => a.max_price == null || p.price.amount <= a.max_price)
-        .filter(p => a.min_price == null || p.price.amount >= a.min_price)
-        .filter(p => !inStockOnly || p.in_stock !== false)
-        .filter(p => attrMatches(p, a.attributes))
-        .map(p => ({ p, score: q.length ? score(p, q) : 1 }))
-        .filter(x => x.score > 0)
-        .sort((x, y) => y.score - x.score || x.p.price.amount - y.p.price.amount);
-      const hits = a.merchant_id ? ranked.slice(0, limit) : mixShops(ranked, limit);
-      const shown = new Set(hits.map(x => x.p.merchant_id));
       // Nothing found: say why it might be, so the assistant can retry well instead of guessing.
       const searched = ctx.merchants.filter(m => !a.merchant_id || m.id === a.merchant_id);
-      const hint = hits.length ? undefined :
-        "No matches. Search words must be in each shop's catalog language: " +
-        searched.map(m => `${m.id} = ${m.catalog_language ?? "unknown"}`).join("; ") +
-        ". Try keywords in that language, fewer words, or fewer filters" + (inStockOnly ? " (in_stock_only is on)." : ".");
+      const hint = r.total ? undefined :
+        "No matches. Try fewer words or filters, or keywords in each shop's catalog language: " +
+        searched.map(m => `${m.id} = ${m.catalog_language ?? "unknown"}`).join("; ") + (inStockOnly ? " (in_stock_only is on)." : ".");
+      const shops = new Set([...r.hits.map(p => p.merchant_id), ...r.facets.shops.map(([id]) => id)]);
       return {
-        count: hits.length,
-        results: hits.map(x => summary(x.p)),
-        shops: Object.fromEntries(ctx.merchants.filter(m => shown.has(m.id)).map(m => [m.id, m.name])),
+        count: r.hits.length,
+        total: r.total,
+        ...(Number(a.offset) ? { offset: Number(a.offset) } : {}),
+        results: r.hits.map(summary),
+        shops: Object.fromEntries(ctx.merchants.filter(m => shops.has(m.id)).map(m => [m.id, m.name])),
+        facets: r.facets,
+        ...(r.expanded && Object.keys(r.expanded).length ? { also_matched: r.expanded } : {}),
         ...(hint ? { hint } : {}),
       };
     },
@@ -112,26 +66,50 @@ export const TOOLS = {
     description: "Show the buyer your 3–5 best picks as product cards (photo, price, stock, link to the shop). Call it ONCE, when you've chosen, best first; not for intermediate searches. It returns each pick's full details (for wine: taste, aroma, how it's made; for flowers: the description and title; for every product: price, stock, description…) so that, below the cards, you can write your recommendation: compare the picks, say who each suits, and explain your top pick.",
     inputSchema: { type: "object", required: ["ids"], properties: {
       ids: { type: "array", items: { type: "string" }, minItems: 1, maxItems: 5, description: "product ids from search_catalog, best first (3–5)" },
-      heading: { type: "string", description: "short heading for the cards, e.g. 'Dry qvevri Saperavi under 50 ₾'" } } },
+      reasons: { type: "array", items: { type: "string" }, maxItems: 5, description: "one short line per id, same order, saying why it's a pick, shown on its card, e.g. 'Best value qvevri', 'Oldest vintage here', 'Peonies, in season'. At most ~40 characters each." },
+      heading: { type: "string", description: "short heading for the cards, e.g. 'Dry qvevri Saperavi under 50 ₾'" },
+      layout: { type: "string", enum: ["cards", "compare"], description: "'compare' shows the picks side by side, attribute by attribute (use it when the buyer asks to compare); default 'cards'" },
+      search: { type: "object", description: "the search_catalog arguments that found these picks (query, merchant_id, category, min_price, max_price), so the buyer can browse all the matches" } } },
     run(ctx: Ctx, a: any) {
       const ids: string[] = (Array.isArray(a.ids) ? a.ids : [a.ids]).filter(Boolean).slice(0, 5);
-      const picks = ids.map(id => ctx.products.find(p => p.id === id)).filter((p): p is Product => !!p);
+      const reasons: unknown[] = Array.isArray(a.reasons) ? a.reasons : [];
+      const picks = ids.map((id, i) => ({ p: ctx.products.find(p => p.id === id), reason: reasons[i] ? String(reasons[i]).slice(0, 80) : undefined }))
+        .filter((x): x is { p: Product; reason: string | undefined } => !!x.p);
       if (!picks.length) throw new ToolError("NOT_FOUND", "None of those ids are in the catalog. Use ids returned by search_catalog.");
-      const shown = new Set(picks.map(p => p.merchant_id));
+      const shown = new Set(picks.map(x => x.p.merchant_id));
+      const s = a.search && typeof a.search === "object" ? a.search : undefined;
       return {
         picks: true,
         heading: a.heading ? String(a.heading).slice(0, 80) : undefined,
+        layout: a.layout === "compare" ? "compare" : "cards",
         count: picks.length,
         // Card fields for the view, plus everything the shop says, for the written recommendation.
-        results: picks.map(p => ({
+        results: picks.map(({ p, reason }) => ({
           ...summary(p),
+          ...(reason ? { reason } : {}),
           attributes: p.attributes,
           description: p.description ? p.description.slice(0, 400) : undefined,
           price_read_at: p.source.fetched_at,
         })),
         shops: Object.fromEntries(ctx.merchants.filter(m => shown.has(m.id)).map(m => [m.id, m.name])),
-        next: "The buyer now sees these as cards above your next words. Write your recommendation below them: compare the picks using the details here (wine: taste, aroma, colour, how it's made, vintage, region, alcohol; flowers: which flowers and colours, size, how it's presented; always price and description), say who each one suits, name your top pick and why, and finish with the delivery cost and how to buy. Don't just repeat what the cards already show.",
+        merchants: Object.fromEntries(ctx.merchants.filter(m => shown.has(m.id)).map(m => [m.id, shopInfo(m)])),
+        ...(s ? { search: searchEcho(ctx, s) } : {}),
+        next: "The buyer now sees these as cards above your next words, with 'Add to basket', a compare switch and a checkout in the cards; if they use them, the basket reaches you as context. Write your recommendation below the cards: compare the picks using the details here (wine: taste, aroma, colour, how it's made, vintage, region, alcohol; flowers: which flowers and colours, size, how it's presented; always price and description), say who each one suits, name your top pick and why, and finish with the delivery cost and how to buy. Don't just repeat what the cards already show.",
       };
+    },
+  },
+
+  check_availability: {
+    description: "Check products right now on the shop's own website: the current price and whether it's in stock, compared with our catalog. Use it when the buyer asks whether something is still available or still costs the same. create_checkout already does this for the items it prepares.",
+    inputSchema: { type: "object", required: ["ids"], properties: {
+      ids: { type: "array", items: { type: "string" }, minItems: 1, maxItems: 8, description: "product ids from search_catalog" } } },
+    openWorld: true,
+    async run(ctx: Ctx, a: any) {
+      const ids: string[] = (Array.isArray(a.ids) ? a.ids : [a.ids]).filter(Boolean).slice(0, 8);
+      const ps = ids.map(id => ctx.products.find(p => p.id === id)).filter((p): p is Product => !!p);
+      if (!ps.length) throw new ToolError("NOT_FOUND", "None of those ids are in the catalog. Use ids returned by search_catalog.");
+      const live = await checkLiveAll(ps);
+      return { checks: ps.map(p => ({ title: p.title, url: p.url, ...live.get(p.id)! })) };
     },
   },
 
@@ -165,36 +143,23 @@ export const TOOLS = {
   },
 
   create_checkout: {
-    description: "Prepare a purchase. Returns, per shop, the items, the subtotal, delivery info and the link where the buyer finishes and pays on the shop's own site. Nothing is ordered or charged by this tool.",
+    description: "Prepare the order. Returns, per shop: the items with price and stock checked live on the shop's own site, the delivery cost and an arrival estimate for the buyer's city, totals across shops, and how to finish: the shop's own product pages, or a ready-written WhatsApp order for shops that take orders on WhatsApp (the buyer presses send). The buyer sees it as an order summary. Nothing is ordered or charged by this tool.",
     inputSchema: { type: "object", required: ["items"], properties: {
       items: { type: "array", items: { type: "object", required: ["id"], properties: { id: { type: "string" }, quantity: { type: "number" } } } },
-      delivery_area: { type: "string", description: "e.g. Tbilisi" } } },
-    run(ctx: Ctx, a: any) {
-      const lines = (a.items || []).map((it: any) => {
-        const p = ctx.products.find(x => x.id === it.id);
-        if (!p) throw new ToolError("NOT_FOUND", `No product ${it.id}`);
-        if (p.in_stock === false) throw new ToolError("OUT_OF_STOCK", `${p.title} was out of stock when last read (${p.source.fetched_at}).`);
-        return { p, qty: Math.max(1, Math.floor(Number(it.quantity) || 1)) };
-      });
-      const byMerchant = new Map<string, typeof lines>();
-      for (const l of lines) byMerchant.set(l.p.merchant_id, [...(byMerchant.get(l.p.merchant_id) || []), l]);
-      const checkouts = [...byMerchant.entries()].map(([mid, ls]) => {
-        const m = ctx.merchants.find(x => x.id === mid);
-        const subtotal = Math.round(ls.reduce((s, l) => s + l.p.price.amount * l.qty, 0) * 100) / 100;
-        const area = a.delivery_area ? m?.delivery.find(d => lc(d.area).includes(lc(a.delivery_area))) : undefined;
-        const delivery = area ? { ...area, price_gel: area.free_over_gel && subtotal >= area.free_over_gel ? 0 : area.price_gel } : m?.delivery;
-        return {
-          merchant_id: mid, merchant: m?.name,
-          status: "requires_escalation",
-          items: ls.map(l => ({ id: l.p.id, title: l.p.title, quantity: l.qty, unit_price: l.p.price, url: l.p.url, image: l.p.images[0] })),
-          subtotal: { amount: subtotal, currency: ls[0].p.price.currency },
-          delivery,
-          ...(m?.age_restricted ? { age_restricted: m.age_restricted } : {}),
-          continue_urls: ls.map(l => l.p.url),
-          instructions: `Open each link, add the item(s) to the cart on ${m?.name ?? mid}'s site and pay there. Prices were read ${ls[0].p.source.fetched_at}; the shop's checkout shows the final price.`,
-        };
-      });
-      return { checkouts };
-    },
+      delivery_area: { type: "string", description: "city, or Tbilisi district, in English or Georgian: 'Tbilisi', 'Vake, Tbilisi', 'Batumi', 'ქუთაისი'. Ask the buyer if you don't know." },
+      deliver_at: { type: "string", description: "when, in the buyer's words, e.g. 'today 19:00', 'Saturday morning'" },
+      recipient: { type: "object", description: "for gifts and flowers: who receives it. Only what the buyer told you.", properties: { name: { type: "string" }, phone: { type: "string" }, address: { type: "string" } } },
+      card_message: { type: "string", description: "text for the card that goes with flowers or a gift" },
+      note: { type: "string", description: "anything else for the shop" },
+      verify: { type: "boolean", description: "default true: re-read each product page on the shop's site now (adds a few seconds). Set false only to redo a checkout you just verified." } } },
+    openWorld: true,
+    run: (ctx: Ctx, a: any) => buildCheckout(ctx.products, ctx.merchants, a),
   },
-} satisfies Record<string, { description: string; inputSchema: any; run: (ctx: Ctx, a: any) => any }>;
+} satisfies Record<string, { description: string; inputSchema: any; openWorld?: boolean; run: (ctx: Ctx, a: any) => any }>;
+
+// The search a set of picks came from, with how many matches it has, for the cards' "See all".
+function searchEcho(ctx: Ctx, s: any) {
+  const keep = ["query", "merchant_id", "category", "min_price", "max_price", "in_stock_only"];
+  const args = Object.fromEntries(Object.entries(s).filter(([k, v]) => keep.includes(k) && v !== undefined && v !== null && v !== ""));
+  return { ...args, total: searchProducts(ctx.products, { ...args, limit: 1 }).total };
+}

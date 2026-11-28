@@ -14,6 +14,7 @@ const PRESENTATION: Record<string, Pick<ToolDef, "title" | "uiResourceUri" | "st
   show_products: { title: "Show picks", uiResourceUri: VIEW_URI, structured: true },
   get_product: { title: "Product details" },
   get_merchant: { title: "Shop delivery and terms" },
+  check_availability: { title: "Check live price and stock" },
   create_checkout: { title: "Prepare checkout", uiResourceUri: VIEW_URI, structured: true },
 };
 
@@ -28,8 +29,8 @@ export function shopSpec(scope?: string): ServerSpec {
   const tools: Record<string, ToolDef> = Object.fromEntries(Object.entries(TOOLS).map(([name, t]) => [name, {
     description: t.description,
     inputSchema: t.inputSchema,
-    // Nothing here changes data anywhere: every tool only reads the catalog.
-    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
+    // Nothing here changes data anywhere. Tools marked openWorld also read the shop's live pages.
+    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: "openWorld" in t && !!t.openWorld },
     ...PRESENTATION[name],
     run: (a: any) => {
       if (scope && a?.merchant_id && a.merchant_id !== scope) throw new ToolError("OUT_OF_SCOPE", `This server only serves ${scope}.`);
@@ -39,18 +40,18 @@ export function shopSpec(scope?: string): ServerSpec {
 
   const shop = scope ? loadMerchants().find(m => m.id === scope) : undefined;
   // Search words must match the catalog's language, which isn't always the buyer's.
-  const languages = "Catalog languages (write search keywords in these): " +
+  const languages = "Catalog languages (search understands English and Georgian in either script and small typos, but these work best): " +
     loadMerchants().filter(m => !scope || m.id === scope).map(m => `${m.name} (${m.id}): ${m.catalog_language ?? "unknown"}`).join("; ") + ". ";
   return {
     name: scope ? `agent-ready-${scope}` : "agent-ready-georgia",
-    version: "0.4.0",
+    version: "0.5.0",
     instructions: (shop ? `${shop.name} (${shop.website}): ${shop.sells} ` : "Products from Georgian shops' own websites, in one searchable catalog. ") +
       languages +
       "Research with search_catalog, get_product and get_merchant (delivery and rules); these return text only. " +
-      "When you've chosen, call show_products ONCE with your 3–5 best picks, best first: the buyer sees them as product cards with photos. Keep your text before that call short. " +
+      "When you've chosen, call show_products ONCE with your 3–5 best picks, best first, a short reason per pick (shown on its card) and the search you used (so the buyer can browse all matches): the buyer sees them as product cards with photos, a compare switch and a basket. Use layout 'compare' when the buyer asks to compare. Keep your text before that call short. " +
       "After the cards, write a real recommendation, like a knowledgeable shop assistant: compare the picks using their details (wine: taste, aroma, colour, how it's made, vintage, region, alcohol; flowers: which flowers and colours, size, how it's presented; always price and the shop's description), say who each suits, name your top pick and why, and end with the delivery cost and how to buy. " +
       "For flowers and gifts, timing matters: check get_merchant for each florist's delivery areas, prices, time windows and same-day cutoff before recommending, and say whether it can arrive when the buyer needs it. " +
-      "create_checkout prepares an order and hands the buyer to the shop's own checkout. Nothing is charged by these tools.",
+      "When the buyer wants to buy, call create_checkout with the items and their city (ask if you don't know; for flowers also when, the recipient and the card text): it checks price and stock live on each shop's site, works out delivery and arrival, totals across shops, and hands off to the shop's own checkout or a ready-written WhatsApp order. The buyer may also fill a basket and check out in the cards; you then get the basket as context. check_availability answers 'is it still in stock?'. Nothing is ordered or charged by these tools.",
     tools,
     resources: [productView()],
   };

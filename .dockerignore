@@ -2,11 +2,9 @@
 .git
 node_modules
 data/jobs
-data/recipes
 docs
 eval
 scripts
 src/admin
-src/importer
 .DS_Store
 *.log
