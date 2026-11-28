@@ -7,7 +7,7 @@ import { ToolError } from "../mcp/rpc.ts";
 import { buildCheckout } from "./checkout.ts";
 import { checkLiveAll } from "./live.ts";
 import { searchProducts } from "./search.ts";
-import { paymentStatus, startPayment } from "../pay/orders.ts";
+import { paymentStatus, paymentStatusForCheckout, startPayment } from "../pay/orders.ts";
 
 export interface Ctx { products: Product[]; merchants: Merchant[]; scope?: string }
 
@@ -183,9 +183,15 @@ export const TOOLS = {
   },
 
   get_payment_status: {
-    description: "Whether the buyer has approved a payment started with start_payment: awaiting approval, paid (with the bank's reference), or failed/declined/expired and why.",
-    inputSchema: { type: "object", required: ["order_id"], properties: { order_id: { type: "string", description: "from start_payment, e.g. ORD-1A2B3C4D" } } },
-    run: (_ctx: Ctx, a: any) => paymentStatus(a.order_id),
+    description: "Whether the buyer has approved a payment started with start_payment: awaiting approval, paid (with the bank's reference), or failed/declined/expired and why. Give order_id, or a shop's pay.token to find the latest order made from that checkout.",
+    inputSchema: { type: "object", properties: {
+      order_id: { type: "string", description: "from start_payment, e.g. ORD-1A2B3C4D" },
+      checkout_token: { type: "string", description: "a shop's pay.token from create_checkout, instead of order_id" } } },
+    run: (_ctx: Ctx, a: any) => {
+      if (a.order_id) return paymentStatus(a.order_id);
+      if (a.checkout_token) return paymentStatusForCheckout(a.checkout_token);
+      throw new ToolError("MISSING_ID", "Give order_id (from start_payment) or checkout_token.");
+    },
   },
 } satisfies Record<string, { description: string; inputSchema: any; openWorld?: boolean; writes?: boolean; run: (ctx: Ctx, a: any) => any }>;
 

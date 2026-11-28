@@ -147,6 +147,18 @@ export async function paymentStatus(orderId: string) {
 }
 
 /**
+ * The latest order made from one shop's signed checkout, if any. The order card asks this when it
+ * loads, so it shows a payment that was made even after the chat app reloaded the card.
+ */
+export async function paymentStatusForCheckout(token: string) {
+  const key = createHash("sha256").update(String(token ?? "")).digest("hex").slice(0, 32);
+  const latest = Object.values(load().orders).filter(o => o.key === key).sort((a, b) => b.created_at.localeCompare(a.created_at))[0];
+  if (!latest) return { payment: false, status: "not_started" };
+  const r = await refresh(latest.order_id);
+  return r ? view(r.o) : { payment: false, status: "not_started" };
+}
+
+/**
  * The buyer chose a bank on our payment page: start the payment there (or reuse the one already
  * waiting at that bank) and return the bank's approval link.
  */

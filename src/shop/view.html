@@ -145,7 +145,11 @@
   const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); for (const k of kids.flat()) if (k != null && k !== false) n.append(k); return n; };
   const money = (p) => !p ? "" : (p.currency === "GEL" || !p.currency) ? Number(p.amount).toFixed(2) + " ₾" : Number(p.amount).toFixed(2) + " " + p.currency;
   const gel = (n) => money({ amount: n, currency: "GEL" });
-  const open = (url) => app.openLink({ url }).catch(() => window.open(url, "_blank", "noopener"));
+  // Links go through the host, which may ask the buyer first. If the buyer cancels there, the link stays
+  // closed: the page only opens it itself when the host can't open links at all.
+  const open = (url) => (app.getHostCapabilities() || {}).openLinks
+    ? app.openLink({ url }).catch(() => {})
+    : Promise.resolve(window.open(url, "_blank", "noopener"));
   const time = (iso) => { try { return new Date(iso).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", hourCycle: "h23" }); } catch { return ""; } };
   const quote = (s) => "“" + s + "”";
   const host = (url) => { try { return new URL(url).hostname.replace(/^www\./, ""); } catch { return ""; } };
@@ -255,6 +259,7 @@
       S.busy = "";
       if (!d || d.error) { S.busy = ""; draw(); return flash((d && d.message) || "Couldn't prepare the order."); }
       go({ kind: "checkout", data: d, inView: true });
+      recoverPayments(d);
       tellCheckout(d);
     } catch (e) { S.busy = ""; draw(); flash("Couldn't reach the shops. Try again."); }
   }
@@ -504,6 +509,19 @@
     draw();
   }
 
+  // The chat app may reload this card (after a dialog, or when the tab comes back), which loses what it
+  // remembered. Ask the server about each shop's payment, so a payment made meanwhile still shows as paid.
+  async function recoverPayments(d) {
+    if (!can.tools()) return;
+    for (const c of d.checkouts || []) {
+      if (!c.pay || !c.pay.token || S.pay.orders[c.merchant_id]) continue;
+      try {
+        const r = parse(await app.callServerTool({ name: "get_payment_status", arguments: { checkout_token: c.pay.token } }));
+        if (r && !r.error && r.order_id && !S.pay.orders[c.merchant_id]) setPay(r);
+      } catch {}
+    }
+  }
+
   const follows = {};
   function follow(mid) {
     if (follows[mid] || !can.tools()) return;
@@ -691,7 +709,7 @@
     if (!d) return go({ kind: "message", text: "Nothing to show." });
     if (d.error) return go({ kind: "message", text: d.message || "Something went wrong." });
     if (d.payment && d.order_id) { S.prev = null; S.view = { kind: "payment", data: d }; return setPay(d); }
-    if (Array.isArray(d.checkouts)) { S.prev = null; return go({ kind: "checkout", data: d }); }
+    if (Array.isArray(d.checkouts)) { S.prev = null; go({ kind: "checkout", data: d }); return recoverPayments(d); }
     if (Array.isArray(d.results)) {
       if (!d.results.length) return go({ kind: "message", text: "No matching products." });
       if (d.layout === "compare") S.layout = "compare";
