@@ -295,7 +295,7 @@ export async function buildCheckout(products: Product[], merchants: Merchant[], 
       problems.length ? "Some items can't be bought now (see problems): offer alternatives with search_catalog." : "",
       checkouts.some(c => (c.delivery.free_delivery_gap_gel ?? Infinity) <= 60) ? "Free delivery is within 60 ₾ for at least one shop (free_delivery_gap_gel): you may suggest one more item to reach it." : "",
       checkouts.some(c => c.delivery.below_minimum_gel) ? "At least one shop won't deliver an order this small (below_minimum_gel): say so, and suggest adding items or picking up." : "",
-      checkouts.some(c => c.age_restricted) ? "Alcohol is 18+: the buyer confirms their age on the shop's site; never buy for a minor." : "",
+      checkouts.some(c => c.age_restricted) ? "At least one shop has an age limit (age_restricted): the buyer confirms their age; never buy for someone under it." : "",
       checkouts.some(c => (c as any).pay?.available) ? "Each shop with pay.available can be paid from the buyer's bank app right in the order card" + (paymentsConfig().mode === "sandbox" ? " (TEST MODE: a test bank, no real money)" : "") + ". If the buyer asks you to pay instead, call start_payment per shop with its pay.token and their name, phone and delivery address (ask; never invent them)." : "",
     ].filter(Boolean).join(" "),
   };

@@ -20,10 +20,14 @@ function shopInfo(m: Merchant) {
   return { name: m.name, ...(free != null ? { free_over_gel: free } : {}), ...(m.age_restricted ? { age_restricted: true } : {}) };
 }
 
+// Attribute keys that say most about a product, where today's shops have them; any other key a shop
+// gives follows, so a new kind of shop's details show up too.
+const TELLING = ["grape", "region", "vintage", "volume", "colour", "technology", "publisher", "year", "language", "isbn", "flowers", "colours", "stems", "arrangement", "includes", "occasion"];
+
 function summary(p: Product) {
   const a = p.attributes;
-  const key = ["grape", "region", "vintage", "volume", "colour", "technology", "publisher", "year", "language", "isbn", "flowers", "colours", "stems", "arrangement", "includes", "occasion"]
-    .filter(k => a[k]).map(k => `${k}: ${a[k]}`).join(", ");
+  const keys = [...TELLING.filter(k => a[k]), ...Object.keys(a).filter(k => a[k] && !TELLING.includes(k))].slice(0, 8);
+  const key = keys.map(k => `${k}: ${String(a[k]).slice(0, 60)}`).join(", ");
   return {
     id: p.id, merchant_id: p.merchant_id, title: p.title, ...(p.title_en && p.title_en !== p.title ? { title_en: p.title_en } : {}),
     brand: p.brand, category: p.category, price: p.price, in_stock: p.in_stock, details: key || undefined, url: p.url,
@@ -33,15 +37,15 @@ function summary(p: Product) {
 
 export const TOOLS = {
   search_catalog: {
-    description: "Search products from Georgian shops' own websites (wine, books, flowers and gifts, more over time). Understands English and Georgian in either script (საფერავი = Saperavi) and small typos; the shop's catalog language (see the server instructions) still works best. Returns text for you to compare, with `total` matches and `facets` (price range, categories, shops); to show the buyer cards, call show_products with your final picks. Prices are what the shop's site showed at the time in `fetched_at`.",
+    description: "Search products from Georgian shops' own websites (the shops and their catalog languages are in the server instructions; get_merchant says what each sells). Understands English and Georgian in either script, and small typos; the shop's catalog language still works best. Returns text for you to compare, with `total` matches and `facets` (price range, categories, shops); to show the buyer cards, call show_products with your final picks. Prices are what the shop's site showed at the time in `fetched_at`.",
     inputSchema: { type: "object", properties: {
-      query: { type: "string", description: "free text, e.g. 'saperavi qvevri', 'children science', 'red roses', 'ვარდები', an ISBN" },
-      merchant_id: { type: "string", description: "limit to one shop, e.g. 8000vintages, biblusi" },
-      category: { type: "string", description: "e.g. wine, red, white, dry, semi-sweet, sparkling, qvevri, amber, books, flowers" },
-      attributes: { type: "object", description: "filters on product attributes, e.g. {\"grape\": \"saperavi\", \"region\": \"kakheti\", \"vintage\": \"<=2020\"} or, for flowers (English tags on every florist, whatever the catalog language), {\"flowers\": \"rose\", \"colours\": \"red\", \"stems\": \">=11\", \"arrangement\": \"box\", \"occasion\": \"birthday\"}. Text matches if it contains the value; numbers accept <, <=, >, >=. Call get_merchant to see a shop's attribute keys." },
+      query: { type: "string", description: "free text in English or Georgian: what the buyer wants, a product name, a brand or a product code" },
+      merchant_id: { type: "string", description: "limit to one shop (the ids are in the server instructions)" },
+      category: { type: "string", description: "a category word as the shop uses it (get_merchant lists each shop's categories)" },
+      attributes: { type: "object", description: "filters on product attributes, e.g. {\"colour\": \"red\", \"year\": \">=2020\"}. Text matches if it contains the value; numbers accept <, <=, >, >=. get_merchant lists a shop's attribute keys (some shops also carry English tags whatever their catalog language)." },
       min_price: { type: "number" }, max_price: { type: "number", description: "in the product's currency (usually GEL). With both min and max, products near the middle come first" },
       in_stock_only: { type: "boolean", description: "default true" },
-      sort: { type: "string", enum: ["relevance", "price_low", "price_high", "vintage_old", "vintage_new"], description: "default relevance" },
+      sort: { type: "string", enum: ["relevance", "price_low", "price_high", "vintage_old", "vintage_new"], description: "default relevance; vintage_* only for products that have a vintage" },
       limit: { type: "number", description: "default 10, max 30" },
       offset: { type: "number", description: "skip this many results, for the next page" } } },
     run(ctx: Ctx, a: any) {
@@ -73,8 +77,8 @@ export const TOOLS = {
     description: "Show the buyer your 3–5 best picks as product cards (photo, price, stock, basket, link to the shop). Call it ONCE, as the LAST step of your reply, after you've written your whole recommendation (read each pick's details with get_product first): the cards appear below your text. Best first; not for intermediate searches. Write nothing after it.",
     inputSchema: { type: "object", required: ["ids"], properties: {
       ids: { type: "array", items: { type: "string" }, minItems: 1, maxItems: 5, description: "product ids from search_catalog, best first (3–5)" },
-      reasons: { type: "array", items: { type: "string" }, maxItems: 5, description: "one short line per id, same order, saying why it's a pick, shown on its card, in the buyer's language and plain words, e.g. 'Best value', 'Oldest vintage here', 'Peonies, in season'. At most ~40 characters each." },
-      heading: { type: "string", description: "short heading for the cards, in the buyer's language, e.g. 'Dry red wines under 50 ₾'" },
+      reasons: { type: "array", items: { type: "string" }, maxItems: 5, description: "one short line per id, same order, saying why it's a pick, shown on its card, in the buyer's language and plain words, e.g. 'Best value', 'Arrives today', 'Lightest of the three'. At most ~40 characters each." },
+      heading: { type: "string", description: "short heading for the cards, in the buyer's language, e.g. 'Gifts under 50 ₾'" },
       layout: { type: "string", enum: ["cards", "compare"], description: "'compare' shows the picks side by side, attribute by attribute (use it when the buyer asks to compare); default 'cards'" },
       search: { type: "object", description: "the search_catalog arguments that found these picks (query, merchant_id, category, min_price, max_price), so the buyer can browse all the matches" } } },
     run(ctx: Ctx, a: any) {
@@ -156,8 +160,8 @@ export const TOOLS = {
       items: { type: "array", items: { type: "object", required: ["id"], properties: { id: { type: "string" }, quantity: { type: "number" } } } },
       delivery_area: { type: "string", description: "city, or Tbilisi district, in English or Georgian: 'Tbilisi', 'Vake, Tbilisi', 'Batumi', 'ქუთაისი'. Ask the buyer if you don't know." },
       deliver_at: { type: "string", description: "when, in the buyer's words, e.g. 'today 19:00', 'Saturday morning'" },
-      recipient: { type: "object", description: "for gifts and flowers: who receives it. Only what the buyer told you.", properties: { name: { type: "string" }, phone: { type: "string" }, address: { type: "string" } } },
-      card_message: { type: "string", description: "text for the card that goes with flowers or a gift" },
+      recipient: { type: "object", description: "for a gift sent to someone else: who receives it. Only what the buyer told you.", properties: { name: { type: "string" }, phone: { type: "string" }, address: { type: "string" } } },
+      card_message: { type: "string", description: "text for a card that goes with a gift" },
       note: { type: "string", description: "anything else for the shop" },
       verify: { type: "boolean", description: "default true: re-read each product page on the shop's site now (adds a few seconds). Set false only to redo a checkout you just verified." } } },
     openWorld: true,
@@ -166,13 +170,13 @@ export const TOOLS = {
 
   // Paying from the buyer's bank account (open banking). Listed only when payments are on (data/payments.json).
   start_payment: {
-    description: "Pay one shop from the buyer's bank account (open banking): creates the order and returns approve_url, a payment page where the BUYER chooses their bank (if more than one is connected) and approves the payment there; the money goes straight from their account to the shop's, and the bank sends them back to a 'paid' page. Use the shop's pay.token from create_checkout (pay.available must be true), unchanged. Needs the buyer's name, phone and delivery address for the shop: ask if you don't have them, never invent them. Alcohol shops: only pass age_confirmed true if the buyer said they're 18 or older. The buyer sees the approval button and the payment status in a card below your text. Calling it again with the same token returns the same order. Never ask for card numbers, bank logins or one-time codes.",
+    description: "Pay one shop from the buyer's bank account (open banking): creates the order and returns approve_url, a payment page where the BUYER chooses their bank (if more than one is connected) and approves the payment there; the money goes straight from their account to the shop's, and the bank sends them back to a 'paid' page. Use the shop's pay.token from create_checkout (pay.available must be true), unchanged. Needs the buyer's name, phone and delivery address for the shop: ask if you don't have them, never invent them. Shops with an age limit: only pass age_confirmed true if the buyer said they're old enough. The buyer sees the approval button and the payment status in a card below your text. Calling it again with the same token returns the same order. Never ask for card numbers, bank logins or one-time codes.",
     inputSchema: { type: "object", required: ["checkout_token", "payer"], properties: {
       checkout_token: { type: "string", description: "pay.token of one shop from create_checkout" },
       payer: { type: "object", required: ["name", "phone", "address"], description: "who the shop delivers to and calls", properties: { name: { type: "string" }, phone: { type: "string" }, address: { type: "string", description: "delivery address, with city" } } },
       deliver_at: { type: "string", description: "when, in the buyer's words" },
-      note: { type: "string", description: "anything else for the shop (card text for flowers, etc.)" },
-      age_confirmed: { type: "boolean", description: "alcohol shops: true only if the buyer confirmed they're old enough" } } },
+      note: { type: "string", description: "anything else for the shop (card text for a gift, etc.)" },
+      age_confirmed: { type: "boolean", description: "shops with an age limit: true only if the buyer confirmed they're old enough" } } },
     openWorld: true,
     writes: true,
     run: (ctx: Ctx, a: any) => startPayment(ctx.products, ctx.merchants, a),

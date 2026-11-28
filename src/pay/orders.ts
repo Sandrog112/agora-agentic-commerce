@@ -111,7 +111,7 @@ export async function startPayment(products: Product[], merchants: Merchant[], a
   const t = readToken(a.checkout_token);
   const m = merchants.find(x => x.id === t.m);
   if (!m) throw new ToolError("NOT_FOUND", `No merchant ${t.m}`);
-  if (m.age_restricted && a.age_confirmed !== true) throw new ToolError("AGE_CONFIRMATION_REQUIRED", `${m.name} sells alcohol: the buyer must confirm they're ${m.age_restricted.min_age} or older (the checkbox in the order card, or ask them) before paying. Then pass age_confirmed: true.`);
+  if (m.age_restricted && a.age_confirmed !== true) throw new ToolError("AGE_CONFIRMATION_REQUIRED", `${m.name} has an age limit: the buyer must confirm they're ${m.age_restricted.min_age} or older (the checkbox in the order card, or ask them) before paying. Then pass age_confirmed: true.`);
   const payer = { name: String(a.payer?.name ?? "").trim().slice(0, 80), phone: String(a.payer?.phone ?? "").trim().slice(0, 40), address: String(a.payer?.address ?? "").trim().slice(0, 200) };
   const missing = (["name", "phone", "address"] as const).filter(k => !payer[k]);
   if (missing.length) throw new ToolError("NEED_DETAILS", `The shop needs the buyer's ${missing.join(", ")} to deliver. Ask the buyer (never make them up), or let them fill them in the order card.`);

@@ -272,7 +272,7 @@
   function go(v) { if (S.view && v.kind !== S.view.kind) S.prev = S.view; S.view = v; draw(); }
   function back() { S.view = S.prev && S.prev !== S.view ? S.prev : S.view; S.prev = null; draw(); }
 
-  // Brand only when the title doesn't already say it ("Ethno" in "Ethno Wine Saperavi…").
+  // Brand only when the title doesn't already say it ("Acme" in "Acme Travel Mug…").
   function metaLine(r) {
     const brand = r.brand && !String(r.title).toLowerCase().includes(String(r.brand).toLowerCase()) ? r.brand : "";
     return [brand, short(r.details)].filter(Boolean).join(" · ");
@@ -310,14 +310,11 @@
 
   function chips(d) {
     if (!can.message() || !d.results.length) return null;
-    const cats = new Set(d.results.flatMap((r) => r.category || []));
     const first = d.results[0], second = d.results[1];
     // At most three next steps: fewer choices are easier to pick from.
     const list = [];
     if (second) list.push(["Which one should I choose?", "Compare " + quote(first.title) + " and " + quote(second.title) + " for me. Which should I choose?"]);
-    if (cats.has("wine")) list.push(["What food goes with these?", "What food goes with these wines?"]);
-    else if (cats.has("flowers")) list.push(["Can it arrive today?", "Can the top pick be delivered today? To which areas, by when and for how much?"]);
-    else if (cats.has("books")) list.push(["Who is it for?", "Who would enjoy the top pick most, and is it right for my age group?"]);
+    list.push(["Can it arrive today?", "Can the top pick be delivered today? To which areas, by when and for how much?"]);
     list.push(["Cheaper options", "Show me similar options that cost less."]);
     if (list.length < 3) list.push(["More like the top pick", "Show me more like " + quote(first.title) + "."]);
     return el("div", { className: "chips" }, ...list.slice(0, 3).map(([t, msg]) => el("button", { className: "chip", textContent: t, onclick: () => ask(msg) })));
@@ -406,7 +403,7 @@
       del.other_options && del.other_options.length ? el("details", {}, el("summary", { textContent: "Other delivery options" }), ...del.other_options.map((o) => el("div", { className: "small", textContent: o }))) : null,
       c.requires_age_confirmation ? el("label", { className: "gate" },
         el("input", { type: "checkbox", checked: !!S.ageOk[c.merchant_id], onchange: (e) => { S.ageOk[c.merchant_id] = e.target.checked; draw(); } }),
-        el("span", { textContent: "I'm " + c.age_restricted.min_age + " or older (" + c.merchant + " sells alcohol)" })) : null,
+        el("span", { textContent: "I'm " + c.age_restricted.min_age + " or older (" + c.merchant + " has an age limit)" })) : null,
       // Paying from the bank app comes first where it's possible; the shop's own site stays as a fallback.
       canPay(c) ? paySection(c, d, gated, openAll, host) : el("div", { className: "shop-actions" },
         el("button", { className: "btn primary", disabled: gated, title: "Opens " + (n > 1 ? "each product" : "the product") + " on " + (host || c.merchant) + ", where you add it to the cart and pay",
@@ -652,9 +649,12 @@
           el("div", { className: "h-sub" }, b.loading ? el("span", {}, el("span", { className: "spin" }), "Searching…") : (b.total + " match" + (b.total === 1 ? "" : "es")) + (b.expanded ? " · also matched " + Object.entries(b.expanded).map(([k, v]) => k + " → " + v.join("/")).join(", ") : ""))),
         el("button", { className: "btn small", textContent: "Done", onclick: closeBrowse })),
       el("div", { className: "toolbar" },
-        el("input", { type: "search", placeholder: "Search, in any language: saperavi, საფერავი, roses…", value: b.query, oninput: (e) => set("query", e.target.value) }),
+        el("input", { type: "search", placeholder: "Search in English or Georgian…", value: b.query, oninput: (e) => set("query", e.target.value) }),
         shopIds.length ? el("select", { onchange: (e) => set("merchant_id", e.target.value, true) }, el("option", { value: "", textContent: "All shops" }), ...shopIds.map((id) => el("option", { value: id, textContent: b.shops[id], selected: id === b.merchant_id }))) : null,
-        el("select", { onchange: (e) => set("sort", e.target.value, true) }, ...[["relevance", "Best match"], ["price_low", "Price: low to high"], ["price_high", "Price: high to low"], ["vintage_old", "Oldest vintage"], ["vintage_new", "Newest vintage"]].map(([v, t]) => el("option", { value: v, textContent: t, selected: v === b.sort }))),
+        // Vintage sorting only where the products have a vintage.
+        el("select", { onchange: (e) => set("sort", e.target.value, true) }, ...[["relevance", "Best match"], ["price_low", "Price: low to high"], ["price_high", "Price: high to low"],
+          ...(b.sort.startsWith("vintage") || b.results.some((r) => /\bvintage:/.test(r.details || "")) ? [["vintage_old", "Oldest vintage"], ["vintage_new", "Newest vintage"]] : [])]
+          .map(([v, t]) => el("option", { value: v, textContent: t, selected: v === b.sort }))),
         el("input", { type: "number", placeholder: "Min ₾", value: b.min_price, oninput: (e) => set("min_price", e.target.value) }),
         el("input", { type: "number", placeholder: "Max ₾", value: b.max_price, oninput: (e) => set("max_price", e.target.value) }),
         el("label", { className: "small" }, el("input", { type: "checkbox", checked: b.in_stock_only, onchange: (e) => set("in_stock_only", e.target.checked, true) }), " In stock")),

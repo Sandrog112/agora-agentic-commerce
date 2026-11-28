@@ -313,7 +313,7 @@ Goal: a buyer who has never seen this should understand the cards and the order 
 - The brand is left out of the detail line when the title already contains it.
 - "In stock" is plain green text; "Out of stock" keeps its badge.
 - Header: "5 picks from 5 shops · 365 matches in all" instead of a list of five shop names.
-- At most 3 suggestion chips ("Which one should I choose?", one per category, "Cheaper options").
+- At most 3 suggestion chips, the same for every kind of product: "Which one should I choose?", "Can it arrive today?", "Cheaper options".
 - While the basket is empty, one line under the cards explains it: "Add to basket to see delivery and the total. Nothing is charged here: you pay on the shop's own website."
 - Basket bar: "Your basket · N items / from <shop>", "Empty basket", and **"Review order →"** instead of "Checkout" (which sounded like paying).
 - Keyboard focus is visible (`:focus-visible`).
@@ -328,7 +328,8 @@ Goal: a buyer who has never seen this should understand the cards and the order 
 
 **What the assistant is told** (`spec.ts`, `tools.ts`, `checkout.ts`)
 - Write in the buyer's language (Georgian buyers get Georgian script), card reasons and heading too.
-- Plain words for a non-expert; explain a term once (qvevri).
+- Plain words for a non-expert; explain a specialist term once.
+- Nothing in the instructions, tool descriptions or cards assumes a kind of product (wine, books, flowers are just today's shops): examples are generic, the age check says "age limit" rather than "alcohol", vintage sorting appears only where products have a vintage, and search results list any attributes a new kind of shop gives.
 - About 150–200 words, fixed shape: one sentence answer → one bullet per pick (linked name, price, shop, what it's like, who it suits) → top pick and why → one line on delivery and how to buy.
 - No tables or headings, ids, tool names or words like catalog/database/MCP; don't narrate the searches.
 - Ask one short question only if it really can't choose.
