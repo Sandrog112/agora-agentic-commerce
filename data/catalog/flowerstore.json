@@ -27,11 +27,20 @@
       "images": [
         "https://flowerstore.ge/assets/img/products/fe2d098243555102701075e4-0.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "colours": "white",
+        "arrangement": "basket",
+        "includes": "chocolate, strawberries"
+      },
       "description": "Chocolate-covered strawberries 20 pcs, white basket - 1 pc",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:33:19.504Z"
+        "fetched_at": "2026-11-28T12:33:19.504Z",
+        "derived": [
+          "colours",
+          "arrangement",
+          "includes"
+        ]
       }
     },
     {
@@ -53,11 +62,16 @@
       "images": [
         "https://flowerstore.ge/assets/img/products/83d3100b4710cc2ec126f600-0.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "includes": "chocolate, strawberries"
+      },
       "description": "Chocolate Strawberries 9 pcs",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:33:20.552Z"
+        "fetched_at": "2026-11-28T12:33:20.552Z",
+        "derived": [
+          "includes"
+        ]
       }
     },
     {
@@ -79,11 +93,16 @@
       "images": [
         "https://flowerstore.ge/assets/img/products/25d5322410b2670bd590ca6b-0.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "includes": "chocolate, strawberries"
+      },
       "description": "Chocolate-covered strawberries 9 pcs",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T11:22:43.394Z"
+        "fetched_at": "2026-11-28T11:22:43.394Z",
+        "derived": [
+          "includes"
+        ]
       }
     },
     {
@@ -105,11 +124,16 @@
       "images": [
         "https://flowerstore.ge/assets/img/products/cd52dbf9f97102652564ee33-0.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "includes": "chocolate, strawberries"
+      },
       "description": "chocolate strawberries 9 pcs",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:33:21.515Z"
+        "fetched_at": "2026-11-28T12:33:21.515Z",
+        "derived": [
+          "includes"
+        ]
       }
     },
     {
@@ -131,11 +155,22 @@
       "images": [
         "https://flowerstore.ge/assets/img/products/9f76561301094a66a7907749-0.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "flowers": "eustoma",
+        "arrangement": "box",
+        "includes": "chocolate, strawberries",
+        "stems": "10"
+      },
       "description": "Eustoma - 10 pcs, chocolate covered strawberries - 9 pcs, box - 1 pc.",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:33:22.548Z"
+        "fetched_at": "2026-11-28T12:33:22.548Z",
+        "derived": [
+          "flowers",
+          "arrangement",
+          "includes",
+          "stems"
+        ]
       }
     },
     {
@@ -157,11 +192,24 @@
       "images": [
         "https://flowerstore.ge/assets/img/products/656a044b44374a245390cb41-0.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "flowers": "chrysanthemum",
+        "colours": "burgundy",
+        "arrangement": "basket",
+        "includes": "chocolate, strawberries",
+        "stems": "15"
+      },
       "description": "Chrysanthemum Bigudi - 15 pcs, mix chocolate covered strawberries - 50 pcs, wicker basket - 1 pc",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:33:23.500Z"
+        "fetched_at": "2026-11-28T12:33:23.500Z",
+        "derived": [
+          "flowers",
+          "colours",
+          "arrangement",
+          "includes",
+          "stems"
+        ]
       }
     },
     {
@@ -183,11 +231,18 @@
       "images": [
         "https://flowerstore.ge/assets/img/products/2597c9fb6265b3d1c4f2b538-0.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "arrangement": "bouquet",
+        "includes": "strawberries, card"
+      },
       "description": "Strawberry and Flower Bouquet — designer bouquet with delivery in 40–90 minutes across Tbilisi and Batumi, pay by card / transfer / crypto.",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:33:24.497Z"
+        "fetched_at": "2026-11-28T12:33:24.497Z",
+        "derived": [
+          "arrangement",
+          "includes"
+        ]
       }
     },
     {
@@ -209,11 +264,20 @@
       "images": [
         "https://flowerstore.ge/assets/img/products/65a87d218d38c6885dd39900-0.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "flowers": "dried flowers",
+        "colours": "white",
+        "includes": "chocolate, strawberries"
+      },
       "description": "Set of strawberries in Belgian milk, white, and double chocolate with freeze-dried strawberries.",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:33:25.503Z"
+        "fetched_at": "2026-11-28T12:33:25.503Z",
+        "derived": [
+          "flowers",
+          "colours",
+          "includes"
+        ]
       }
     },
     {
@@ -235,11 +299,22 @@
       "images": [
         "https://flowerstore.ge/assets/img/products/aad8815223ddfb0dd610cbed-0.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "flowers": "rose",
+        "colours": "red, white",
+        "arrangement": "bouquet",
+        "includes": "chocolate, strawberries"
+      },
       "description": "This luxurious bouquet combines the classic elegance of selected red roses with exquisite fresh strawberries covered in white, milk, and dark Belgian choco…",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:33:26.498Z"
+        "fetched_at": "2026-11-28T12:33:26.498Z",
+        "derived": [
+          "flowers",
+          "colours",
+          "arrangement",
+          "includes"
+        ]
       }
     },
     {
@@ -261,11 +336,22 @@
       "images": [
         "https://flowerstore.ge/assets/img/products/fb1352656a0a45bc5a106892-0.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "flowers": "rose, spray rose",
+        "colours": "white, pink",
+        "arrangement": "basket",
+        "includes": "chocolate, strawberries"
+      },
       "description": "The \"Pink Cloud\" basket features a delicate arrangement in a white woven basket: lush powder-pink spray roses and strawberries in Belgian chocolate. The be…",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:33:27.511Z"
+        "fetched_at": "2026-11-28T12:33:27.511Z",
+        "derived": [
+          "flowers",
+          "colours",
+          "arrangement",
+          "includes"
+        ]
       }
     },
     {
@@ -287,11 +373,18 @@
       "images": [
         "https://flowerstore.ge/assets/img/products/17955d7b2d477d08b327b389-0.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "arrangement": "box",
+        "includes": "chocolate, strawberries"
+      },
       "description": "An exquisite set of fresh berries in Belgian milk chocolate: juicy strawberries, raspberries, blueberries, dates, and bananas. Chocolate drizzle and delica…",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:33:28.499Z"
+        "fetched_at": "2026-11-28T12:33:28.499Z",
+        "derived": [
+          "arrangement",
+          "includes"
+        ]
       }
     },
     {
@@ -313,11 +406,20 @@
       "images": [
         "https://flowerstore.ge/assets/img/products/ea564b05307e00fd1c97a1c4-0.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "flowers": "rose, spray rose, peony",
+        "colours": "peach",
+        "arrangement": "basket"
+      },
       "description": "A delicate arrangement of Juliet spray roses in a woven basket. Lush, peony-like peach and apricot buds unfold layer after layer, filling the space with a …",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:33:29.508Z"
+        "fetched_at": "2026-11-28T12:33:29.508Z",
+        "derived": [
+          "flowers",
+          "colours",
+          "arrangement"
+        ]
       }
     },
     {
@@ -339,11 +441,20 @@
       "images": [
         "https://flowerstore.ge/assets/img/products/b8a30c2ae6613aa6141e07b0-0.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "colours": "white",
+        "arrangement": "box",
+        "includes": "chocolate"
+      },
       "description": "Royal dates covered in milk and white Belgian chocolate. Packaged in a craft box with a ribbon. A delicious and healthy dessert.",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:31:29.121Z"
+        "fetched_at": "2026-11-28T12:31:29.121Z",
+        "derived": [
+          "colours",
+          "arrangement",
+          "includes"
+        ]
       }
     },
     {
@@ -365,11 +476,18 @@
       "images": [
         "https://flowerstore.ge/assets/img/products/657dd20fc1fe5a016b386fec-0.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "arrangement": "box",
+        "includes": "chocolate"
+      },
       "description": "A delicious dessert of chocolate-covered dates with nuts, adorned with edible gold. Packaged in a craft box with a ribbon. Shelf life: up to 14 days in the…",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:33:30.702Z"
+        "fetched_at": "2026-11-28T12:33:30.702Z",
+        "derived": [
+          "arrangement",
+          "includes"
+        ]
       }
     },
     {
@@ -391,11 +509,20 @@
       "images": [
         "https://flowerstore.ge/assets/img/products/80070a8d533cc15ba67cc6f3-0.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "flowers": "rose, dried flowers",
+        "colours": "mixed colours",
+        "includes": "chocolate, strawberries"
+      },
       "description": "Cardboard bag with mixed flowers (color of roses and bag may vary) and strawberries in milk Belgian chocolate with nuts, freeze-dried berries, and coconut …",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:33:31.551Z"
+        "fetched_at": "2026-11-28T12:33:31.551Z",
+        "derived": [
+          "flowers",
+          "colours",
+          "includes"
+        ]
       }
     },
     {
@@ -417,11 +544,22 @@
       "images": [
         "https://flowerstore.ge/assets/img/products/dd5fc2c093f4db3703835ada-0.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "flowers": "rose, spray rose",
+        "arrangement": "bouquet, basket",
+        "includes": "chocolate, strawberries",
+        "stems": "11"
+      },
       "description": "An author's bouquet: 11 lush mix spray roses in a stylish basket, plus 12 strawberries covered in Callebaut Belgian chocolate. This bouquet will surprise a…",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:33:32.507Z"
+        "fetched_at": "2026-11-28T12:33:32.507Z",
+        "derived": [
+          "flowers",
+          "arrangement",
+          "includes",
+          "stems"
+        ]
       }
     },
     {
@@ -443,11 +581,22 @@
       "images": [
         "https://flowerstore.ge/assets/img/products/2554355055415977b3e931a0-0.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "flowers": "dried flowers",
+        "colours": "white",
+        "arrangement": "basket",
+        "includes": "chocolate, strawberries"
+      },
       "description": "Strawberries in Belgian milk chocolate (white chocolate available upon request) with nut, freeze-dried berry, and coconut flake toppings, beautifully arran…",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:33:33.557Z"
+        "fetched_at": "2026-11-28T12:33:33.557Z",
+        "derived": [
+          "flowers",
+          "colours",
+          "arrangement",
+          "includes"
+        ]
       }
     },
     {
@@ -469,11 +618,22 @@
       "images": [
         "https://flowerstore.ge/assets/img/products/99c369db683d085312afb859-0.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "flowers": "rose, spray rose",
+        "arrangement": "bouquet, box",
+        "includes": "chocolate, strawberries",
+        "stems": "15"
+      },
       "description": "A luxurious set: a bouquet of 15 spray roses and a box of 12 chocolate-covered strawberries. The perfect gift for special moments.",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:33:34.607Z"
+        "fetched_at": "2026-11-28T12:33:34.607Z",
+        "derived": [
+          "flowers",
+          "arrangement",
+          "includes",
+          "stems"
+        ]
       }
     },
     {
@@ -495,11 +655,22 @@
       "images": [
         "https://flowerstore.ge/assets/img/products/c1e7f375aeb9b1f3a03a4602-261117000716-0.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "flowers": "rose",
+        "arrangement": "bouquet, box, basket",
+        "includes": "chocolate, strawberries",
+        "occasion": "love"
+      },
       "description": "A delicate bouquet of roses combined with a box of strawberries in Belgian chocolate. A romantic and exquisite gift.",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:33:35.508Z"
+        "fetched_at": "2026-11-28T12:33:35.508Z",
+        "derived": [
+          "flowers",
+          "arrangement",
+          "includes",
+          "occasion"
+        ]
       }
     },
     {
@@ -521,11 +692,20 @@
       "images": [
         "https://flowerstore.ge/assets/img/products/0a5aefe1f6c4150488e98778-261117213937-0.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "flowers": "rose, spray rose",
+        "arrangement": "bouquet",
+        "includes": "chocolate, strawberries"
+      },
       "description": "The perfect duo for those who want to impress. A delicate bouquet of three spray roses with numerous buds on each stem is complemented by a set of 16 ripe …",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:33:36.512Z"
+        "fetched_at": "2026-11-28T12:33:36.512Z",
+        "derived": [
+          "flowers",
+          "arrangement",
+          "includes"
+        ]
       }
     },
     {
@@ -547,11 +727,18 @@
       "images": [
         "https://flowerstore.ge/assets/img/products/417c68788e2b974ae080f913-0.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "includes": "chocolate, strawberries",
+        "occasion": "love"
+      },
       "description": "Combo \"Tenderness\" — an exquisite combination of flowers and strawberries in Belgian chocolate. A delicate and romantic gift for special moments.",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:33:37.509Z"
+        "fetched_at": "2026-11-28T12:33:37.509Z",
+        "derived": [
+          "includes",
+          "occasion"
+        ]
       }
     },
     {
@@ -573,11 +760,20 @@
       "images": [
         "https://flowerstore.ge/assets/img/products/afcb6d49e6fc6a9f815c8fd9-0.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "flowers": "rose",
+        "arrangement": "bouquet",
+        "includes": "chocolate, strawberries"
+      },
       "description": "A delicate bouquet of roses paired with a set of strawberries in Belgian chocolate. An exquisite gift for any occasion.",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:33:38.513Z"
+        "fetched_at": "2026-11-28T12:33:38.513Z",
+        "derived": [
+          "flowers",
+          "arrangement",
+          "includes"
+        ]
       }
     },
     {
@@ -599,11 +795,18 @@
       "images": [
         "https://flowerstore.ge/assets/img/products/2e1ebd563596431b9f7e1454-261117001731-0.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "arrangement": "bouquet",
+        "includes": "chocolate, strawberries"
+      },
       "description": "Combo: Autumn bouquet paired with Belgian chocolate-covered strawberries. An exquisite gift for any occasion.",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:33:39.515Z"
+        "fetched_at": "2026-11-28T12:33:39.515Z",
+        "derived": [
+          "arrangement",
+          "includes"
+        ]
       }
     },
     {
@@ -625,11 +828,22 @@
       "images": [
         "https://flowerstore.ge/assets/img/products/a0adddb186d23c879c19724c-0.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "flowers": "rose, spray rose",
+        "arrangement": "bouquet",
+        "includes": "chocolate, strawberries",
+        "stems": "51"
+      },
       "description": "A luxurious bouquet of 51 spray roses and exquisite strawberries in Belgian chocolate. The perfect gift to impress and delight!",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:33:40.514Z"
+        "fetched_at": "2026-11-28T12:33:40.514Z",
+        "derived": [
+          "flowers",
+          "arrangement",
+          "includes",
+          "stems"
+        ]
       }
     },
     {
@@ -651,11 +865,22 @@
       "images": [
         "https://flowerstore.ge/assets/img/products/a60d5a33c9aec526289aa2de-0.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "flowers": "rose, spray rose",
+        "arrangement": "bouquet",
+        "includes": "chocolate, strawberries",
+        "stems": "12"
+      },
       "description": "A bouquet of 5 spray roses — a symbol of sophistication and sincere feelings. Plus a set of 12 strawberries in delicate Belgian chocolate. A versatile gift…",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:33:41.524Z"
+        "fetched_at": "2026-11-28T12:33:41.524Z",
+        "derived": [
+          "flowers",
+          "arrangement",
+          "includes",
+          "stems"
+        ]
       }
     },
     {
@@ -677,11 +902,22 @@
       "images": [
         "https://flowerstore.ge/assets/img/products/89ed12eaa27a2118d06e99ff-0.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "flowers": "rose, spray rose, dried flowers",
+        "colours": "pink",
+        "arrangement": "bouquet",
+        "includes": "chocolate, strawberries"
+      },
       "description": "A bouquet of spray roses in various shades combined with strawberries in Belgian chocolate (milk and pink) with toppings of nuts, freeze-dried berries, puf…",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:33:42.561Z"
+        "fetched_at": "2026-11-28T12:33:42.561Z",
+        "derived": [
+          "flowers",
+          "colours",
+          "arrangement",
+          "includes"
+        ]
       }
     },
     {
@@ -703,11 +939,22 @@
       "images": [
         "https://flowerstore.ge/assets/img/products/1b6cb48d1e85f8a940f0cc27-0.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "flowers": "rose, spray rose",
+        "arrangement": "bouquet, box",
+        "includes": "chocolate, strawberries",
+        "stems": "5"
+      },
       "description": "A stunning mono-bouquet featuring 5 spray roses and 9 Belgian chocolate-covered strawberries, all elegantly presented in an exclusive box. You can choose t…",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:33:43.518Z"
+        "fetched_at": "2026-11-28T12:33:43.518Z",
+        "derived": [
+          "flowers",
+          "arrangement",
+          "includes",
+          "stems"
+        ]
       }
     },
     {
@@ -729,11 +976,20 @@
       "images": [
         "https://flowerstore.ge/assets/img/products/8e1183240aa405b01609bdd6-0.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "colours": "white",
+        "arrangement": "box",
+        "includes": "chocolate, strawberries"
+      },
       "description": "Strawberries and bananas in Belgian milk and white chocolate with natural toppings. Packed in a craft box (20x20x4 cm), decorated with a ribbon.",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:33:44.571Z"
+        "fetched_at": "2026-11-28T12:33:44.571Z",
+        "derived": [
+          "colours",
+          "arrangement",
+          "includes"
+        ]
       }
     },
     {
@@ -755,11 +1011,20 @@
       "images": [
         "https://flowerstore.ge/assets/img/products/92f4001c0302ee41ac82feec-0.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "colours": "white",
+        "arrangement": "box",
+        "includes": "chocolate"
+      },
       "description": "Fresh bananas dipped in milk and white Belgian chocolate with natural toppings. Packed in a craft box (20×12×4 cm) and decorated with a ribbon.",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:33:45.615Z"
+        "fetched_at": "2026-11-28T12:33:45.615Z",
+        "derived": [
+          "colours",
+          "arrangement",
+          "includes"
+        ]
       }
     },
     {
@@ -781,11 +1046,18 @@
       "images": [
         "https://flowerstore.ge/assets/img/products/8f49a6332acfbf44cc768037-0.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "arrangement": "box",
+        "includes": "chocolate, strawberries"
+      },
       "description": "Fresh strawberries dipped in Belgian chocolate, decorated with various natural toppings, packed in a craft box with a ribbon. Box dimensions: 20×12×4 cm.",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:33:46.518Z"
+        "fetched_at": "2026-11-28T12:33:46.518Z",
+        "derived": [
+          "arrangement",
+          "includes"
+        ]
       }
     },
     {
@@ -807,11 +1079,20 @@
       "images": [
         "https://flowerstore.ge/assets/img/products/167d8dc6c66ff709da8e475a-261117002113-0.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "colours": "pink",
+        "arrangement": "box",
+        "includes": "chocolate, strawberries"
+      },
       "description": "An elegant heart-shaped gift box filled with handpicked fresh strawberries dipped in premium Belgian chocolate. Each berry is coated in milk, pink, and dar…",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:33:47.522Z"
+        "fetched_at": "2026-11-28T12:33:47.522Z",
+        "derived": [
+          "colours",
+          "arrangement",
+          "includes"
+        ]
       }
     },
     {
@@ -833,11 +1114,20 @@
       "images": [
         "https://flowerstore.ge/assets/img/products/9761c17ee2ee0f3fc1e08b3b-0.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "flowers": "dried flowers",
+        "colours": "white, pink",
+        "includes": "chocolate, strawberries"
+      },
       "description": "A set of 12 juicy strawberries, covered in triple Belgian chocolate — white, milk, and pink. Each berry is decorated with toppings: freeze-dried raspberrie…",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:33:48.541Z"
+        "fetched_at": "2026-11-28T12:33:48.541Z",
+        "derived": [
+          "flowers",
+          "colours",
+          "includes"
+        ]
       }
     },
     {
@@ -859,11 +1149,18 @@
       "images": [
         "https://flowerstore.ge/assets/img/products/c77f6c91c9e218bb5070fb1a-0.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "colours": "white, mixed colours",
+        "includes": "chocolate, strawberries"
+      },
       "description": "A juicy set of strawberries, bananas, kiwi, and dates in white and milk Belgian chocolate. Treat yourself and your loved ones to vibrant taste emotions.",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:33:49.534Z"
+        "fetched_at": "2026-11-28T12:33:49.534Z",
+        "derived": [
+          "colours",
+          "includes"
+        ]
       }
     },
     {
@@ -885,11 +1182,18 @@
       "images": [
         "https://flowerstore.ge/assets/img/products/9c728362ef652470e3bd9dca-0.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "colours": "white",
+        "includes": "chocolate, strawberries"
+      },
       "description": "An exquisite dessert — a cake made of juicy strawberries dipped in delicate milk and white Belgian chocolate. A total of 27 berries, decorated with freeze-…",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:33:50.526Z"
+        "fetched_at": "2026-11-28T12:33:50.526Z",
+        "derived": [
+          "colours",
+          "includes"
+        ]
       }
     },
     {
@@ -911,11 +1215,16 @@
       "images": [
         "https://flowerstore.ge/assets/img/products/0751ff8a6d17efcb05884ed7-261117213818-0.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "includes": "chocolate, strawberries"
+      },
       "description": "A cute set of chocolate-covered strawberries shaped like various animals. Decorated with Belgian chocolate hearts and mini chocolate bars. Toppings: crushe…",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:33:51.525Z"
+        "fetched_at": "2026-11-28T12:33:51.525Z",
+        "derived": [
+          "includes"
+        ]
       }
     },
     {
@@ -937,11 +1246,16 @@
       "images": [
         "https://flowerstore.ge/assets/img/products/0674fb8b4d366b0355726e24-0.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "includes": "chocolate, strawberries"
+      },
       "description": "Indulge in a burst of flavor with this exquisite strawberry set in Belgian milk chocolate! Each of the 20 berries is covered with a layer of sophisticated …",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:33:52.527Z"
+        "fetched_at": "2026-11-28T12:33:52.527Z",
+        "derived": [
+          "includes"
+        ]
       }
     },
     {
@@ -963,11 +1277,18 @@
       "images": [
         "https://flowerstore.ge/assets/img/products/601b60ae0840e6fa4ee687c0-261117152159-0.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "arrangement": "box",
+        "includes": "chocolate"
+      },
       "description": "A set of selected, fresh, juicy berries in delicate Belgian chocolate. Decorated with various toppings and splashes of edible gold. Packed in a craft box w…",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:33:53.572Z"
+        "fetched_at": "2026-11-28T12:33:53.572Z",
+        "derived": [
+          "arrangement",
+          "includes"
+        ]
       }
     },
     {
@@ -989,11 +1310,18 @@
       "images": [
         "https://flowerstore.ge/assets/img/products/686894ed0203a90012d2123a-0.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "colours": "pink",
+        "includes": "chocolate, strawberries"
+      },
       "description": "Fresh strawberries dipped in pink and milk Belgian chocolate with various toppings. You can choose your preferred chocolate and toppings. Packaged in a cra…",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:33:54.531Z"
+        "fetched_at": "2026-11-28T12:33:54.531Z",
+        "derived": [
+          "colours",
+          "includes"
+        ]
       }
     },
     {
@@ -1015,11 +1343,20 @@
       "images": [
         "https://flowerstore.ge/assets/img/products/ed4035addc87687b08bbff20-0.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "colours": "white",
+        "arrangement": "box",
+        "includes": "chocolate, strawberries"
+      },
       "description": "Fresh strawberries dipped in milk and white Belgian chocolate with various toppings. Choice of chocolate and toppings available. Packaged in a craft box wi…",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:33:55.576Z"
+        "fetched_at": "2026-11-28T12:33:55.576Z",
+        "derived": [
+          "colours",
+          "arrangement",
+          "includes"
+        ]
       }
     },
     {
@@ -1041,11 +1378,20 @@
       "images": [
         "https://flowerstore.ge/assets/img/products/b2f6d549c6696e1f50125b32-0.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "colours": "white, pink",
+        "arrangement": "box",
+        "includes": "chocolate, strawberries"
+      },
       "description": "Strawberries in white and pink Belgian chocolate with various sprinkles. Choice of chocolate and sprinkles is possible. Packed in a craft box with a ribbon…",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:33:56.532Z"
+        "fetched_at": "2026-11-28T12:33:56.532Z",
+        "derived": [
+          "colours",
+          "arrangement",
+          "includes"
+        ]
       }
     },
     {
@@ -1067,11 +1413,20 @@
       "images": [
         "https://flowerstore.ge/assets/img/products/dfdd40b2ef12a4748da4fa42-0.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "colours": "white, pink",
+        "arrangement": "box",
+        "includes": "chocolate, strawberries"
+      },
       "description": "A large set of strawberries in milk, white, and pink Belgian chocolate with various toppings. Packed in a craft box with a ribbon.",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:33:57.532Z"
+        "fetched_at": "2026-11-28T12:33:57.532Z",
+        "derived": [
+          "colours",
+          "arrangement",
+          "includes"
+        ]
       }
     },
     {
@@ -1093,11 +1448,20 @@
       "images": [
         "https://flowerstore.ge/assets/img/products/5421d38bf77e3c449530b618-0.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "arrangement": "box",
+        "includes": "chocolate, strawberries",
+        "occasion": "birthday"
+      },
       "description": "A set of strawberries in Belgian chocolate with a \"Happy Birthday\" chocolate topper. Packed in a craft box with a ribbon. The perfect birthday gift!",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:31:30.019Z"
+        "fetched_at": "2026-11-28T12:31:30.019Z",
+        "derived": [
+          "arrangement",
+          "includes",
+          "occasion"
+        ]
       }
     },
     {
@@ -1119,11 +1483,18 @@
       "images": [
         "https://flowerstore.ge/assets/img/products/92fb739202208f424940cd61-0.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "arrangement": "box",
+        "includes": "chocolate, strawberries"
+      },
       "description": "Fresh strawberries covered in chocolate. Arranged in a craft box with a ribbon.",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:33:58.533Z"
+        "fetched_at": "2026-11-28T12:33:58.533Z",
+        "derived": [
+          "arrangement",
+          "includes"
+        ]
       }
     },
     {
@@ -1145,11 +1516,22 @@
       "images": [
         "https://flowerstore.ge/assets/img/products/633ef225df1e2cfe23e1ef4f-0.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "flowers": "rose, spray rose",
+        "arrangement": "bouquet",
+        "includes": "chocolate, strawberries",
+        "stems": "25"
+      },
       "description": "A tender bouquet of 25 spray roses and exquisite strawberries in Belgian chocolate. The perfect gift to impress and delight!",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:33:59.534Z"
+        "fetched_at": "2026-11-28T12:33:59.534Z",
+        "derived": [
+          "flowers",
+          "arrangement",
+          "includes",
+          "stems"
+        ]
       }
     },
     {
@@ -1171,11 +1553,18 @@
       "images": [
         "https://flowerstore.ge/assets/img/products/4ab72df1cbf5b029f457ddc7-0.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "arrangement": "box",
+        "includes": "chocolate, strawberries"
+      },
       "description": "Fresh strawberries in Belgian chocolate with various toppings. Packed in a craft box with a ribbon.",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:34:00.533Z"
+        "fetched_at": "2026-11-28T12:34:00.533Z",
+        "derived": [
+          "arrangement",
+          "includes"
+        ]
       }
     },
     {
@@ -1197,11 +1586,18 @@
       "images": [
         "https://flowerstore.ge/assets/img/products/edb5d6575da0938a02ea7cd5-0.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "colours": "white",
+        "includes": "chocolate, strawberries"
+      },
       "description": "A set of 25 selected strawberries in milk and white chocolate. Delight your loved ones with a natural and healthy dessert.",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:34:01.540Z"
+        "fetched_at": "2026-11-28T12:34:01.540Z",
+        "derived": [
+          "colours",
+          "includes"
+        ]
       }
     },
     {
@@ -1223,11 +1619,18 @@
       "images": [
         "https://flowerstore.ge/assets/img/products/fb233bbccd07ce18c9bda01d-0.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "colours": "white",
+        "includes": "chocolate, strawberries"
+      },
       "description": "Indulge yourself or delight your loved ones with a luxurious dessert! 20 fresh, selected berries covered in delicate white and milk Belgian chocolate. A pe…",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:34:02.535Z"
+        "fetched_at": "2026-11-28T12:34:02.535Z",
+        "derived": [
+          "colours",
+          "includes"
+        ]
       }
     },
     {
@@ -1249,11 +1652,24 @@
       "images": [
         "https://flowerstore.ge/assets/img/products/c492270823d79c7e9f700fb4-0.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "flowers": "rose",
+        "colours": "white, pink",
+        "arrangement": "bouquet",
+        "includes": "chocolate, strawberries",
+        "stems": "9"
+      },
       "description": "A tender bouquet of 9 pink roses and 20 fresh strawberries, covered in milk and white Belgian chocolate. An ideal combination of exquisite beauty and refin…",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:34:03.537Z"
+        "fetched_at": "2026-11-28T12:34:03.537Z",
+        "derived": [
+          "flowers",
+          "colours",
+          "arrangement",
+          "includes",
+          "stems"
+        ]
       }
     },
     {
@@ -1275,11 +1691,20 @@
       "images": [
         "https://flowerstore.ge/assets/img/products/e52d2190af28fdc8d703a85e-0.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "colours": "white",
+        "arrangement": "box",
+        "includes": "chocolate, strawberries"
+      },
       "description": "Strawberries and bananas in Belgian milk and white chocolate with natural toppings. Packed in a 20x20x4 cm craft box, decorated with a ribbon.",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:34:04.582Z"
+        "fetched_at": "2026-11-28T12:34:04.582Z",
+        "derived": [
+          "colours",
+          "arrangement",
+          "includes"
+        ]
       }
     },
     {
@@ -1301,11 +1726,16 @@
       "images": [
         "https://flowerstore.ge/assets/img/products/c77e1f94111b3274c047d762-0.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "includes": "chocolate, strawberries"
+      },
       "description": "Indulge in a burst of flavor with these exquisite strawberries in Belgian milk chocolate! Each of the 25 berries is coated with a layer of refined chocolat…",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:34:05.539Z"
+        "fetched_at": "2026-11-28T12:34:05.539Z",
+        "derived": [
+          "includes"
+        ]
       }
     },
     {
@@ -1327,11 +1757,18 @@
       "images": [
         "https://flowerstore.ge/assets/img/products/db613c226133bbf9f623c176-0.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "flowers": "rose, spray rose",
+        "includes": "chocolate, strawberries"
+      },
       "description": "Add a touch of sweet magic to your gift with this exclusive set. It features an aesthetic floral composition of spray roses, adorning a set of 16 strawberr…",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:34:06.587Z"
+        "fetched_at": "2026-11-28T12:34:06.587Z",
+        "derived": [
+          "flowers",
+          "includes"
+        ]
       }
     },
     {
@@ -1353,11 +1790,18 @@
       "images": [
         "https://flowerstore.ge/assets/img/products/8ea93e9200d4811c0ecdb650-261117152058-0.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "colours": "white, pink",
+        "includes": "chocolate, strawberries"
+      },
       "description": "An amazing set with strawberries, bananas, kiwi, and dates in delicate Belgian chocolate. Four types of chocolate are used: milk, white, pink, and dark cho…",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:34:07.538Z"
+        "fetched_at": "2026-11-28T12:34:07.538Z",
+        "derived": [
+          "colours",
+          "includes"
+        ]
       }
     },
     {
@@ -1379,11 +1823,22 @@
       "images": [
         "https://flowerstore.ge/assets/img/products/bb2c95238d0aa71385fd209d-0.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "flowers": "rose",
+        "colours": "red",
+        "arrangement": "bouquet",
+        "includes": "chocolate, strawberries"
+      },
       "description": "This luxurious bouquet combines the classic beauty of red roses and the exquisite taste of fresh strawberries in chocolate. Vibrant red roses neatly arrang…",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:34:08.539Z"
+        "fetched_at": "2026-11-28T12:34:08.539Z",
+        "derived": [
+          "flowers",
+          "colours",
+          "arrangement",
+          "includes"
+        ]
       }
     },
     {
@@ -1405,11 +1860,18 @@
       "images": [
         "https://flowerstore.ge/assets/img/products/cd8c82bf0d83ae44c56fa083-0.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "arrangement": "basket",
+        "includes": "chocolate, strawberries"
+      },
       "description": "This luxurious basket is the perfect combination of tenderness and sophistication, created for the most special moments. One half of the basket is filled w…",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:34:09.538Z"
+        "fetched_at": "2026-11-28T12:34:09.538Z",
+        "derived": [
+          "arrangement",
+          "includes"
+        ]
       }
     },
     {
@@ -1431,11 +1893,18 @@
       "images": [
         "https://flowerstore.ge/assets/img/products/489b36bcc01b83b4f7c17666-0.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "arrangement": "basket",
+        "includes": "chocolate, strawberries"
+      },
       "description": "A gift basket with an assortment of fresh fruits in chocolate is an ideal way to express your feelings and delight your loved ones. This exquisite composit…",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:34:10.540Z"
+        "fetched_at": "2026-11-28T12:34:10.540Z",
+        "derived": [
+          "arrangement",
+          "includes"
+        ]
       }
     },
     {
@@ -1457,11 +1926,16 @@
       "images": [
         "https://flowerstore.ge/assets/img/products/086111ab211b3dbd42c53e27-0.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "includes": "chocolate, strawberries"
+      },
       "description": "Bring joy and smiles with our unique \"Funny Animals\" chocolate-covered strawberry set! Each berry is transformed into a cute character: here you will find …",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:34:11.543Z"
+        "fetched_at": "2026-11-28T12:34:11.543Z",
+        "derived": [
+          "includes"
+        ]
       }
     },
     {
@@ -1483,11 +1957,22 @@
       "images": [
         "https://flowerstore.ge/assets/img/products/f9abc57ccde3654fc9383633-0.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "flowers": "rose, spray rose",
+        "colours": "pink",
+        "arrangement": "basket",
+        "includes": "chocolate, strawberries"
+      },
       "description": "This charming basket is the perfect combination of tenderness and sweet pleasure. One half of the basket features lush pale pink spray roses, creating an a…",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:34:12.541Z"
+        "fetched_at": "2026-11-28T12:34:12.541Z",
+        "derived": [
+          "flowers",
+          "colours",
+          "arrangement",
+          "includes"
+        ]
       }
     },
     {
@@ -1509,11 +1994,18 @@
       "images": [
         "https://flowerstore.ge/assets/img/products/f4303280df58a2f61a4574bf-0.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "arrangement": "basket",
+        "includes": "chocolate, strawberries"
+      },
       "description": "This luxurious basket represents the ideal combination of tenderness and sophistication, created for the most special moments. One half of the basket is fi…",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:34:13.542Z"
+        "fetched_at": "2026-11-28T12:34:13.542Z",
+        "derived": [
+          "arrangement",
+          "includes"
+        ]
       }
     },
     {
@@ -1535,11 +2027,18 @@
       "images": [
         "https://flowerstore.ge/assets/img/products/54d1b12cd3c02b1400656cbd-0.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "arrangement": "basket",
+        "includes": "chocolate, strawberries"
+      },
       "description": "This luxurious basket is the ideal combination of tenderness and sophistication, created for the most special moments. One half of the basket is filled wit…",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:34:14.544Z"
+        "fetched_at": "2026-11-28T12:34:14.544Z",
+        "derived": [
+          "arrangement",
+          "includes"
+        ]
       }
     },
     {
@@ -1561,11 +2060,22 @@
       "images": [
         "https://flowerstore.ge/assets/img/products/97ae17f62a611b2041d600c2-0.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "flowers": "rose, spray rose",
+        "colours": "pink",
+        "arrangement": "bouquet",
+        "includes": "chocolate, strawberries"
+      },
       "description": "This charming combo bouquet combines the tenderness of pink spray roses and the exquisite taste of chocolate-covered strawberries. An ideal choice for thos…",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:34:15.591Z"
+        "fetched_at": "2026-11-28T12:34:15.591Z",
+        "derived": [
+          "flowers",
+          "colours",
+          "arrangement",
+          "includes"
+        ]
       }
     },
     {
@@ -1587,11 +2097,22 @@
       "images": [
         "https://flowerstore.ge/assets/img/products/111ac975342fe6418c893693-0.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "flowers": "rose, spray rose",
+        "colours": "pink",
+        "arrangement": "box",
+        "includes": "chocolate, strawberries"
+      },
       "description": "This exquisite combo box is the perfect blend of tenderness and sweetness. One half of the arrangement features fresh pink spray roses, symbolizing affecti…",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:34:16.552Z"
+        "fetched_at": "2026-11-28T12:34:16.552Z",
+        "derived": [
+          "flowers",
+          "colours",
+          "arrangement",
+          "includes"
+        ]
       }
     },
     {
@@ -1613,11 +2134,22 @@
       "images": [
         "https://flowerstore.ge/assets/img/products/df7c33b7ad0085bc44c8bb9a-0.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "flowers": "rose, spray rose",
+        "colours": "pink",
+        "arrangement": "box",
+        "includes": "chocolate, strawberries"
+      },
       "description": "Presenting a charming combo set that makes the ideal gift for any occasion. This arrangement features delicate spray roses in two shades—bright pink and cr…",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:34:17.599Z"
+        "fetched_at": "2026-11-28T12:34:17.599Z",
+        "derived": [
+          "flowers",
+          "colours",
+          "arrangement",
+          "includes"
+        ]
       }
     },
     {
@@ -1639,11 +2171,22 @@
       "images": [
         "https://flowerstore.ge/assets/img/products/eb760fc21a0d76a80014ee04-0.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "flowers": "rose, spray rose",
+        "colours": "pink",
+        "arrangement": "bouquet, box",
+        "includes": "chocolate, strawberries"
+      },
       "description": "This delightful combo set is ideal for creating an unforgettable impression. It features a tender bouquet of lush pink spray roses, complemented by fresh e…",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:34:18.547Z"
+        "fetched_at": "2026-11-28T12:34:18.547Z",
+        "derived": [
+          "flowers",
+          "colours",
+          "arrangement",
+          "includes"
+        ]
       }
     },
     {
@@ -1665,11 +2208,18 @@
       "images": [
         "https://flowerstore.ge/assets/img/products/6339ed9452dd19bec706e6e8-0.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "colours": "white",
+        "includes": "chocolate, strawberries"
+      },
       "description": "Give unforgettable emotions with our set of 12 chocolate-covered strawberries. Each berry is carefully selected and covered with delicate milk, white or pi…",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:34:19.555Z"
+        "fetched_at": "2026-11-28T12:34:19.555Z",
+        "derived": [
+          "colours",
+          "includes"
+        ]
       }
     },
     {
@@ -1691,11 +2241,20 @@
       "images": [
         "https://flowerstore.ge/assets/img/products/1bddc4eb5750e4138350b00d-0.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "colours": "white",
+        "arrangement": "box",
+        "includes": "chocolate, strawberries"
+      },
       "description": "Give unforgettable emotions with our box of 12 chocolate-covered strawberries! Each berry is carefully selected and coated in delicate milk, white, or two-…",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:34:20.549Z"
+        "fetched_at": "2026-11-28T12:34:20.549Z",
+        "derived": [
+          "colours",
+          "arrangement",
+          "includes"
+        ]
       }
     },
     {
@@ -1717,11 +2276,18 @@
       "images": [
         "https://flowerstore.ge/assets/img/products/8e8608a8c0307f5373c1c046-0.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "arrangement": "box",
+        "includes": "chocolate, strawberries"
+      },
       "description": "Gift unforgettable moments with our exquisite box of strawberries in milk chocolate. Each berry is carefully selected and covered with a delicate layer of …",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:34:21.551Z"
+        "fetched_at": "2026-11-28T12:34:21.551Z",
+        "derived": [
+          "arrangement",
+          "includes"
+        ]
       }
     },
     {
@@ -1743,11 +2309,16 @@
       "images": [
         "https://flowerstore.ge/assets/img/products/76e28b4f306a703c1171442f-0.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "includes": "chocolate, strawberries"
+      },
       "description": "Give unforgettable emotions with our exquisite set of strawberries and bananas in chocolate. Each berry and banana piece is hand-dipped in delicate chocola…",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:34:22.552Z"
+        "fetched_at": "2026-11-28T12:34:22.552Z",
+        "derived": [
+          "includes"
+        ]
       }
     },
     {
@@ -1769,11 +2340,16 @@
       "images": [
         "https://flowerstore.ge/assets/img/products/db71b021767d4c00311dece4-0.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "includes": "chocolate, strawberries"
+      },
       "description": "Give unforgettable emotions with our exquisite set of strawberries and bananas in chocolate. Each berry and fruit is carefully selected and covered with de…",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:34:23.558Z"
+        "fetched_at": "2026-11-28T12:34:23.558Z",
+        "derived": [
+          "includes"
+        ]
       }
     },
     {
@@ -1795,11 +2371,20 @@
       "images": [
         "https://flowerstore.ge/assets/img/products/1685c08d3d1a8965d237da11-0.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "colours": "white, pink",
+        "arrangement": "box",
+        "includes": "chocolate, strawberries"
+      },
       "description": "Give unforgettable emotions with our exclusive 'Pink Mix' chocolate-covered strawberry box. Each berry is carefully selected and coated in delicate white o…",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:34:24.552Z"
+        "fetched_at": "2026-11-28T12:34:24.552Z",
+        "derived": [
+          "colours",
+          "arrangement",
+          "includes"
+        ]
       }
     },
     {
@@ -1821,11 +2406,18 @@
       "images": [
         "https://flowerstore.ge/assets/img/products/17f0b6f879543210a3b47893-0.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "includes": "chocolate, strawberries",
+        "occasion": "love"
+      },
       "description": "Give unforgettable emotions with our exquisite set of chocolate-covered strawberries! This is the perfect dessert for any occasion, whether it's a romantic…",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:31:31.009Z"
+        "fetched_at": "2026-11-28T12:31:31.009Z",
+        "derived": [
+          "includes",
+          "occasion"
+        ]
       }
     },
     {
@@ -1847,11 +2439,18 @@
       "images": [
         "https://flowerstore.ge/assets/img/products/a7e97f953363f9c7ea6dc2f3-0.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "arrangement": "box",
+        "includes": "chocolate, strawberries"
+      },
       "description": "Give unforgettable moments of joy with our box of fresh strawberries in milk chocolate. Each berry is carefully selected and coated with a delicate layer o…",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:34:25.555Z"
+        "fetched_at": "2026-11-28T12:34:25.555Z",
+        "derived": [
+          "arrangement",
+          "includes"
+        ]
       }
     },
     {
@@ -1873,11 +2472,16 @@
       "images": [
         "https://flowerstore.ge/assets/img/products/34db5810645957fd3c526d3e-0.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "includes": "chocolate, strawberries"
+      },
       "description": "Give unforgettable emotions with this exquisite set of chocolate-covered strawberries and fruits. Each strawberry and kiwi slice is covered in delicate cho…",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:34:26.603Z"
+        "fetched_at": "2026-11-28T12:34:26.603Z",
+        "derived": [
+          "includes"
+        ]
       }
     },
     {
@@ -1899,11 +2503,22 @@
       "images": [
         "https://flowerstore.ge/assets/img/products/209362a26956473be463e981-0.jpg"
       ],
-      "attributes": {},
+      "attributes": {
+        "flowers": "rose",
+        "colours": "red",
+        "arrangement": "bouquet",
+        "stems": "25"
+      },
       "description": "This classic bouquet of 25 bright red roses is the perfect way to express deep feelings and passion. Each rose is carefully selected to create a lush and h…",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:34:27.557Z"
+        "fetched_at": "2026-11-28T12:34:27.557Z",
+        "derived": [
+          "flowers",
+          "colours",
+          "arrangement",
+          "stems"
+        ]
       }
     },
     {
@@ -1925,11 +2540,22 @@
       "images": [
         "https://flowerstore.ge/assets/img/products/8a95934b8fd416a03ae1bbe8-0.jpg"
       ],
-      "attributes": {},
+      "attributes": {
+        "flowers": "rose",
+        "colours": "red",
+        "arrangement": "bouquet",
+        "stems": "15"
+      },
       "description": "This classic bouquet of 15 red roses is the epitome of passion and deep emotions. Bright, rich buds with velvety petals are gathered into an elegant compos…",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:34:28.608Z"
+        "fetched_at": "2026-11-28T12:34:28.608Z",
+        "derived": [
+          "flowers",
+          "colours",
+          "arrangement",
+          "stems"
+        ]
       }
     },
     {
@@ -1951,11 +2577,20 @@
       "images": [
         "https://flowerstore.ge/assets/img/products/41584af0d1b3f4b825bf6510-0.jpg"
       ],
-      "attributes": {},
+      "attributes": {
+        "flowers": "rose, spray rose",
+        "arrangement": "bouquet",
+        "stems": "101"
+      },
       "description": "Introducing an exquisite mono-bouquet consisting of 101 charming spray roses in various shades. Gracefully arranged, the flowers reach a height of 70 cm, c…",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:34:29.557Z"
+        "fetched_at": "2026-11-28T12:34:29.557Z",
+        "derived": [
+          "flowers",
+          "arrangement",
+          "stems"
+        ]
       }
     },
     {
@@ -1977,11 +2612,18 @@
       "images": [
         "https://flowerstore.ge/assets/img/products/c4e0c2dd036cdd4d13e1780b-0.jpg"
       ],
-      "attributes": {},
+      "attributes": {
+        "arrangement": "bouquet",
+        "occasion": "love"
+      },
       "description": "A delicate bouquet assembled with love — a little reminder of spring and warm feelings. A light, airy, and very beautiful accent for a special moment.",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:34:30.556Z"
+        "fetched_at": "2026-11-28T12:34:30.556Z",
+        "derived": [
+          "arrangement",
+          "occasion"
+        ]
       }
     },
     {
@@ -2003,11 +2645,24 @@
       "images": [
         "https://flowerstore.ge/assets/img/products/e219f40b67a4e97b6bfd39ef-0.jpg"
       ],
-      "attributes": {},
+      "attributes": {
+        "flowers": "rose",
+        "colours": "red",
+        "arrangement": "bouquet",
+        "occasion": "love",
+        "stems": "11"
+      },
       "description": "This classic bouquet of 11 bright red roses is the epitome of passion and deep feelings. Each rose with a tight bud and rich color symbolizes love and resp…",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:34:31.558Z"
+        "fetched_at": "2026-11-28T12:34:31.558Z",
+        "derived": [
+          "flowers",
+          "colours",
+          "arrangement",
+          "occasion",
+          "stems"
+        ]
       }
     },
     {
@@ -2029,11 +2684,22 @@
       "images": [
         "https://flowerstore.ge/assets/img/products/ac37dd546919781a6c2b3013-0.jpg"
       ],
-      "attributes": {},
+      "attributes": {
+        "flowers": "rose, spray rose",
+        "colours": "pink, peach",
+        "arrangement": "bouquet",
+        "stems": "101"
+      },
       "description": "Introducing a luxurious bouquet made of numerous delicate spray roses in various shades of pink and peach. This voluminous and lush bouquet creates a sense…",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:34:32.573Z"
+        "fetched_at": "2026-11-28T12:34:32.573Z",
+        "derived": [
+          "flowers",
+          "colours",
+          "arrangement",
+          "stems"
+        ]
       }
     },
     {
@@ -2055,11 +2721,22 @@
       "images": [
         "https://flowerstore.ge/assets/img/products/d405d21ad5c9c318c4750ef6-0.jpg"
       ],
-      "attributes": {},
+      "attributes": {
+        "flowers": "rose",
+        "colours": "red",
+        "arrangement": "bouquet",
+        "stems": "101"
+      },
       "description": "Introducing a majestic bouquet of 101 red roses – the embodiment of passion and deep feelings. Composed of fresh, vibrant red roses, this luxurious arrange…",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:34:33.561Z"
+        "fetched_at": "2026-11-28T12:34:33.561Z",
+        "derived": [
+          "flowers",
+          "colours",
+          "arrangement",
+          "stems"
+        ]
       }
     },
     {
@@ -2081,11 +2758,22 @@
       "images": [
         "https://flowerstore.ge/assets/img/products/64572ba093f0a1b5c646d73c-0.jpg"
       ],
-      "attributes": {},
+      "attributes": {
+        "flowers": "rose",
+        "colours": "red",
+        "arrangement": "basket",
+        "stems": "201"
+      },
       "description": "This luxurious basket of 201 red roses is the ultimate way to express your deepest feelings. The arrangement features stunning scarlet roses symbolizing pa…",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:34:34.563Z"
+        "fetched_at": "2026-11-28T12:34:34.563Z",
+        "derived": [
+          "flowers",
+          "colours",
+          "arrangement",
+          "stems"
+        ]
       }
     },
     {
@@ -2107,11 +2795,20 @@
       "images": [
         "https://flowerstore.ge/assets/img/products/f47adf7fb571cb54e0dfe20e-0.jpg"
       ],
-      "attributes": {},
+      "attributes": {
+        "flowers": "hydrangea",
+        "colours": "white",
+        "arrangement": "bouquet"
+      },
       "description": "This luxurious bouquet of lush white hydrangeas is the embodiment of tenderness and elegance. Large, airy inflorescences create a cloud of purity and fresh…",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:34:35.565Z"
+        "fetched_at": "2026-11-28T12:34:35.565Z",
+        "derived": [
+          "flowers",
+          "colours",
+          "arrangement"
+        ]
       }
     },
     {
@@ -2133,11 +2830,20 @@
       "images": [
         "https://flowerstore.ge/assets/img/products/76385208d4c10caced64ef73-0.jpg"
       ],
-      "attributes": {},
+      "attributes": {
+        "flowers": "rose, spray rose, hydrangea",
+        "colours": "white, pink",
+        "arrangement": "bouquet"
+      },
       "description": "This luxury bouquet is a magnificent combination of tender shades and lush shapes. It features large pink and white hydrangea blossoms that give the arrang…",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:34:36.568Z"
+        "fetched_at": "2026-11-28T12:34:36.568Z",
+        "derived": [
+          "flowers",
+          "colours",
+          "arrangement"
+        ]
       }
     },
     {
@@ -2159,11 +2865,20 @@
       "images": [
         "https://flowerstore.ge/assets/img/products/e193fe6edf9e4ec5787cc1fe-0.jpg"
       ],
-      "attributes": {},
+      "attributes": {
+        "flowers": "rose, spray rose, hydrangea",
+        "colours": "pink",
+        "arrangement": "bouquet, box"
+      },
       "description": "Give the gift of tenderness and elegance with this charming arrangement of lush pink spray roses and airy pink hydrangea. Presented in a stylish hat box, t…",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:34:37.612Z"
+        "fetched_at": "2026-11-28T12:34:37.612Z",
+        "derived": [
+          "flowers",
+          "colours",
+          "arrangement"
+        ]
       }
     },
     {
@@ -2185,11 +2900,20 @@
       "images": [
         "https://flowerstore.ge/assets/img/products/fb0461086c1f256e6bbd2ad7-0.jpg"
       ],
-      "attributes": {},
+      "attributes": {
+        "flowers": "rose, spray rose",
+        "colours": "pink",
+        "arrangement": "box"
+      },
       "description": "Presenting two exquisite hat box arrangements that make an ideal gift for any celebration. The pink arrangement combines delicate spray roses and lush pink…",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:34:38.570Z"
+        "fetched_at": "2026-11-28T12:34:38.570Z",
+        "derived": [
+          "flowers",
+          "colours",
+          "arrangement"
+        ]
       }
     },
     {
@@ -2211,11 +2935,20 @@
       "images": [
         "https://flowerstore.ge/assets/img/products/fc952dd15ed3bf1608207563-0.jpg"
       ],
-      "attributes": {},
+      "attributes": {
+        "flowers": "rose, spray rose, hydrangea",
+        "colours": "white, pink",
+        "arrangement": "box"
+      },
       "description": "Presenting an exquisite arrangement combining the tenderness of white spray roses and the lushness of snow-white hydrangea. Styled in a chic pink hat box w…",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:34:39.616Z"
+        "fetched_at": "2026-11-28T12:34:39.616Z",
+        "derived": [
+          "flowers",
+          "colours",
+          "arrangement"
+        ]
       }
     },
     {
@@ -2237,11 +2970,22 @@
       "images": [
         "https://flowerstore.ge/assets/img/products/90c3fc2666901bad3c74cabe-0.jpg"
       ],
-      "attributes": {},
+      "attributes": {
+        "flowers": "rose, spray rose",
+        "colours": "mixed colours",
+        "arrangement": "bouquet",
+        "stems": "51"
+      },
       "description": "Introducing a luxurious spray rose bouquet that stounds with its volume and tenderness. This composition features numerous small buds in various shades—fro…",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:34:40.569Z"
+        "fetched_at": "2026-11-28T12:34:40.569Z",
+        "derived": [
+          "flowers",
+          "colours",
+          "arrangement",
+          "stems"
+        ]
       }
     },
     {
@@ -2263,11 +3007,16 @@
       "images": [
         "https://flowerstore.ge/assets/img/products/62686031d6468ffa3f70f8cd-261117150033-0.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "includes": "chocolate, strawberries"
+      },
       "description": "An exquisite set of chocolate-covered strawberries — the perfect gift for any occasion. Fresh berries coated in high-quality Belgian chocolate, decorated w…",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:34:41.574Z"
+        "fetched_at": "2026-11-28T12:34:41.574Z",
+        "derived": [
+          "includes"
+        ]
       }
     },
     {
@@ -2289,11 +3038,18 @@
       "images": [
         "https://flowerstore.ge/assets/img/products/f1e2f0904edff44edf55f066-0.jpg"
       ],
-      "attributes": {},
+      "attributes": {
+        "arrangement": "bouquet",
+        "includes": "chocolate, strawberries"
+      },
       "description": "An exquisite bouquet of fresh strawberries covered in delicate Belgian chocolate. The variety of flavors and textures will delight even the most sophistica…",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:34:42.573Z"
+        "fetched_at": "2026-11-28T12:34:42.573Z",
+        "derived": [
+          "arrangement",
+          "includes"
+        ]
       }
     },
     {
@@ -2315,11 +3071,18 @@
       "images": [
         "https://flowerstore.ge/assets/img/products/587ab3ca0b62e632732e302c-0.jpg"
       ],
-      "attributes": {},
+      "attributes": {
+        "colours": "white",
+        "includes": "chocolate, strawberries"
+      },
       "description": "An exquisite set of chocolate-covered strawberries is the perfect gift for any occasion. Fresh, ripe strawberries coated in delicate milk, white, and dark …",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:34:43.572Z"
+        "fetched_at": "2026-11-28T12:34:43.572Z",
+        "derived": [
+          "colours",
+          "includes"
+        ]
       }
     },
     {
@@ -2341,11 +3104,18 @@
       "images": [
         "https://flowerstore.ge/assets/img/products/a46daee179708a9b5d13d69a-0.jpg"
       ],
-      "attributes": {},
+      "attributes": {
+        "arrangement": "box",
+        "includes": "chocolate"
+      },
       "description": "An exquisite set that makes the ideal gift for any occasion. This elegant box features selected berries coated in delicate milk chocolate. You will find ju…",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:34:44.575Z"
+        "fetched_at": "2026-11-28T12:34:44.575Z",
+        "derived": [
+          "arrangement",
+          "includes"
+        ]
       }
     },
     {
@@ -2367,11 +3137,18 @@
       "images": [
         "https://flowerstore.ge/assets/img/products/21b99494e3ef3564785e5373-261117151916-0.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "colours": "white, pink",
+        "includes": "chocolate, strawberries"
+      },
       "description": "An exquisite set of fresh strawberries covered in white, milk, and pink chocolate, making an ideal gift for any occasion. Each berry is decorated with crun…",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:34:45.578Z"
+        "fetched_at": "2026-11-28T12:34:45.578Z",
+        "derived": [
+          "colours",
+          "includes"
+        ]
       }
     },
     {
@@ -2393,11 +3170,24 @@
       "images": [
         "https://flowerstore.ge/assets/img/products/f81457f6c382bd9ab0f31a19-0.jpg"
       ],
-      "attributes": {},
+      "attributes": {
+        "flowers": "rose",
+        "colours": "red",
+        "arrangement": "bouquet",
+        "occasion": "love",
+        "stems": "101"
+      },
       "description": "This luxurious bouquet of 101 red roses embodies passion, love, and admiration. A classic arrangement of velvet buds, tied with an elegant ribbon, exudes n…",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:34:46.575Z"
+        "fetched_at": "2026-11-28T12:34:46.575Z",
+        "derived": [
+          "flowers",
+          "colours",
+          "arrangement",
+          "occasion",
+          "stems"
+        ]
       }
     },
     {
@@ -2419,11 +3209,24 @@
       "images": [
         "https://flowerstore.ge/assets/img/products/69a32485f9f6224ebfdc98e9-0.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "flowers": "rose",
+        "colours": "red",
+        "arrangement": "bouquet",
+        "includes": "chocolate, strawberries",
+        "stems": "51"
+      },
       "description": "Same-day flower delivery in Batumi and Tbilisi. 🌍 We accept payments from anywhere in the world. Chocolate-covered strawberries are available. flower deli…",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:34:47.573Z"
+        "fetched_at": "2026-11-28T12:34:47.573Z",
+        "derived": [
+          "flowers",
+          "colours",
+          "arrangement",
+          "includes",
+          "stems"
+        ]
       }
     },
     {
@@ -2445,11 +3248,22 @@
       "images": [
         "https://flowerstore.ge/assets/img/products/69a323f497d24e740d9f7909-0.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "flowers": "rose",
+        "arrangement": "basket",
+        "includes": "chocolate, strawberries",
+        "stems": "151"
+      },
       "description": "Same-day flower delivery in Batumi and Tbilisi. 🌍 We accept payments from anywhere in the world. Chocolate-covered strawberries are available.",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:34:48.622Z"
+        "fetched_at": "2026-11-28T12:34:48.622Z",
+        "derived": [
+          "flowers",
+          "arrangement",
+          "includes",
+          "stems"
+        ]
       }
     },
     {
@@ -2471,11 +3285,24 @@
       "images": [
         "https://flowerstore.ge/assets/img/products/6983433c92ff94ff57e58015-0.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "flowers": "rose",
+        "colours": "red",
+        "arrangement": "bouquet",
+        "includes": "chocolate, strawberries",
+        "stems": "35"
+      },
       "description": "This luxurious combo set is ideal for creating an unforgettable impression. It includes a magnificent bouquet of 35 bright red roses, symbolizing passion a…",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:34:49.577Z"
+        "fetched_at": "2026-11-28T12:34:49.577Z",
+        "derived": [
+          "flowers",
+          "colours",
+          "arrangement",
+          "includes",
+          "stems"
+        ]
       }
     },
     {
@@ -2497,11 +3324,24 @@
       "images": [
         "https://flowerstore.ge/assets/img/products/697f541a0d0eaabf5f0671a8-0.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "flowers": "rose",
+        "colours": "red",
+        "arrangement": "bouquet",
+        "occasion": "love",
+        "stems": "11"
+      },
       "description": "This magnificent bouquet of red roses is the ideal choice for expressing deep feelings and passion. Classic red roses, a symbol of love and respect, are ga…",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T11:22:40.526Z"
+        "fetched_at": "2026-11-28T11:22:40.526Z",
+        "derived": [
+          "flowers",
+          "colours",
+          "arrangement",
+          "occasion",
+          "stems"
+        ]
       }
     },
     {
@@ -2523,11 +3363,24 @@
       "images": [
         "https://flowerstore.ge/assets/img/products/697f53dd7a8da3bc0af19472-0.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "flowers": "rose",
+        "colours": "red",
+        "arrangement": "bouquet",
+        "includes": "chocolate, strawberries",
+        "stems": "15"
+      },
       "description": "Give unforgettable emotions with our exclusive combo set! This luxurious bouquet consists of fresh red roses symbolizing passion and deep feelings. The ros…",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:34:50.631Z"
+        "fetched_at": "2026-11-28T12:34:50.631Z",
+        "derived": [
+          "flowers",
+          "colours",
+          "arrangement",
+          "includes",
+          "stems"
+        ]
       }
     },
     {
@@ -2549,11 +3402,24 @@
       "images": [
         "https://flowerstore.ge/assets/img/products/697f5386bd7e214dfe1e1af7-0.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "flowers": "rose",
+        "colours": "red",
+        "arrangement": "bouquet",
+        "includes": "chocolate, strawberries",
+        "stems": "21"
+      },
       "description": "Give unforgettable emotions with this luxurious combo set, perfect for expressing your deepest feelings. It includes a magnificent bouquet of fresh red ros…",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:34:51.576Z"
+        "fetched_at": "2026-11-28T12:34:51.576Z",
+        "derived": [
+          "flowers",
+          "colours",
+          "arrangement",
+          "includes",
+          "stems"
+        ]
       }
     },
     {
@@ -2575,11 +3441,24 @@
       "images": [
         "https://flowerstore.ge/assets/img/products/697f533fac72d2612c86f931-0.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "flowers": "rose, spray rose",
+        "colours": "pink, cream",
+        "arrangement": "bouquet",
+        "includes": "chocolate, strawberries",
+        "stems": "21"
+      },
       "description": "This luxurious combo set is perfect for creating an unforgettable impression. It includes a lush bouquet of delicate cream-pink spray roses wrapped in styl…",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:31:32.016Z"
+        "fetched_at": "2026-11-28T12:31:32.016Z",
+        "derived": [
+          "flowers",
+          "colours",
+          "arrangement",
+          "includes",
+          "stems"
+        ]
       }
     },
     {
@@ -2601,11 +3480,20 @@
       "images": [
         "https://flowerstore.ge/assets/img/products/697f52cc39b91c8874ac2359-0.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "flowers": "rose, spray rose",
+        "arrangement": "bouquet",
+        "stems": "21"
+      },
       "description": "Presenting a charming bouquet of delicate spray roses that makes a wonderful gift for any occasion. These roses feature multiple small buds on a single ste…",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:34:52.576Z"
+        "fetched_at": "2026-11-28T12:34:52.576Z",
+        "derived": [
+          "flowers",
+          "arrangement",
+          "stems"
+        ]
       }
     },
     {
@@ -2627,11 +3515,20 @@
       "images": [
         "https://flowerstore.ge/assets/img/products/697f5280302a5186ce9dc0d4-0.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "flowers": "rose, spray rose, peony",
+        "arrangement": "bouquet",
+        "stems": "25"
+      },
       "description": "We present to your attention a magnificent bouquet composed of many delicate peony spray roses. These roses feature lush buds and soft watercolor transitio…",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:34:53.579Z"
+        "fetched_at": "2026-11-28T12:34:53.579Z",
+        "derived": [
+          "flowers",
+          "arrangement",
+          "stems"
+        ]
       }
     },
     {
@@ -2653,11 +3550,24 @@
       "images": [
         "https://flowerstore.ge/assets/img/products/697f524a610fc48495b8a31b-0.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "flowers": "rose, spray rose",
+        "colours": "peach, cream",
+        "arrangement": "bouquet",
+        "includes": "chocolate, strawberries",
+        "stems": "25"
+      },
       "description": "Give unforgettable emotions with this luxurious combo set! It includes a lush bouquet of delicate spray roses in peach and cream shades, symbolizing tender…",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:34:54.581Z"
+        "fetched_at": "2026-11-28T12:34:54.581Z",
+        "derived": [
+          "flowers",
+          "colours",
+          "arrangement",
+          "includes",
+          "stems"
+        ]
       }
     },
     {
@@ -2679,11 +3589,20 @@
       "images": [
         "https://flowerstore.ge/assets/img/products/697f519dae2a5c5a806c3a71-0.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "flowers": "rose, spray rose",
+        "includes": "chocolate, strawberries",
+        "stems": "15"
+      },
       "description": "Give unforgettable emotions with this luxurious combo set, perfect for any celebration or simply as a sign of attention. In the center of the composition i…",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:34:55.578Z"
+        "fetched_at": "2026-11-28T12:34:55.578Z",
+        "derived": [
+          "flowers",
+          "includes",
+          "stems"
+        ]
       }
     },
     {
@@ -2705,11 +3624,24 @@
       "images": [
         "https://flowerstore.ge/assets/img/products/697f514892ff94ff57763059-0.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "flowers": "rose, spray rose",
+        "colours": "pink",
+        "arrangement": "bouquet",
+        "includes": "teddy bear, toy",
+        "stems": "11"
+      },
       "description": "This charming bouquet of delicate pink spray roses, complemented by a soft plush teddy bear, makes an ideal gift to express your warmest feelings. Numerous…",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:34:56.581Z"
+        "fetched_at": "2026-11-28T12:34:56.581Z",
+        "derived": [
+          "flowers",
+          "colours",
+          "arrangement",
+          "includes",
+          "stems"
+        ]
       }
     },
     {
@@ -2731,11 +3663,22 @@
       "images": [
         "https://flowerstore.ge/assets/img/products/697f50edae18d45d5fd474c6-0.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "flowers": "rose, spray rose",
+        "colours": "pink",
+        "arrangement": "bouquet",
+        "stems": "11"
+      },
       "description": "This charming bouquet of tender pink spray roses is the perfect way to express your feelings. A multitude of small, lush buds create a voluminous and airy …",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:34:57.581Z"
+        "fetched_at": "2026-11-28T12:34:57.581Z",
+        "derived": [
+          "flowers",
+          "colours",
+          "arrangement",
+          "stems"
+        ]
       }
     },
     {
@@ -2757,11 +3700,22 @@
       "images": [
         "https://flowerstore.ge/assets/img/products/697f50c30d0eaabf5f00f0af-0.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "flowers": "rose, spray rose",
+        "colours": "pink",
+        "arrangement": "bouquet",
+        "stems": "15"
+      },
       "description": "Give the gift of tenderness and admiration with this magnificent bouquet of 51 pink roses. These beautiful flowers, symbolizing grace and gratitude, are id…",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:34:58.587Z"
+        "fetched_at": "2026-11-28T12:34:58.587Z",
+        "derived": [
+          "flowers",
+          "colours",
+          "arrangement",
+          "stems"
+        ]
       }
     },
     {
@@ -2783,11 +3737,20 @@
       "images": [
         "https://flowerstore.ge/assets/img/products/6918a59de774dc8025f32d69-261117145401-0.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "flowers": "rose",
+        "arrangement": "bouquet",
+        "includes": "chocolate, strawberries"
+      },
       "description": "🎁 Why order in advance? ✔ Limited edition – the most beautiful bouquets sell out first! ✔ Freshness guarantee for flowers and natural chocolate ✔ Convenien…",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:34:59.634Z"
+        "fetched_at": "2026-11-28T12:34:59.634Z",
+        "derived": [
+          "flowers",
+          "arrangement",
+          "includes"
+        ]
       }
     },
     {
@@ -2809,11 +3772,18 @@
       "images": [
         "https://flowerstore.ge/assets/img/products/69185bf193be5b7189bea15d-0.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "arrangement": "bouquet",
+        "includes": "chocolate"
+      },
       "description": "🎁 Why order in advance? ✔ Limited edition – the most beautiful bouquets sell out first! ✔ Freshness guarantee for flowers and natural chocolate ✔ Convenien…",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:35:00.590Z"
+        "fetched_at": "2026-11-28T12:35:00.590Z",
+        "derived": [
+          "arrangement",
+          "includes"
+        ]
       }
     },
     {
@@ -2835,11 +3805,18 @@
       "images": [
         "https://flowerstore.ge/assets/img/products/6918410593be5b7189abf020-0.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "arrangement": "bouquet",
+        "includes": "chocolate"
+      },
       "description": "🎁 Why order in advance? ✔ Limited edition – the most beautiful bouquets sell out first! ✔ Freshness guarantee for flowers and natural chocolate ✔ Convenien…",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:35:01.637Z"
+        "fetched_at": "2026-11-28T12:35:01.637Z",
+        "derived": [
+          "arrangement",
+          "includes"
+        ]
       }
     },
     {
@@ -2861,11 +3838,18 @@
       "images": [
         "https://flowerstore.ge/assets/img/products/691637129e078f38d37b60cb-0.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "arrangement": "bouquet",
+        "includes": "chocolate"
+      },
       "description": "🎁 Why pre-order? ✔ Limited edition – the most beautiful bouquets sell out first! ✔ Fresh flowers and natural chocolate guarantee ✔ Convenient delivery to y…",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:35:02.587Z"
+        "fetched_at": "2026-11-28T12:35:02.587Z",
+        "derived": [
+          "arrangement",
+          "includes"
+        ]
       }
     },
     {
@@ -2887,11 +3871,18 @@
       "images": [
         "https://flowerstore.ge/assets/img/products/691635869e078f38d37a5d47-0.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "arrangement": "bouquet",
+        "includes": "chocolate"
+      },
       "description": "🎁 Why order in advance? ✔ Limited edition – the most beautiful bouquets sell out first! ✔ Freshness guarantee for flowers and natural chocolate ✔ Convenien…",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:35:03.598Z"
+        "fetched_at": "2026-11-28T12:35:03.598Z",
+        "derived": [
+          "arrangement",
+          "includes"
+        ]
       }
     },
     {
@@ -2913,11 +3904,18 @@
       "images": [
         "https://flowerstore.ge/assets/img/products/691634badd91612e9c8a671a-0.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "arrangement": "bouquet",
+        "includes": "chocolate, champagne or wine"
+      },
       "description": "🎁 Why order in advance? ✔ Limited edition – the most beautiful bouquets sell out first! ✔ Fresh flowers and natural chocolate guaranteed ✔ Convenient deliv…",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:35:04.587Z"
+        "fetched_at": "2026-11-28T12:35:04.587Z",
+        "derived": [
+          "arrangement",
+          "includes"
+        ]
       }
     },
     {
@@ -2939,11 +3937,18 @@
       "images": [
         "https://flowerstore.ge/assets/img/products/69123f2fe774dc8025425892-0.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "arrangement": "bouquet",
+        "includes": "chocolate"
+      },
       "description": "🎁 Why order in advance? ✔ Limited edition – the most beautiful bouquets sell out first! ✔ Fresh flowers and natural chocolate guarantee ✔ Convenient door-t…",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:35:05.591Z"
+        "fetched_at": "2026-11-28T12:35:05.591Z",
+        "derived": [
+          "arrangement",
+          "includes"
+        ]
       }
     },
     {
@@ -2965,11 +3970,20 @@
       "images": [
         "https://flowerstore.ge/assets/img/products/691237978aece6d856eb1a27-0.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "flowers": "eustoma",
+        "colours": "white",
+        "arrangement": "bouquet"
+      },
       "description": "🌸 White eustomas — simplicity turned into perfection. Minimalism that speaks louder than words. 🎁 Why order in advance? ✔ Limited edition – the most beaut…",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:35:06.592Z"
+        "fetched_at": "2026-11-28T12:35:06.592Z",
+        "derived": [
+          "flowers",
+          "colours",
+          "arrangement"
+        ]
       }
     },
     {
@@ -2991,11 +4005,20 @@
       "images": [
         "https://flowerstore.ge/assets/img/products/6912367409c40491164fad47-0.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "flowers": "eustoma, lilac",
+        "arrangement": "bouquet",
+        "occasion": "love"
+      },
       "description": "🌸 A stylish bouquet of lilac eustomas — a symbol of refinement and sincerity. Perfect as a gift for those who appreciate beauty in every moment. 🎁 Why ord…",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:35:07.592Z"
+        "fetched_at": "2026-11-28T12:35:07.592Z",
+        "derived": [
+          "flowers",
+          "arrangement",
+          "occasion"
+        ]
       }
     },
     {
@@ -3017,11 +4040,16 @@
       "images": [
         "https://flowerstore.ge/assets/img/products/6910842a8380ae5f7602c564-0.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "arrangement": "bouquet"
+      },
       "description": "🌸 Give tenderness and airy lightness with our exclusive bouquet \"Grace\". 🎁 Why order in advance? ✔ Limited edition – the most beautiful bouquets sell out f…",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:35:08.592Z"
+        "fetched_at": "2026-11-28T12:35:08.592Z",
+        "derived": [
+          "arrangement"
+        ]
       }
     },
     {
@@ -3043,11 +4071,20 @@
       "images": [
         "https://flowerstore.ge/assets/img/products/6910832193be5b71890be9c1-0.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "flowers": "chrysanthemum",
+        "colours": "white",
+        "arrangement": "bouquet"
+      },
       "description": "🌸 The \"Pure Heart\" bouquet is the embodiment of tenderness and sincerity. Snow-white chrysanthemums, symbolizing loyalty and peace of mind, are gathered in…",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:35:09.594Z"
+        "fetched_at": "2026-11-28T12:35:09.594Z",
+        "derived": [
+          "flowers",
+          "colours",
+          "arrangement"
+        ]
       }
     },
     {
@@ -3069,11 +4106,16 @@
       "images": [
         "https://flowerstore.ge/assets/img/products/6910827e1bbf17e99076b70c-0.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "arrangement": "bouquet"
+      },
       "description": "🌸 A true giant of tenderness! This mono-bouquet is a dream for lovers of luxury and tenderness. 🎁 Why order in advance? ✔ Limited edition – the most beaut…",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:35:10.641Z"
+        "fetched_at": "2026-11-28T12:35:10.641Z",
+        "derived": [
+          "arrangement"
+        ]
       }
     },
     {
@@ -3095,11 +4137,20 @@
       "images": [
         "https://flowerstore.ge/assets/img/products/691081d5e774dc80250ac7df-261117144741-0.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "flowers": "rose",
+        "arrangement": "bouquet",
+        "includes": "chocolate, strawberries"
+      },
       "description": "🌸Exquisite, elegant and full of light. A classic bouquet that speaks of the purest and warmest feelings. 🎁 Why order in advance? ✔ Limited edition – the mo…",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:35:11.598Z"
+        "fetched_at": "2026-11-28T12:35:11.598Z",
+        "derived": [
+          "flowers",
+          "arrangement",
+          "includes"
+        ]
       }
     },
     {
@@ -3121,11 +4172,18 @@
       "images": [
         "https://flowerstore.ge/assets/img/products/69107fe7311cbe7117c71982-0.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "arrangement": "bouquet",
+        "occasion": "love"
+      },
       "description": "🌸 This arrangement is the embodiment of purity, light, and sincere, tender love. An ideal gift that won't get lost among others 💫 🎁 Why order in advance? …",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:35:12.647Z"
+        "fetched_at": "2026-11-28T12:35:12.647Z",
+        "derived": [
+          "arrangement",
+          "occasion"
+        ]
       }
     },
     {
@@ -3147,11 +4205,20 @@
       "images": [
         "https://flowerstore.ge/assets/img/products/69107e63311cbe7117c5bdb4-0.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "flowers": "rose",
+        "colours": "pink",
+        "arrangement": "bouquet"
+      },
       "description": "🌸 \"Heartbeat\" is a bouquet where every petal of the pink rose feels like a heartbeat echo. Gentle shades symbolize sincerity, excitement, and warmth of fee…",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:35:13.596Z"
+        "fetched_at": "2026-11-28T12:35:13.596Z",
+        "derived": [
+          "flowers",
+          "colours",
+          "arrangement"
+        ]
       }
     },
     {
@@ -3173,11 +4240,16 @@
       "images": [
         "https://flowerstore.ge/assets/img/products/69107ce21bbf17e99071bf25-0.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "arrangement": "bouquet"
+      },
       "description": "🌸 An exquisite and incredibly airy bouquet that will be the ideal expression of your warmest and most sincere feelings. 🎁 Why order in advance? ✔ Limited …",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:35:14.597Z"
+        "fetched_at": "2026-11-28T12:35:14.597Z",
+        "derived": [
+          "arrangement"
+        ]
       }
     },
     {
@@ -3199,11 +4271,18 @@
       "images": [
         "https://flowerstore.ge/assets/img/products/69107b93e774dc80250535f1-0.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "colours": "burgundy",
+        "arrangement": "bouquet"
+      },
       "description": "🌸 A rich, textured and incredibly delicate bouquet combining top floral trends. 🎁 Why order in advance? ✔ Limited edition — the most beautiful bouquets se…",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:35:15.599Z"
+        "fetched_at": "2026-11-28T12:35:15.599Z",
+        "derived": [
+          "colours",
+          "arrangement"
+        ]
       }
     },
     {
@@ -3225,11 +4304,18 @@
       "images": [
         "https://flowerstore.ge/assets/img/products/690fb72e8380ae5f7682c4a8-0.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "arrangement": "bouquet",
+        "includes": "chocolate"
+      },
       "description": "🎁 Why order in advance? ✔ Limited edition – the most beautiful bouquets sell out first! ✔ Fresh flowers and natural chocolate guarantee ✔ Convenient delive…",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:35:16.604Z"
+        "fetched_at": "2026-11-28T12:35:16.604Z",
+        "derived": [
+          "arrangement",
+          "includes"
+        ]
       }
     },
     {
@@ -3251,11 +4337,18 @@
       "images": [
         "https://flowerstore.ge/assets/img/products/690fb62e48bb1b7e5e42e48d-0.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "arrangement": "bouquet",
+        "includes": "chocolate"
+      },
       "description": "🎁 Why order in advance? ✔ Limited edition – the most beautiful bouquets sell out first! ✔ Fresh flowers and natural chocolate guarantee ✔ Convenient delive…",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:35:17.606Z"
+        "fetched_at": "2026-11-28T12:35:17.606Z",
+        "derived": [
+          "arrangement",
+          "includes"
+        ]
       }
     },
     {
@@ -3277,11 +4370,18 @@
       "images": [
         "https://flowerstore.ge/assets/img/products/690faeb09e078f38d39da165-0.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "arrangement": "bouquet",
+        "includes": "chocolate"
+      },
       "description": "🎁 Why order in advance? ✔ Limited edition – the most beautiful bouquets sell out first! ✔ Freshness guarantee for flowers and natural chocolate ✔ Convenien…",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:35:18.601Z"
+        "fetched_at": "2026-11-28T12:35:18.601Z",
+        "derived": [
+          "arrangement",
+          "includes"
+        ]
       }
     },
     {
@@ -3303,11 +4403,20 @@
       "images": [
         "https://flowerstore.ge/assets/img/products/690facf6e774dc802588d988-0.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "flowers": "rose",
+        "arrangement": "bouquet",
+        "occasion": "love"
+      },
       "description": "A classic that will never go out of style — rich scarlet roses, the embodiment of love, passion, and elegance❤️ 🎁 Why order in advance? ✔ Limited edition …",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:35:19.604Z"
+        "fetched_at": "2026-11-28T12:35:19.604Z",
+        "derived": [
+          "flowers",
+          "arrangement",
+          "occasion"
+        ]
       }
     },
     {
@@ -3329,11 +4438,20 @@
       "images": [
         "https://flowerstore.ge/assets/img/products/690fab278380ae5f767bbd7e-0.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "flowers": "rose",
+        "colours": "white",
+        "arrangement": "bouquet"
+      },
       "description": "🌸 Tenderness in every petal — roses gathered in an elegant arrangement. Ideal as a gift when you want to emphasize pure feelings and refined taste 💫 🎁 Why …",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:31:33.075Z"
+        "fetched_at": "2026-11-28T12:31:33.075Z",
+        "derived": [
+          "flowers",
+          "colours",
+          "arrangement"
+        ]
       }
     },
     {
@@ -3355,11 +4473,20 @@
       "images": [
         "https://flowerstore.ge/assets/img/products/690faa298380ae5f767b35f5-0.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "flowers": "lily",
+        "colours": "white, pink",
+        "arrangement": "bouquet"
+      },
       "description": "Luxurious pink and white lilies — a symbol of purity, sophistication, and lightness. Perfect choice when you want to say \"you are special\" 💫 🎁 Why order i…",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:35:20.603Z"
+        "fetched_at": "2026-11-28T12:35:20.603Z",
+        "derived": [
+          "flowers",
+          "colours",
+          "arrangement"
+        ]
       }
     },
     {
@@ -3381,11 +4508,18 @@
       "images": [
         "https://flowerstore.ge/assets/img/products/690fa884e774dc8025860881-0.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "arrangement": "bouquet",
+        "includes": "chocolate"
+      },
       "description": "🎁 Why order in advance? ✔ Limited edition – the most beautiful bouquets sell out first! ✔ Freshness guarantee for flowers and natural chocolate ✔ Convenien…",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:35:21.650Z"
+        "fetched_at": "2026-11-28T12:35:21.650Z",
+        "derived": [
+          "arrangement",
+          "includes"
+        ]
       }
     },
     {
@@ -3407,11 +4541,20 @@
       "images": [
         "https://flowerstore.ge/assets/img/products/690fa256dd91612e9ca3279f-0.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "flowers": "rose, hydrangea",
+        "arrangement": "bouquet",
+        "occasion": "love"
+      },
       "description": "✨ Elegance in every petal ✨ A delicate bouquet of roses and exquisite hydrangea is the perfect choice for those who value style and sophistication. 🎁 Why …",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:35:22.609Z"
+        "fetched_at": "2026-11-28T12:35:22.609Z",
+        "derived": [
+          "flowers",
+          "arrangement",
+          "occasion"
+        ]
       }
     },
     {
@@ -3433,11 +4576,22 @@
       "images": [
         "https://flowerstore.ge/assets/img/products/67a5ef57d63c69595c5333fe-0.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "flowers": "rose, spray rose",
+        "includes": "chocolate, strawberries",
+        "occasion": "love",
+        "stems": "51"
+      },
       "description": "🌹✨ The perfect expression of love and tenderness! 51 spray roses symbolize boundless affection and deep feelings, while 12 fresh strawberries covered in ex…",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:35:23.657Z"
+        "fetched_at": "2026-11-28T12:35:23.657Z",
+        "derived": [
+          "flowers",
+          "includes",
+          "occasion",
+          "stems"
+        ]
       }
     },
     {
@@ -3459,11 +4613,22 @@
       "images": [
         "https://flowerstore.ge/assets/img/products/67a5ee8d841fb3ef1fb07048-0.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "flowers": "rose, spray rose",
+        "includes": "chocolate, strawberries",
+        "occasion": "love",
+        "stems": "9"
+      },
       "description": "🌸✨ A unique combination of tenderness and sweetness! 9 Bombastic spray roses with soft petals and a delicate aroma create a romantic atmosphere, while 12 j…",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:35:24.604Z"
+        "fetched_at": "2026-11-28T12:35:24.604Z",
+        "derived": [
+          "flowers",
+          "includes",
+          "occasion",
+          "stems"
+        ]
       }
     },
     {
@@ -3485,11 +4650,22 @@
       "images": [
         "https://flowerstore.ge/assets/img/products/67a5ed01c83b75c2271dad2f-0.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "flowers": "rose",
+        "includes": "chocolate, strawberries",
+        "occasion": "love",
+        "stems": "25"
+      },
       "description": "🌹🍓 Give luxury and sweetness in one set! 25 large single roses will emphasize your love and care, while 12 juicy chocolate-covered strawberries will add a …",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:35:25.603Z"
+        "fetched_at": "2026-11-28T12:35:25.603Z",
+        "derived": [
+          "flowers",
+          "includes",
+          "occasion",
+          "stems"
+        ]
       }
     },
     {
@@ -3511,11 +4687,22 @@
       "images": [
         "https://flowerstore.ge/assets/img/products/67a5ea65841fb3ef1fae70cf-0.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "flowers": "rose, spray rose",
+        "includes": "chocolate, strawberries",
+        "occasion": "love",
+        "stems": "9"
+      },
       "description": "Give tenderness and sweetness in one set! 🌹🍓 9 fresh spray roses in elegant packaging symbolize love and care, while 12 strawberries covered in delicate ch…",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:35:26.609Z"
+        "fetched_at": "2026-11-28T12:35:26.609Z",
+        "derived": [
+          "flowers",
+          "includes",
+          "occasion",
+          "stems"
+        ]
       }
     },
     {
@@ -3537,11 +4724,22 @@
       "images": [
         "https://flowerstore.ge/assets/img/products/67a5e9f7a8ab3ae6303e9ad0-0.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "flowers": "rose, spray rose",
+        "includes": "chocolate, strawberries",
+        "occasion": "love",
+        "stems": "9"
+      },
       "description": "Give unforgettable emotions with this elegant set! 🌹🍓 The composition includes 9 fresh spray roses, symbolizing tenderness and love, as well as 8 juicy str…",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:35:27.608Z"
+        "fetched_at": "2026-11-28T12:35:27.608Z",
+        "derived": [
+          "flowers",
+          "includes",
+          "occasion",
+          "stems"
+        ]
       }
     },
     {
@@ -3563,11 +4761,20 @@
       "images": [
         "https://flowerstore.ge/assets/img/products/67a3bd76c83b75c2274cfc5b-0.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "flowers": "rose, spray rose",
+        "includes": "chocolate, strawberries",
+        "stems": "25"
+      },
       "description": "Give unforgettable emotions with this exclusive set! The kit includes 25 fresh spray roses and 12 juicy strawberries covered in tender chocolate, creating …",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:35:28.607Z"
+        "fetched_at": "2026-11-28T12:35:28.607Z",
+        "derived": [
+          "flowers",
+          "includes",
+          "stems"
+        ]
       }
     },
     {
@@ -3589,11 +4796,20 @@
       "images": [
         "https://flowerstore.ge/assets/img/products/67a3bd05a8ab3ae6306f577d-0.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "flowers": "rose, spray rose",
+        "includes": "chocolate, strawberries",
+        "stems": "15"
+      },
       "description": "Give unforgettable emotions with this original set! The kit includes 15 fresh spray roses, ideally combined with 8 juicy strawberries covered in delicate c…",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:35:29.609Z"
+        "fetched_at": "2026-11-28T12:35:29.609Z",
+        "derived": [
+          "flowers",
+          "includes",
+          "stems"
+        ]
       }
     },
     {
@@ -3615,11 +4831,20 @@
       "images": [
         "https://flowerstore.ge/assets/img/products/67a3bb3138046c2f404c2390-0.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "flowers": "rose, spray rose",
+        "includes": "chocolate, strawberries",
+        "stems": "15"
+      },
       "description": "Give unforgettable emotions with our exclusive set! This exquisite kit combines 15 fresh spray roses and 15 juicy strawberries covered in delicate chocolat…",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:35:30.610Z"
+        "fetched_at": "2026-11-28T12:35:30.610Z",
+        "derived": [
+          "flowers",
+          "includes",
+          "stems"
+        ]
       }
     },
     {
@@ -3641,11 +4866,20 @@
       "images": [
         "https://flowerstore.ge/assets/img/products/67a3bae5e7377ae868144d5d-0.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "flowers": "rose, spray rose",
+        "includes": "chocolate, strawberries",
+        "stems": "15"
+      },
       "description": "Gift magic and sophistication with our exclusive set! This refined kit combines 15 fresh spray roses and 12 juicy strawberries coated in delicate chocolate…",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:35:31.611Z"
+        "fetched_at": "2026-11-28T12:35:31.611Z",
+        "derived": [
+          "flowers",
+          "includes",
+          "stems"
+        ]
       }
     },
     {
@@ -3667,11 +4901,20 @@
       "images": [
         "https://flowerstore.ge/assets/img/products/67a3ba4ce7377ae868141a31-0.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "flowers": "rose, spray rose",
+        "includes": "chocolate, strawberries",
+        "stems": "15"
+      },
       "description": "Gift unforgettable emotions with our exclusive set! This refined kit combines 15 fresh spray roses and 8 juicy strawberries covered in exquisite chocolate.…",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:35:32.660Z"
+        "fetched_at": "2026-11-28T12:35:32.660Z",
+        "derived": [
+          "flowers",
+          "includes",
+          "stems"
+        ]
       }
     },
     {
@@ -3693,11 +4936,20 @@
       "images": [
         "https://flowerstore.ge/assets/img/products/67a3b83af3484f45d93506e1-0.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "flowers": "rose, spray rose",
+        "includes": "chocolate, strawberries",
+        "stems": "9"
+      },
       "description": "Delight your loved ones with this exquisite set! The kit includes 9 fresh spray roses and 8 mouth-watering strawberries covered in delicate chocolate – an …",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:35:33.618Z"
+        "fetched_at": "2026-11-28T12:35:33.618Z",
+        "derived": [
+          "flowers",
+          "includes",
+          "stems"
+        ]
       }
     },
     {
@@ -3719,11 +4971,22 @@
       "images": [
         "https://flowerstore.ge/assets/img/products/67a3b7dacbe40b928a1fc40c-0.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "flowers": "rose, spray rose",
+        "arrangement": "bouquet",
+        "includes": "chocolate, strawberries",
+        "stems": "19"
+      },
       "description": "Give magic and sophistication with our exclusive set! This luxurious kit combines a bouquet of 19 fresh spray roses and 25 appetizing strawberries covered …",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:35:34.667Z"
+        "fetched_at": "2026-11-28T12:35:34.667Z",
+        "derived": [
+          "flowers",
+          "arrangement",
+          "includes",
+          "stems"
+        ]
       }
     },
     {
@@ -3745,11 +5008,22 @@
       "images": [
         "https://flowerstore.ge/assets/img/products/67a3b74d841fb3ef1fdd33e9-0.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "flowers": "rose, spray rose",
+        "arrangement": "bouquet",
+        "includes": "chocolate, strawberries",
+        "stems": "21"
+      },
       "description": "Give emotions that will be remembered! This luxurious set combines a bouquet of 21 tender spray roses and 12 fresh strawberries covered in exquisite chocol…",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:35:35.616Z"
+        "fetched_at": "2026-11-28T12:35:35.616Z",
+        "derived": [
+          "flowers",
+          "arrangement",
+          "includes",
+          "stems"
+        ]
       }
     },
     {
@@ -3771,11 +5045,24 @@
       "images": [
         "https://flowerstore.ge/assets/img/products/67a3b65401bab6c6995d0e0c-0.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "flowers": "rose, spray rose",
+        "arrangement": "bouquet",
+        "includes": "chocolate, strawberries",
+        "occasion": "love",
+        "stems": "21"
+      },
       "description": "Enjoy the perfect combination of beauty and taste with our exclusive combo set! A bouquet of 21 spray roses, gathered with love, harmoniously complemented …",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:35:36.616Z"
+        "fetched_at": "2026-11-28T12:35:36.616Z",
+        "derived": [
+          "flowers",
+          "arrangement",
+          "includes",
+          "occasion",
+          "stems"
+        ]
       }
     },
     {
@@ -3797,11 +5084,20 @@
       "images": [
         "https://flowerstore.ge/assets/img/products/678ffe04aba24664bcca51a2-0.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "flowers": "rose, spray rose",
+        "arrangement": "bouquet",
+        "stems": "25"
+      },
       "description": "Immerse yourself in an atmosphere of refined romance with this exquisite bouquet of 25 spray roses. Each rose is a symbol of tenderness and beauty, gathere…",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:35:37.617Z"
+        "fetched_at": "2026-11-28T12:35:37.617Z",
+        "derived": [
+          "flowers",
+          "arrangement",
+          "stems"
+        ]
       }
     },
     {
@@ -3827,7 +5123,8 @@
       "description": "Discover a versatile set created for those who appreciate original and unusual gifts! Our Mix Set is a carefully selected combination of the best items fro…",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:35:38.623Z"
+        "fetched_at": "2026-11-28T12:35:38.623Z",
+        "derived": []
       }
     },
     {
@@ -3849,11 +5146,16 @@
       "images": [
         "https://flowerstore.ge/assets/img/products/678ffaa6e0b803b33f4e491c-0.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "includes": "chocolate"
+      },
       "description": "Immerse yourself in a world of flavor and indulgence with our chocolate-covered bananas – the perfect combination of fresh, ripe bananas and smooth chocola…",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:35:39.624Z"
+        "fetched_at": "2026-11-28T12:35:39.624Z",
+        "derived": [
+          "includes"
+        ]
       }
     },
     {
@@ -3875,11 +5177,16 @@
       "images": [
         "https://flowerstore.ge/assets/img/products/675367518409860025a75505-0.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "includes": "chocolate"
+      },
       "description": "Bring joy and sweet moments with our exclusive chocolate bar. This exquisite dessert, adorned with elegant golden dust and tied with a shiny silver ribbon,…",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T11:22:46.393Z"
+        "fetched_at": "2026-11-28T11:22:46.393Z",
+        "derived": [
+          "includes"
+        ]
       }
     },
     {
@@ -3901,11 +5208,22 @@
       "images": [
         "https://flowerstore.ge/assets/img/products/672cba6dcac1670026494c78-0.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "colours": "pink",
+        "arrangement": "basket",
+        "includes": "strawberries",
+        "occasion": "birthday, anniversary"
+      },
       "description": "This charming basket is an ideal gift for any occasion, whether it is a birthday, anniversary, or simply a desire to delight a loved one. Delicate pink spr…",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:35:40.623Z"
+        "fetched_at": "2026-11-28T12:35:40.623Z",
+        "derived": [
+          "colours",
+          "arrangement",
+          "includes",
+          "occasion"
+        ]
       }
     },
     {
@@ -3927,11 +5245,16 @@
       "images": [
         "https://flowerstore.ge/assets/img/products/6691082f66fa96003433cdbe-0.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "includes": "chocolate, strawberries"
+      },
       "description": "Delivery of flowers and chocolate-covered strawberries in Batumi and Tbilisi! We work 24/7! To place an order, apply on the website https://flowerstore.ge …",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:35:41.624Z"
+        "fetched_at": "2026-11-28T12:35:41.624Z",
+        "derived": [
+          "includes"
+        ]
       }
     },
     {
@@ -3953,11 +5276,16 @@
       "images": [
         "https://flowerstore.ge/assets/img/products/6691077566fa960034337d1b-0.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "includes": "chocolate, strawberries"
+      },
       "description": "Delivery of flowers and chocolate-covered strawberries in Batumi! We work 24/7! To place an order, submit a request on website https://flowerstore.ge or wr…",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:35:42.627Z"
+        "fetched_at": "2026-11-28T12:35:42.627Z",
+        "derived": [
+          "includes"
+        ]
       }
     },
     {
@@ -3979,11 +5307,18 @@
       "images": [
         "https://flowerstore.ge/assets/img/products/669106bafc8016002d833502-0.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "arrangement": "box",
+        "includes": "chocolate, strawberries"
+      },
       "description": "Flower and chocolate-covered strawberry delivery in Batumi! We work 24/7! To place an order, submit a request on the website or write to WhatsApp",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:35:43.671Z"
+        "fetched_at": "2026-11-28T12:35:43.671Z",
+        "derived": [
+          "arrangement",
+          "includes"
+        ]
       }
     },
     {
@@ -4005,11 +5340,16 @@
       "images": [
         "https://flowerstore.ge/assets/img/products/66910641fc8016002d830844-0.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "includes": "chocolate, strawberries"
+      },
       "description": "Strawberry, raspberry, kiwi, blueberry, cherry in chocolate in Batumi, 24/7 flower delivery!",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:35:44.629Z"
+        "fetched_at": "2026-11-28T12:35:44.629Z",
+        "derived": [
+          "includes"
+        ]
       }
     },
     {
@@ -4031,11 +5371,16 @@
       "images": [
         "https://flowerstore.ge/assets/img/products/669104d7ee5e51002681621b-0.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "includes": "chocolate, strawberries"
+      },
       "description": "Strawberries, blueberries, bananas in chocolate in Batumi, flowers in Batumi 24/7 https://flowerstore.ge",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:35:45.682Z"
+        "fetched_at": "2026-11-28T12:35:45.682Z",
+        "derived": [
+          "includes"
+        ]
       }
     },
     {
@@ -4057,11 +5402,18 @@
       "images": [
         "https://flowerstore.ge/assets/img/products/669102e0d542cc0011c8398d-0.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "arrangement": "basket",
+        "includes": "chocolate, strawberries"
+      },
       "description": "Flower basket with chocolate-covered strawberries in Batumi! Same-day preparation! 24/7 city delivery! Flowers in Batumi! To order, fill out the form on th…",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:35:46.633Z"
+        "fetched_at": "2026-11-28T12:35:46.633Z",
+        "derived": [
+          "arrangement",
+          "includes"
+        ]
       }
     },
     {
@@ -4083,11 +5435,20 @@
       "images": [
         "https://flowerstore.ge/assets/img/products/6637c4540a05c100119acf4c-0.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "flowers": "rose, spray rose",
+        "arrangement": "bouquet",
+        "stems": "101"
+      },
       "description": "Introducing a luxurious bouquet made of delicate spray roses in various shades. This lush bouquet strikes with its volume and color palette, harmoniously c…",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:31:34.020Z"
+        "fetched_at": "2026-11-28T12:31:34.020Z",
+        "derived": [
+          "flowers",
+          "arrangement",
+          "stems"
+        ]
       }
     },
     {
@@ -4109,11 +5470,22 @@
       "images": [
         "https://flowerstore.ge/assets/img/products/66195fb881a6d3002611c311-0.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "flowers": "rose, spray rose",
+        "colours": "pink",
+        "arrangement": "bouquet",
+        "includes": "chocolate, strawberries"
+      },
       "description": "Give unforgettable emotions with this charming combo set! A delicate bouquet of lush pink spray roses, like a cloud, symbolizes tenderness and sincerity of…",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:35:47.636Z"
+        "fetched_at": "2026-11-28T12:35:47.636Z",
+        "derived": [
+          "flowers",
+          "colours",
+          "arrangement",
+          "includes"
+        ]
       }
     },
     {
@@ -4135,11 +5507,22 @@
       "images": [
         "https://flowerstore.ge/assets/img/products/65e6168cb1682e00260ba0ab-0.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "flowers": "rose",
+        "colours": "red",
+        "arrangement": "bouquet",
+        "stems": "51"
+      },
       "description": "This magnificent bouquet of bright red roses is the embodiment of passion and deep feelings. Each rose is carefully selected to create a lush and impressiv…",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:35:48.638Z"
+        "fetched_at": "2026-11-28T12:35:48.638Z",
+        "derived": [
+          "flowers",
+          "colours",
+          "arrangement",
+          "stems"
+        ]
       }
     },
     {
@@ -4161,11 +5544,22 @@
       "images": [
         "https://flowerstore.ge/assets/img/products/65e61635b6d0c3002d77fa26-0.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "flowers": "rose",
+        "colours": "red",
+        "arrangement": "bouquet",
+        "stems": "51"
+      },
       "description": "This magnificent bouquet of 51 red roses is the perfect way to express deep feelings and passion. Each rose is carefully selected to create a lush and impr…",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:35:49.636Z"
+        "fetched_at": "2026-11-28T12:35:49.636Z",
+        "derived": [
+          "flowers",
+          "colours",
+          "arrangement",
+          "stems"
+        ]
       }
     },
     {
@@ -4187,11 +5581,22 @@
       "images": [
         "https://flowerstore.ge/assets/img/products/65e6141593305d0011336b08-0.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "flowers": "rose",
+        "colours": "red, white",
+        "arrangement": "bouquet",
+        "stems": "101"
+      },
       "description": "Presenting a luxurious bouquet of numerous red roses with a single standout white rose in the center. This composition symbolizes passion and purity, makin…",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:35:50.637Z"
+        "fetched_at": "2026-11-28T12:35:50.637Z",
+        "derived": [
+          "flowers",
+          "colours",
+          "arrangement",
+          "stems"
+        ]
       }
     },
     {
@@ -4213,11 +5618,20 @@
       "images": [
         "https://flowerstore.ge/assets/img/products/65e61347ea6de7001f5080d8-0.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "flowers": "rose, spray rose",
+        "colours": "pink, cream",
+        "arrangement": "bouquet"
+      },
       "description": "This charming bouquet of spray roses in gentle pastel tones is an ideal gift for any occasion. The combination of cream and light pink shades creates an at…",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:35:51.640Z"
+        "fetched_at": "2026-11-28T12:35:51.640Z",
+        "derived": [
+          "flowers",
+          "colours",
+          "arrangement"
+        ]
       }
     },
     {
@@ -4239,11 +5653,22 @@
       "images": [
         "https://flowerstore.ge/assets/img/products/65e612d293305d0011330268-0.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "flowers": "rose, spray rose",
+        "colours": "white, pink",
+        "arrangement": "bouquet",
+        "stems": "17"
+      },
       "description": "This charming bouquet is made of many delicate pink and snow-white spray roses, creating a voluminous and airy composition. The small but numerous buds of …",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:35:52.642Z"
+        "fetched_at": "2026-11-28T12:35:52.642Z",
+        "derived": [
+          "flowers",
+          "colours",
+          "arrangement",
+          "stems"
+        ]
       }
     },
     {
@@ -4265,11 +5690,24 @@
       "images": [
         "https://flowerstore.ge/assets/img/products/65c29a036f285c0011967bf6-261117214656-0.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "flowers": "rose, spray rose",
+        "colours": "pink",
+        "arrangement": "bouquet",
+        "includes": "chocolate, strawberries",
+        "stems": "7"
+      },
       "description": "Give unforgettable emotions with this charming combo set, perfect for any occasion. A delicate bouquet of lush pastel spray roses, wrapped in stylish pink …",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:35:53.643Z"
+        "fetched_at": "2026-11-28T12:35:53.643Z",
+        "derived": [
+          "flowers",
+          "colours",
+          "arrangement",
+          "includes",
+          "stems"
+        ]
       }
     },
     {
@@ -4291,11 +5729,16 @@
       "images": [
         "https://flowerstore.ge/assets/img/products/65c125c2cf46ef002d8c8332-0.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "includes": "chocolate, strawberries"
+      },
       "description": "30 strawberry masterpieces wrapped in Belgian chocolate magic. Tenderness in every berry, pleasure in every bite.",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:35:54.681Z"
+        "fetched_at": "2026-11-28T12:35:54.681Z",
+        "derived": [
+          "includes"
+        ]
       }
     },
     {
@@ -4317,11 +5760,22 @@
       "images": [
         "https://flowerstore.ge/assets/img/products/65c1124aabb4db00261a3516-0.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "flowers": "rose",
+        "colours": "red",
+        "arrangement": "bouquet",
+        "stems": "101"
+      },
       "description": "Presenting a majestic bouquet of 101 red roses, the ultimate embodiment of passion and deep emotion. Crafted from the freshest classic roses with dense bud…",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:35:55.730Z"
+        "fetched_at": "2026-11-28T12:35:55.730Z",
+        "derived": [
+          "flowers",
+          "colours",
+          "arrangement",
+          "stems"
+        ]
       }
     },
     {
@@ -4343,11 +5797,22 @@
       "images": [
         "https://flowerstore.ge/assets/img/products/65c111436f285c0011262cf8-0.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "flowers": "rose",
+        "colours": "red",
+        "arrangement": "bouquet",
+        "stems": "51"
+      },
       "description": "This magnificent bouquet of 51 red roses is the ultimate way to express deep feelings and passion. Classic red roses with velvety petals and rich color cre…",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:35:56.686Z"
+        "fetched_at": "2026-11-28T12:35:56.686Z",
+        "derived": [
+          "flowers",
+          "colours",
+          "arrangement",
+          "stems"
+        ]
       }
     },
     {
@@ -4369,11 +5834,16 @@
       "images": [
         "https://flowerstore.ge/assets/img/products/65b7f98e91edd50026b0d83e-0.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "includes": "chocolate, strawberries"
+      },
       "description": "25 perfect strawberry delights coated in Belgian chocolate. Magic in every bite, luxury in every berry. Discover a taste paradise!",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:35:57.647Z"
+        "fetched_at": "2026-11-28T12:35:57.647Z",
+        "derived": [
+          "includes"
+        ]
       }
     },
     {
@@ -4395,11 +5865,18 @@
       "images": [
         "https://flowerstore.ge/assets/img/products/65b7f9566c3343002ddc9537-0.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "arrangement": "box",
+        "includes": "chocolate, strawberries"
+      },
       "description": "15 wonderful strawberry bites coated in Belgian chocolate magic. A sweet treat that will melt any heart!",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:35:58.646Z"
+        "fetched_at": "2026-11-28T12:35:58.646Z",
+        "derived": [
+          "arrangement",
+          "includes"
+        ]
       }
     },
     {
@@ -4421,11 +5898,16 @@
       "images": [
         "https://flowerstore.ge/assets/img/products/65b7f9423e4d470011ff3ada-0.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "includes": "chocolate, strawberries"
+      },
       "description": "12 exceptional strawberries coated in delicate Belgian chocolate. Every bite is a little magical celebration!",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:35:59.647Z"
+        "fetched_at": "2026-11-28T12:35:59.647Z",
+        "derived": [
+          "includes"
+        ]
       }
     },
     {
@@ -4447,11 +5929,16 @@
       "images": [
         "https://flowerstore.ge/assets/img/products/65b7f90391edd50026b0ade3-0.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "includes": "chocolate, strawberries"
+      },
       "description": "8 strawberry delights embraced by Belgian chocolate. Luxury in every berry, magic in every bite.",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:36:00.649Z"
+        "fetched_at": "2026-11-28T12:36:00.649Z",
+        "derived": [
+          "includes"
+        ]
       }
     },
     {
@@ -4473,11 +5960,18 @@
       "images": [
         "https://flowerstore.ge/assets/img/products/4450b10b665511ceeced1664-261124215955-0.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "flowers": "chrysanthemum",
+        "arrangement": "bouquet"
+      },
       "description": "Britney Bouquet Single-head chrysanthemum 21 Packaging 5 Ribbon 3",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:36:01.663Z"
+        "fetched_at": "2026-11-28T12:36:01.663Z",
+        "derived": [
+          "flowers",
+          "arrangement"
+        ]
       }
     },
     {
@@ -4503,7 +5997,8 @@
       "description": "Корзина со сладостями и чайной парой - 90 gel",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:36:02.650Z"
+        "fetched_at": "2026-11-28T12:36:02.650Z",
+        "derived": []
       }
     },
     {
@@ -4529,7 +6024,8 @@
       "description": "Корзина с плюшевым мишкой и сладостями - 150 gel",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:36:03.649Z"
+        "fetched_at": "2026-11-28T12:36:03.649Z",
+        "derived": []
       }
     },
     {
@@ -4555,7 +6051,8 @@
       "description": "130л Букет из Раффаэлло Раффаэлло 40шт Оформление 1 шт",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:36:04.651Z"
+        "fetched_at": "2026-11-28T12:36:04.651Z",
+        "derived": []
       }
     },
     {
@@ -4581,7 +6078,8 @@
       "description": "70л Корзина Голубая Набор конфет Корзина 1 шт",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:36:05.695Z"
+        "fetched_at": "2026-11-28T12:36:05.695Z",
+        "derived": []
       }
     },
     {
@@ -4607,7 +6105,8 @@
       "description": "Шоколад ручной работы 25 лари",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:36:06.752Z"
+        "fetched_at": "2026-11-28T12:36:06.752Z",
+        "derived": []
       }
     },
     {
@@ -4633,7 +6132,8 @@
       "description": "Шоколад ручной работы 25 лари",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:36:07.696Z"
+        "fetched_at": "2026-11-28T12:36:07.696Z",
+        "derived": []
       }
     },
     {
@@ -4659,7 +6159,8 @@
       "description": "Финики в шоколаде 55 лари",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:36:08.656Z"
+        "fetched_at": "2026-11-28T12:36:08.656Z",
+        "derived": []
       }
     },
     {
@@ -4681,11 +6182,16 @@
       "images": [
         "https://flowerstore.ge/assets/img/showcase/batumi-22745.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "includes": "chocolate"
+      },
       "description": "Букет Raffaello - 120 gel",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:36:09.658Z"
+        "fetched_at": "2026-11-28T12:36:09.658Z",
+        "derived": [
+          "includes"
+        ]
       }
     },
     {
@@ -4711,7 +6217,8 @@
       "description": "Корзина Зелёная 80 лари Корзина 1 шт Набор конфет",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:36:10.656Z"
+        "fetched_at": "2026-11-28T12:36:10.656Z",
+        "derived": []
       }
     },
     {
@@ -4737,7 +6244,8 @@
       "description": "Шоколад ручной работы - 25 gel",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:36:11.658Z"
+        "fetched_at": "2026-11-28T12:36:11.658Z",
+        "derived": []
       }
     },
     {
@@ -4763,7 +6271,8 @@
       "description": "Конфеты ручной работы - 30 gel",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:36:12.659Z"
+        "fetched_at": "2026-11-28T12:36:12.659Z",
+        "derived": []
       }
     },
     {
@@ -4789,7 +6298,8 @@
       "description": "Шоколад ручной работы 25 лари",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:36:13.660Z"
+        "fetched_at": "2026-11-28T12:36:13.660Z",
+        "derived": []
       }
     },
     {
@@ -4815,7 +6325,8 @@
       "description": "Букет Солнечный день 130 лари Подсолнух - 2 Альстромерия - 3 Сантини - 2 Диантус - 4 Матиола - 2 Пампас - 1 Эвкалипт - 2 Оформление - 1 Лента - 2",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:31:35.068Z"
+        "fetched_at": "2026-11-28T12:31:35.068Z",
+        "derived": []
       }
     },
     {
@@ -4841,7 +6352,8 @@
       "description": "Корзинка Киндер 110 лари",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:36:14.659Z"
+        "fetched_at": "2026-11-28T12:36:14.659Z",
+        "derived": []
       }
     },
     {
@@ -4867,7 +6379,8 @@
       "description": "Сладкое сердце - 110 gel",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:36:15.669Z"
+        "fetched_at": "2026-11-28T12:36:15.669Z",
+        "derived": []
       }
     },
     {
@@ -4893,7 +6406,8 @@
       "description": "Подарочный набор из плюшевого мишки и сладостей 215 лари",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:36:16.703Z"
+        "fetched_at": "2026-11-28T12:36:16.703Z",
+        "derived": []
       }
     },
     {
@@ -4919,7 +6433,8 @@
       "description": "Набор конфет ручной работы 55 лари",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:36:17.751Z"
+        "fetched_at": "2026-11-28T12:36:17.751Z",
+        "derived": []
       }
     },
     {
@@ -4945,7 +6460,8 @@
       "description": "Набор конфет ручной работы 35 лари",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:36:18.708Z"
+        "fetched_at": "2026-11-28T12:36:18.708Z",
+        "derived": []
       }
     },
     {
@@ -4971,7 +6487,8 @@
       "description": "Конфеты ручной работы - 30 gel",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:28:23.473Z"
+        "fetched_at": "2026-11-28T12:28:23.473Z",
+        "derived": []
       }
     },
     {
@@ -4997,7 +6514,8 @@
       "description": "Композиция Фрея 240 gel Эустома 1шт Маттиола 3шт Хризантема кустовая 2шт Диантус 5шт Гербера 2шт Гортензия 1шт Роза одноголовая 3шт Альстромерия 2шт Лента 2шт",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:36:19.665Z"
+        "fetched_at": "2026-11-28T12:36:19.665Z",
+        "derived": []
       }
     },
     {
@@ -5023,7 +6541,8 @@
       "description": "Плитка молочного и белого шоколада с посыпками 25 лари",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:36:20.665Z"
+        "fetched_at": "2026-11-28T12:36:20.665Z",
+        "derived": []
       }
     },
     {
@@ -5049,7 +6568,8 @@
       "description": "Плитка шоколада с сердечками 25 лари",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:36:21.664Z"
+        "fetched_at": "2026-11-28T12:36:21.664Z",
+        "derived": []
       }
     },
     {
@@ -5075,7 +6595,8 @@
       "description": "Плитка белого бельгийского шоколада с малиной 25 лари",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:36:22.666Z"
+        "fetched_at": "2026-11-28T12:36:22.666Z",
+        "derived": []
       }
     },
     {
@@ -5101,7 +6622,8 @@
       "description": "Плитка молочного бельгийского шоколада с миндалем 25 лари",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:36:23.667Z"
+        "fetched_at": "2026-11-28T12:36:23.667Z",
+        "derived": []
       }
     },
     {
@@ -5127,7 +6649,8 @@
       "description": "Набор конфет из молочного и белого бельгийского шоколада 55 лари",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:36:24.667Z"
+        "fetched_at": "2026-11-28T12:36:24.667Z",
+        "derived": []
       }
     },
     {
@@ -5153,7 +6676,8 @@
       "description": "Конфеты ручной работы - 60 gel",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:36:25.669Z"
+        "fetched_at": "2026-11-28T12:36:25.669Z",
+        "derived": []
       }
     },
     {
@@ -5179,7 +6703,8 @@
       "description": "Шоколад и конфеты ручной работы - 60 gel",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:36:26.669Z"
+        "fetched_at": "2026-11-28T12:36:26.669Z",
+        "derived": []
       }
     },
     {
@@ -5205,7 +6730,8 @@
       "description": "Конфеты ручной работы - 60 gel",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:36:27.711Z"
+        "fetched_at": "2026-11-28T12:36:27.711Z",
+        "derived": []
       }
     },
     {
@@ -5231,7 +6757,8 @@
       "description": "Конфеты и шоколад ручной работы - 60 gel",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:36:28.676Z"
+        "fetched_at": "2026-11-28T12:36:28.676Z",
+        "derived": []
       }
     },
     {
@@ -5257,7 +6784,8 @@
       "description": "Шоколад ручной работы - 25 gel",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:36:29.719Z"
+        "fetched_at": "2026-11-28T12:36:29.719Z",
+        "derived": []
       }
     },
     {
@@ -5283,7 +6811,8 @@
       "description": "Шоколад ручной работы - 25 gel",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:36:30.670Z"
+        "fetched_at": "2026-11-28T12:36:30.670Z",
+        "derived": []
       }
     },
     {
@@ -5309,7 +6838,8 @@
       "description": "Конфеты ручной работы - 30 gel",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:36:31.672Z"
+        "fetched_at": "2026-11-28T12:36:31.672Z",
+        "derived": []
       }
     },
     {
@@ -5335,7 +6865,8 @@
       "description": "250л Букет Алый Ноябрь Гортензия 1шт Кустовая роза 10 шт Бигуди 3шт Сантини 3 шт Диантус 5 шт Оформление 1 шт",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:36:32.671Z"
+        "fetched_at": "2026-11-28T12:36:32.671Z",
+        "derived": []
       }
     },
     {
@@ -5361,7 +6892,8 @@
       "description": "Композиция ,,там где ты,, 115 лари Сумочка 1шт Оазис 0,5 шт Альстромерия 4шт Кустовая роза 3шт Хризантема кустовая 1шт Маттиола 2шт Роза одноголовая Армения 5шт",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:36:33.672Z"
+        "fetched_at": "2026-11-28T12:36:33.672Z",
+        "derived": []
       }
     },
     {
@@ -5387,7 +6919,8 @@
       "description": "Корзина с плюшевым мишкой и kinder - 100 gel",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:36:34.675Z"
+        "fetched_at": "2026-11-28T12:36:34.675Z",
+        "derived": []
       }
     },
     {
@@ -5413,7 +6946,8 @@
       "description": "Композиция kinder - 120 gel",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:36:35.672Z"
+        "fetched_at": "2026-11-28T12:36:35.672Z",
+        "derived": []
       }
     },
     {
@@ -5435,11 +6969,16 @@
       "images": [
         "https://flowerstore.ge/assets/img/showcase/batumi-23219.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "includes": "chocolate"
+      },
       "description": "Сердце с kinder и Raffaello - 85 gel",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:36:36.674Z"
+        "fetched_at": "2026-11-28T12:36:36.674Z",
+        "derived": [
+          "includes"
+        ]
       }
     },
     {
@@ -5465,7 +7004,8 @@
       "description": "Композиция Kinder - 120 gel",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:36:37.672Z"
+        "fetched_at": "2026-11-28T12:36:37.672Z",
+        "derived": []
       }
     },
     {
@@ -5491,7 +7031,8 @@
       "description": "Сладкая корзина с чайной парой - 80 gel",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:36:38.719Z"
+        "fetched_at": "2026-11-28T12:36:38.719Z",
+        "derived": []
       }
     },
     {
@@ -5517,7 +7058,8 @@
       "description": "Корзина со сладостями и плюшевым мишкой - 125 gel",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:36:39.678Z"
+        "fetched_at": "2026-11-28T12:36:39.678Z",
+        "derived": []
       }
     },
     {
@@ -5543,7 +7085,8 @@
       "description": "Большая подарочная корзина с плюшевым мишкой, сладостями и чайной парой - 230 gel",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:36:40.728Z"
+        "fetched_at": "2026-11-28T12:36:40.728Z",
+        "derived": []
       }
     },
     {
@@ -5565,11 +7108,16 @@
       "images": [
         "https://flowerstore.ge/assets/img/showcase/batumi-23307.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "includes": "chocolate"
+      },
       "description": "Букет Raffaello - 120 gel",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:31:36.117Z"
+        "fetched_at": "2026-11-28T12:31:36.117Z",
+        "derived": [
+          "includes"
+        ]
       }
     },
     {
@@ -5595,7 +7143,8 @@
       "description": "Сумочка Флоренция 120 gel Альстромерия 4 Роза кустовая 6 Сумочка 1 Оазис 1 Лента 3",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:36:41.679Z"
+        "fetched_at": "2026-11-28T12:36:41.679Z",
+        "derived": []
       }
     },
     {
@@ -5621,7 +7170,8 @@
       "description": "230л Коробка Осенняя Хризантема бигуди 7 шт Кустовая роза 7 шт Пион 1 шт Гортензия 1 шт Одноголовая роза 4 шт Коробка 1 шт Оазис 0.5",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:36:42.679Z"
+        "fetched_at": "2026-11-28T12:36:42.679Z",
+        "derived": []
       }
     },
     {
@@ -5647,7 +7197,8 @@
       "description": "Композиция Айлин 200gel Диантус 6шт Гербера 2шт Маттиола 5шт Хризантема кустовая 2шт Роза кустовая 3шт Роза одноголовая 2шт Альстромерия 3шт Сухоцвет 2шт Лента 2шт",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:36:43.681Z"
+        "fetched_at": "2026-11-28T12:36:43.681Z",
+        "derived": []
       }
     },
     {
@@ -5673,7 +7224,8 @@
       "description": "Букет Молли 145 gel Роза одноголовая 13 Оформление 1 Лента атласная 3",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:36:44.682Z"
+        "fetched_at": "2026-11-28T12:36:44.682Z",
+        "derived": []
       }
     },
     {
@@ -5699,7 +7251,8 @@
       "description": "Композиция Элли 155gel Эустома 3шт Диантус 3шт Роза одноголовая 2шт Роза кустовая 3шт Альстромерия 2шт Хризантема кустовая 2шт Лента 2шт",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:36:45.686Z"
+        "fetched_at": "2026-11-28T12:36:45.686Z",
+        "derived": []
       }
     },
     {
@@ -5725,7 +7278,8 @@
       "description": "Букет Красных роз 230 gel Роза одноголовая 11 Роза кустовая 8 Оформление 1 Лента атласная 2",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:36:46.687Z"
+        "fetched_at": "2026-11-28T12:36:46.687Z",
+        "derived": []
       }
     },
     {
@@ -5751,7 +7305,8 @@
       "description": "Конфеты ручной работы - 55 gel",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:36:47.687Z"
+        "fetched_at": "2026-11-28T12:36:47.687Z",
+        "derived": []
       }
     },
     {
@@ -5777,7 +7332,8 @@
       "description": "Конфеты ручной работы - 45 gel",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:36:48.690Z"
+        "fetched_at": "2026-11-28T12:36:48.690Z",
+        "derived": []
       }
     },
     {
@@ -5803,7 +7359,8 @@
       "description": "Шоколад ручной работы - 25 gel",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:36:49.732Z"
+        "fetched_at": "2026-11-28T12:36:49.732Z",
+        "derived": []
       }
     },
     {
@@ -5829,7 +7386,8 @@
       "description": "Букет Томный вечер 145 лари Хризантема кустовая - 2 Роза кустовая - 2 Хризантема одноголовая - 3 Диантус одноголовый - 4 Маттиола - 2 Хамелациум - 1 Оформление - 1 Лента - 2",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:36:50.690Z"
+        "fetched_at": "2026-11-28T12:36:50.690Z",
+        "derived": []
       }
     },
     {
@@ -5855,7 +7413,8 @@
       "description": "Композиция Брауни 125gel Леукондедрон 2шт Хризантема бигуди 3шт Роза кустовая 2шт Хамелациум 2шт Эустома 1шт Хризантема кустовая 2шт Лента 2шт",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:36:51.738Z"
+        "fetched_at": "2026-11-28T12:36:51.738Z",
+        "derived": []
       }
     },
     {
@@ -5881,7 +7440,8 @@
       "description": "Букет Рианна 190 gel Гортензия 1 Кустовая роза 3 Диантус 5 Хризантема одноголовая 5 Маттиола 2 Оформление 5 Лента 3",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:36:52.691Z"
+        "fetched_at": "2026-11-28T12:36:52.691Z",
+        "derived": []
       }
     },
     {
@@ -5907,7 +7467,8 @@
       "description": "Композиция Бель 120gel Хризантема кустовая 1шт Альстромерия 3шт Эустома 1шт Диантус 3шт Роза кустовая 2шт Лента 2шт",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:36:53.694Z"
+        "fetched_at": "2026-11-28T12:36:53.694Z",
+        "derived": []
       }
     },
     {
@@ -5933,7 +7494,8 @@
       "description": "Букет Эмануэль 185gel Роза одноголовая 3шт Диантус 5шт Маттиола 3шт Роза кустовая 3шт Хризантема кустовая 1шт Хризантема бигуди 3шт Брассика 1шт Лента 2шт",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:36:54.697Z"
+        "fetched_at": "2026-11-28T12:36:54.697Z",
+        "derived": []
       }
     }
   ]

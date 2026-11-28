@@ -22,5 +22,6 @@
       "flowers"
     ]
   },
-  "notes": "WooCommerce (Next.js front) in ka/en/ru; the sitemap lists products under https://lilatflowers.ge (no www). The recipe reads the Georgian pages (/product/), because the /en/ pages show prices in USD only."
+  "notes": "WooCommerce (Next.js front) in ka/en/ru; the sitemap lists products under https://lilatflowers.ge (no www). The recipe reads the Georgian pages (/product/), because the /en/ pages show prices in USD only.",
+  "vocab": "flowers"
 }

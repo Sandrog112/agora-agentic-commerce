@@ -22,5 +22,6 @@
       "flowers"
     ]
   },
-  "notes": "WooCommerce with /en/ copies of every product; the recipe reads English. /tag/ and /size/ pages are not products."
+  "notes": "WooCommerce with /en/ copies of every product; the recipe reads English. /tag/ and /size/ pages are not products.",
+  "vocab": "flowers"
 }

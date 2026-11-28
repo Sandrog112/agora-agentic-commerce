@@ -11,6 +11,7 @@ COPY src/lib ./src/lib
 COPY data/merchants.json ./data/merchants.json
 COPY data/catalog ./data/catalog
 COPY data/profiles.json ./data/profiles.json
+COPY data/vocab ./data/vocab
 ENV PORT=8080 NODE_ENV=production
 EXPOSE 8080
 CMD ["node", "src/shop/http.ts"]

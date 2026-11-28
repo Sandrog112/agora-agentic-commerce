@@ -28,7 +28,8 @@
       "attributes": {},
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:33:20.994Z"
+        "fetched_at": "2026-11-28T12:33:20.994Z",
+        "derived": []
       }
     },
     {
@@ -48,10 +49,15 @@
       "images": [
         "https://camellia.ge/wp-content/uploads/2020/12/G-2-raffaello-e1615903609300.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "includes": "chocolate"
+      },
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:33:24.456Z"
+        "fetched_at": "2026-11-28T12:33:24.456Z",
+        "derived": [
+          "includes"
+        ]
       }
     },
     {
@@ -71,11 +77,16 @@
       "images": [
         "https://camellia.ge/wp-content/uploads/2021/02/baileys.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "colours": "cream"
+      },
       "description": "Beileys Irish Cream 70cl 17%",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:33:27.682Z"
+        "fetched_at": "2026-11-28T12:33:27.682Z",
+        "derived": [
+          "colours"
+        ]
       }
     },
     {
@@ -95,11 +106,16 @@
       "images": [
         "https://camellia.ge/wp-content/uploads/2021/04/319629-Ferrero-Rocher-t24.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "includes": "chocolate"
+      },
       "description": "Ferrero Rocher- Flower shop Camellia",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:33:30.940Z"
+        "fetched_at": "2026-11-28T12:33:30.940Z",
+        "derived": [
+          "includes"
+        ]
       }
     },
     {
@@ -119,11 +135,16 @@
       "images": [
         "https://camellia.ge/wp-content/uploads/2022/01/received_1096352357784624.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "includes": "champagne or wine"
+      },
       "description": "მახასიათებლები მოცულობა: 0.750 ლ ალკოჰოლი: 12 % ბრენდი: MOET &amp; CHANDON ქვეყანა: საფრანგეთი სახეობა: შამპანიური მახასიათებლები მოცულობა: 0.750 ლ ალკოჰოლი: 12 % ბრენდი: MOET &amp; CHANDON ქვეყანა: საფრანგეთი სახეობა: შამპანიური",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:31:29.091Z"
+        "fetched_at": "2026-11-28T12:31:29.091Z",
+        "derived": [
+          "includes"
+        ]
       }
     },
     {
@@ -144,12 +165,18 @@
         "https://camellia.ge/wp-content/uploads/2020/12/T-57-1-e1615907009698.webp"
       ],
       "attributes": {
-        "dimensions": "60 cm"
+        "dimensions": "60 cm",
+        "flowers": "rose",
+        "arrangement": "bouquet"
       },
       "description": "Roses, Sprey roses, Limonium, Decor flowers and leaves Bouquet in two colors",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:32:37.802Z"
+        "fetched_at": "2026-11-28T12:32:37.802Z",
+        "derived": [
+          "flowers",
+          "arrangement"
+        ]
       }
     },
     {
@@ -169,11 +196,16 @@
       "images": [
         "https://camellia.ge/wp-content/uploads/2026/02/R-6-e1779530959418.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "flowers": "rose"
+      },
       "description": "Amount: 25 pcs + Exclusive Branded wrapping",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:33:35.657Z"
+        "fetched_at": "2026-11-28T12:33:35.657Z",
+        "derived": [
+          "flowers"
+        ]
       }
     },
     {
@@ -193,11 +225,22 @@
       "images": [
         "https://camellia.ge/wp-content/uploads/2026/02/R-5-e1779528667853.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "flowers": "rose",
+        "colours": "red, blue",
+        "arrangement": "bouquet",
+        "stems": "20"
+      },
       "description": "Red roses Amount : 20 pcs + Blue Solidago Wrapping: Craft paper &nbsp;",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:33:35.768Z"
+        "fetched_at": "2026-11-28T12:33:35.768Z",
+        "derived": [
+          "flowers",
+          "colours",
+          "arrangement",
+          "stems"
+        ]
       }
     },
     {
@@ -217,10 +260,15 @@
       "images": [
         "https://camellia.ge/wp-content/uploads/2025/02/3-march3.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "flowers": "tulip"
+      },
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:33:36.846Z"
+        "fetched_at": "2026-11-28T12:33:36.846Z",
+        "derived": [
+          "flowers"
+        ]
       }
     },
     {
@@ -240,11 +288,18 @@
       "images": [
         "https://camellia.ge/wp-content/uploads/2025/03/3march2.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "flowers": "tulip, lily",
+        "colours": "yellow"
+      },
       "description": "Tulips (Latin: Tulipa) are a genus of herbaceous plants belonging to the lily family (Liliaceae). They have an oval or rounded bulb and a cylindrical, upright stem reaching 6–50 cm in height, with 2–6 leaves. One (sometimes several) brightly colored flower develops on the stem. The flower opens in sunny weather and closes at night. The fruit is a triangular capsule, and the seeds are flat and brownish-yellow. Tulips reproduce by seeds in the wild and, in cultivation, by both seeds and bulb offsets. The genus includes about 140 species. In Georgia, two species grow in the Kartli region: Eichler",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:33:37.880Z"
+        "fetched_at": "2026-11-28T12:33:37.880Z",
+        "derived": [
+          "flowers",
+          "colours"
+        ]
       }
     },
     {
@@ -264,11 +319,16 @@
       "images": [
         "https://camellia.ge/wp-content/uploads/2022/02/T-29-e1645694166268.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "flowers": "tulip, orchid, eustoma"
+      },
       "description": "Orchids, Eustomas, Tulips and Leuca",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:33:39.851Z"
+        "fetched_at": "2026-11-28T12:33:39.851Z",
+        "derived": [
+          "flowers"
+        ]
       }
     },
     {
@@ -288,11 +348,16 @@
       "images": [
         "https://camellia.ge/wp-content/uploads/2026/02/T-28.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "flowers": "rose, eustoma, gypsophila"
+      },
       "description": "ვარდები, ეუსტომა, გიფსოფილა, ლიმონიუმი, დეკორი",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:31:30.055Z"
+        "fetched_at": "2026-11-28T12:31:30.055Z",
+        "derived": [
+          "flowers"
+        ]
       }
     },
     {
@@ -312,11 +377,18 @@
       "images": [
         "https://camellia.ge/wp-content/uploads/2026/02/T-32-1-600x600-1.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "flowers": "rose",
+        "arrangement": "bouquet"
+      },
       "description": "Bouquet of sprey roses",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:33:40.899Z"
+        "fetched_at": "2026-11-28T12:33:40.899Z",
+        "derived": [
+          "flowers",
+          "arrangement"
+        ]
       }
     },
     {
@@ -336,11 +408,18 @@
       "images": [
         "https://camellia.ge/wp-content/uploads/2026/02/T-31-1-600x600-1.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "flowers": "rose",
+        "stems": "15"
+      },
       "description": "Sprey Roses Amount: 15 Pcs",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:33:41.797Z"
+        "fetched_at": "2026-11-28T12:33:41.797Z",
+        "derived": [
+          "flowers",
+          "stems"
+        ]
       }
     },
     {
@@ -360,11 +439,18 @@
       "images": [
         "https://camellia.ge/wp-content/uploads/2026/02/R-7-e1779532518685.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "flowers": "rose",
+        "colours": "blue"
+      },
       "description": "Roses 12pcs Solidago 4pcs",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:33:42.819Z"
+        "fetched_at": "2026-11-28T12:33:42.819Z",
+        "derived": [
+          "flowers",
+          "colours"
+        ]
       }
     },
     {
@@ -384,11 +470,16 @@
       "images": [
         "https://camellia.ge/wp-content/uploads/2026/02/R-8-e1779533654402.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "flowers": "rose"
+      },
       "description": "Amount: 10 pcs. Solidago: 4 pcs wrapping: Branded craft paper",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:33:46.886Z"
+        "fetched_at": "2026-11-28T12:33:46.886Z",
+        "derived": [
+          "flowers"
+        ]
       }
     },
     {
@@ -409,12 +500,22 @@
         "https://camellia.ge/wp-content/uploads/2026/02/R-19-e1779537863937.webp"
       ],
       "attributes": {
-        "dimensions": "60 cm"
+        "dimensions": "60 cm",
+        "flowers": "rose",
+        "colours": "mixed colours",
+        "arrangement": "bouquet",
+        "stems": "12"
       },
       "description": "High Quality Roses (12 pcs.) wrapped in the black paper &nbsp;",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:32:38.764Z"
+        "fetched_at": "2026-11-28T12:32:38.764Z",
+        "derived": [
+          "flowers",
+          "colours",
+          "arrangement",
+          "stems"
+        ]
       }
     },
     {
@@ -434,11 +535,20 @@
       "images": [
         "https://camellia.ge/wp-content/uploads/2026/02/R-9-e1779538568173.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "flowers": "rose",
+        "arrangement": "bouquet",
+        "stems": "25"
+      },
       "description": "Bouquet of Dutch Roses. Amount: 25 pcs.",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:33:46.995Z"
+        "fetched_at": "2026-11-28T12:33:46.995Z",
+        "derived": [
+          "flowers",
+          "arrangement",
+          "stems"
+        ]
       }
     },
     {
@@ -458,11 +568,18 @@
       "images": [
         "https://camellia.ge/wp-content/uploads/2026/02/R-10-e1779539743716.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "flowers": "rose",
+        "arrangement": "bouquet"
+      },
       "description": "amaunt- 60pcs Round bouquet of roses",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:33:48.032Z"
+        "fetched_at": "2026-11-28T12:33:48.032Z",
+        "derived": [
+          "flowers",
+          "arrangement"
+        ]
       }
     },
     {
@@ -482,11 +599,22 @@
       "images": [
         "https://camellia.ge/wp-content/uploads/2026/02/R-11-e1779546238767.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "flowers": "rose",
+        "colours": "red",
+        "occasion": "love",
+        "stems": "40"
+      },
       "description": "Red Roses 40 pcs Wrapping :Craft paper and Red satiny tape Roses for Love",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:33:52.234Z"
+        "fetched_at": "2026-11-28T12:33:52.234Z",
+        "derived": [
+          "flowers",
+          "colours",
+          "occasion",
+          "stems"
+        ]
       }
     },
     {
@@ -507,12 +635,18 @@
         "https://camellia.ge/wp-content/uploads/2026/02/R-12-e1779547193448.webp"
       ],
       "attributes": {
-        "dimensions": "60 cm"
+        "dimensions": "60 cm",
+        "flowers": "rose",
+        "stems": "12"
       },
       "description": "Dutch Roses, 12 pcs Roses in double wrapping",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:31:31.047Z"
+        "fetched_at": "2026-11-28T12:31:31.047Z",
+        "derived": [
+          "flowers",
+          "stems"
+        ]
       }
     },
     {
@@ -532,11 +666,20 @@
       "images": [
         "https://camellia.ge/wp-content/uploads/2026/05/R-13-e1779607723608.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "flowers": "rose",
+        "colours": "white",
+        "stems": "15"
+      },
       "description": "Roses: 15 pcs",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:33:55.579Z"
+        "fetched_at": "2026-11-28T12:33:55.579Z",
+        "derived": [
+          "flowers",
+          "colours",
+          "stems"
+        ]
       }
     },
     {
@@ -556,11 +699,18 @@
       "images": [
         "https://camellia.ge/wp-content/uploads/2026/02/R-14-e1779609599654.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "flowers": "rose",
+        "stems": "4"
+      },
       "description": "4 types of Roses Amount: 60 pcs. wrapping: mix +decor",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:33:55.690Z"
+        "fetched_at": "2026-11-28T12:33:55.690Z",
+        "derived": [
+          "flowers",
+          "stems"
+        ]
       }
     },
     {
@@ -580,11 +730,20 @@
       "images": [
         "https://camellia.ge/wp-content/uploads/2026/02/R-15-e1779615630276.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "flowers": "rose",
+        "arrangement": "bouquet",
+        "stems": "50"
+      },
       "description": "High quality , beautiful Dutch Roses. Amount: 50 pcs",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:33:59.921Z"
+        "fetched_at": "2026-11-28T12:33:59.921Z",
+        "derived": [
+          "flowers",
+          "arrangement",
+          "stems"
+        ]
       }
     },
     {
@@ -604,11 +763,18 @@
       "images": [
         "https://camellia.ge/wp-content/uploads/2026/02/R16.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "flowers": "rose",
+        "stems": "50"
+      },
       "description": "Roses : 50 pcs wrapping: craft paper",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:34:03.092Z"
+        "fetched_at": "2026-11-28T12:34:03.092Z",
+        "derived": [
+          "flowers",
+          "stems"
+        ]
       }
     },
     {
@@ -629,12 +795,18 @@
         "https://camellia.ge/wp-content/uploads/2026/02/R-17-e1781303907871.webp"
       ],
       "attributes": {
-        "dimensions": "60 cm"
+        "dimensions": "60 cm",
+        "flowers": "rose, chrysanthemum",
+        "stems": "15"
       },
       "description": "Roses 15 pcs. Chrysanthemums 2 pcs. Wrapped: Black paper &nbsp;",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:34:03.203Z"
+        "fetched_at": "2026-11-28T12:34:03.203Z",
+        "derived": [
+          "flowers",
+          "stems"
+        ]
       }
     },
     {
@@ -654,11 +826,20 @@
       "images": [
         "https://camellia.ge/wp-content/uploads/2026/02/R-18-e1781305696718.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "flowers": "rose",
+        "colours": "blue",
+        "stems": "15"
+      },
       "description": "Dutch roses Amount: 15 pcs Wrapping: craft paper",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:34:07.376Z"
+        "fetched_at": "2026-11-28T12:34:07.376Z",
+        "derived": [
+          "flowers",
+          "colours",
+          "stems"
+        ]
       }
     },
     {
@@ -678,11 +859,20 @@
       "images": [
         "https://camellia.ge/wp-content/uploads/2026/02/R-20-e1781307143811.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "flowers": "rose",
+        "colours": "white",
+        "stems": "20"
+      },
       "description": "Dutch Roses Amount: 20 pcs",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:32:39.763Z"
+        "fetched_at": "2026-11-28T12:32:39.763Z",
+        "derived": [
+          "flowers",
+          "colours",
+          "stems"
+        ]
       }
     },
     {
@@ -702,11 +892,20 @@
       "images": [
         "https://camellia.ge/wp-content/uploads/2026/02/R-22-e1781385570652.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "flowers": "rose",
+        "colours": "red",
+        "stems": "20"
+      },
       "description": "Dutch roses Amount : 20 pcs Wrapping : craft paper/ Red tape",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:34:10.570Z"
+        "fetched_at": "2026-11-28T12:34:10.570Z",
+        "derived": [
+          "flowers",
+          "colours",
+          "stems"
+        ]
       }
     },
     {
@@ -726,11 +925,16 @@
       "images": [
         "https://camellia.ge/wp-content/uploads/2026/02/R-23.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "flowers": "rose"
+      },
       "description": "Dutch Roses Amount: 50pcs",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:31:32.076Z"
+        "fetched_at": "2026-11-28T12:31:32.076Z",
+        "derived": [
+          "flowers"
+        ]
       }
     },
     {
@@ -750,11 +954,20 @@
       "images": [
         "https://camellia.ge/wp-content/uploads/2026/03/R-24-e1781388184823.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "flowers": "rose",
+        "colours": "mixed colours",
+        "stems": "20"
+      },
       "description": "Dutch Roses Amount: 20 pcs. Wrapping in the colorful paper",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:34:10.674Z"
+        "fetched_at": "2026-11-28T12:34:10.674Z",
+        "derived": [
+          "flowers",
+          "colours",
+          "stems"
+        ]
       }
     },
     {
@@ -774,11 +987,18 @@
       "images": [
         "https://camellia.ge/wp-content/uploads/2026/02/R-25-e1781420213390.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "flowers": "rose",
+        "stems": "40"
+      },
       "description": "Dutch roses Amount: 40 pcs Wrapping: Double Craft paper",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:34:11.731Z"
+        "fetched_at": "2026-11-28T12:34:11.731Z",
+        "derived": [
+          "flowers",
+          "stems"
+        ]
       }
     },
     {
@@ -798,10 +1018,17 @@
       "images": [
         "https://camellia.ge/wp-content/uploads/2026/03/R-26-e1781421861928.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "flowers": "rose",
+        "colours": "red, white"
+      },
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:34:16.025Z"
+        "fetched_at": "2026-11-28T12:34:16.025Z",
+        "derived": [
+          "flowers",
+          "colours"
+        ]
       }
     },
     {
@@ -822,12 +1049,16 @@
         "https://camellia.ge/wp-content/uploads/2026/02/R-21.webp"
       ],
       "attributes": {
-        "size": "Choose an option Large Small"
+        "size": "Choose an option Large Small",
+        "flowers": "rose"
       },
       "description": "Packaging: Craft paper",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:34:19.362Z"
+        "fetched_at": "2026-11-28T12:34:19.362Z",
+        "derived": [
+          "flowers"
+        ]
       }
     },
     {
@@ -847,11 +1078,18 @@
       "images": [
         "https://camellia.ge/wp-content/uploads/2026/02/R-27-e1781426810379.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "flowers": "rose",
+        "stems": "30"
+      },
       "description": "Mix is Roses Amount: 30 pcs",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:34:22.550Z"
+        "fetched_at": "2026-11-28T12:34:22.550Z",
+        "derived": [
+          "flowers",
+          "stems"
+        ]
       }
     },
     {
@@ -871,11 +1109,18 @@
       "images": [
         "https://camellia.ge/wp-content/uploads/2026/02/R-28-e1781637227265.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "flowers": "rose, lilac",
+        "arrangement": "bouquet"
+      },
       "description": "Amount: 25 pcs",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:34:26.004Z"
+        "fetched_at": "2026-11-28T12:34:26.004Z",
+        "derived": [
+          "flowers",
+          "arrangement"
+        ]
       }
     },
     {
@@ -895,11 +1140,20 @@
       "images": [
         "https://camellia.ge/wp-content/uploads/2026/02/R-29.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "flowers": "rose",
+        "colours": "white",
+        "stems": "25"
+      },
       "description": "White roses Amount: 25 pcs Wrapping: Branded craft paper",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:34:26.159Z"
+        "fetched_at": "2026-11-28T12:34:26.159Z",
+        "derived": [
+          "flowers",
+          "colours",
+          "stems"
+        ]
       }
     },
     {
@@ -919,11 +1173,18 @@
       "images": [
         "https://camellia.ge/wp-content/uploads/2026/06/R-31-e1781642558945.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "flowers": "rose",
+        "colours": "white"
+      },
       "description": "Amount: 30 pcs",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:31:33.111Z"
+        "fetched_at": "2026-11-28T12:31:33.111Z",
+        "derived": [
+          "flowers",
+          "colours"
+        ]
       }
     },
     {
@@ -943,11 +1204,18 @@
       "images": [
         "https://camellia.ge/wp-content/uploads/2026/02/R-4.1-e1779522990347.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "flowers": "rose",
+        "stems": "35"
+      },
       "description": "Dutch Roses Amount :35ც &nbsp;",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:34:30.556Z"
+        "fetched_at": "2026-11-28T12:34:30.556Z",
+        "derived": [
+          "flowers",
+          "stems"
+        ]
       }
     },
     {
@@ -967,11 +1235,18 @@
       "images": [
         "https://camellia.ge/wp-content/uploads/2026/05/R-3-e1781643947275.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "flowers": "rose",
+        "stems": "20"
+      },
       "description": "Roses 20 pcs Solidago: 5 pcs",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:32:40.767Z"
+        "fetched_at": "2026-11-28T12:32:40.767Z",
+        "derived": [
+          "flowers",
+          "stems"
+        ]
       }
     },
     {
@@ -991,10 +1266,15 @@
       "images": [
         "https://camellia.ge/wp-content/uploads/2026/06/T-02-e1782161855476.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "arrangement": "bouquet"
+      },
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:34:34.376Z"
+        "fetched_at": "2026-11-28T12:34:34.376Z",
+        "derived": [
+          "arrangement"
+        ]
       }
     },
     {
@@ -1015,12 +1295,20 @@
         "https://camellia.ge/wp-content/uploads/2026/02/T-03.webp"
       ],
       "attributes": {
-        "dimensions": "50 cm"
+        "dimensions": "50 cm",
+        "flowers": "orchid",
+        "colours": "blue",
+        "arrangement": "bouquet"
       },
       "description": "Orchid Blue Solidagos",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:34:34.583Z"
+        "fetched_at": "2026-11-28T12:34:34.583Z",
+        "derived": [
+          "flowers",
+          "colours",
+          "arrangement"
+        ]
       }
     },
     {
@@ -1040,11 +1328,20 @@
       "images": [
         "https://camellia.ge/wp-content/uploads/2026/02/T-04-e1782163892454.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "flowers": "tulip",
+        "arrangement": "bouquet",
+        "stems": "20"
+      },
       "description": "Dutch Tulips Amount: 20 pcs. &nbsp;",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:34:35.571Z"
+        "fetched_at": "2026-11-28T12:34:35.571Z",
+        "derived": [
+          "flowers",
+          "arrangement",
+          "stems"
+        ]
       }
     },
     {
@@ -1065,12 +1362,16 @@
         "https://camellia.ge/wp-content/uploads/2026/02/T-05-e1782165185235.webp"
       ],
       "attributes": {
-        "dimensions": "60 cm"
+        "dimensions": "60 cm",
+        "flowers": "rose, chrysanthemum"
       },
       "description": "Dutch Chrysanthemums:: Amount Roses",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:34:36.595Z"
+        "fetched_at": "2026-11-28T12:34:36.595Z",
+        "derived": [
+          "flowers"
+        ]
       }
     },
     {
@@ -1091,12 +1392,18 @@
         "https://camellia.ge/wp-content/uploads/2026/02/T-06-e1782166094714.webp"
       ],
       "attributes": {
-        "dimensions": "60 cm"
+        "dimensions": "60 cm",
+        "flowers": "eustoma",
+        "arrangement": "bouquet"
       },
       "description": "Eustoma",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:34:37.521Z"
+        "fetched_at": "2026-11-28T12:34:37.521Z",
+        "derived": [
+          "flowers",
+          "arrangement"
+        ]
       }
     },
     {
@@ -1116,10 +1423,15 @@
       "images": [
         "https://camellia.ge/wp-content/uploads/2026/02/T-07-e1782167154853.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "flowers": "tulip, eustoma"
+      },
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:34:38.570Z"
+        "fetched_at": "2026-11-28T12:34:38.570Z",
+        "derived": [
+          "flowers"
+        ]
       }
     },
     {
@@ -1140,12 +1452,20 @@
         "https://camellia.ge/wp-content/uploads/2026/02/T-08-e1785749780116.webp"
       ],
       "attributes": {
-        "dimensions": "30 cm"
+        "dimensions": "30 cm",
+        "flowers": "tulip",
+        "arrangement": "bouquet",
+        "stems": "20"
       },
       "description": "Tulips Amount 20 pcs Bouquet with Tulips",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:31:34.065Z"
+        "fetched_at": "2026-11-28T12:31:34.065Z",
+        "derived": [
+          "flowers",
+          "arrangement",
+          "stems"
+        ]
       }
     },
     {
@@ -1165,11 +1485,16 @@
       "images": [
         "https://camellia.ge/wp-content/uploads/2026/02/T-09-e1785750366283.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "flowers": "tulip"
+      },
       "description": "Amount- 20 Pcs",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:34:42.672Z"
+        "fetched_at": "2026-11-28T12:34:42.672Z",
+        "derived": [
+          "flowers"
+        ]
       }
     },
     {
@@ -1189,11 +1514,18 @@
       "images": [
         "https://camellia.ge/wp-content/uploads/2026/02/T-10-e1785751666121.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "flowers": "eustoma",
+        "arrangement": "bouquet"
+      },
       "description": "Chrisanthemums, Alstromeres, Eustomas Diameter 70-80 cm &nbsp;",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:34:42.860Z"
+        "fetched_at": "2026-11-28T12:34:42.860Z",
+        "derived": [
+          "flowers",
+          "arrangement"
+        ]
       }
     },
     {
@@ -1216,7 +1548,8 @@
       "attributes": {},
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:34:43.814Z"
+        "fetched_at": "2026-11-28T12:34:43.814Z",
+        "derived": []
       }
     },
     {
@@ -1236,11 +1569,18 @@
       "images": [
         "https://camellia.ge/wp-content/uploads/2026/02/T-12-e1785754349129.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "flowers": "chrysanthemum",
+        "arrangement": "bouquet"
+      },
       "description": "Bouquet with Chrysanthemums and Alstromery",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:32:41.799Z"
+        "fetched_at": "2026-11-28T12:32:41.799Z",
+        "derived": [
+          "flowers",
+          "arrangement"
+        ]
       }
     },
     {
@@ -1260,10 +1600,17 @@
       "images": [
         "https://camellia.ge/wp-content/uploads/2026/03/T-13-e1785755540128.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "colours": "mixed colours",
+        "arrangement": "bouquet"
+      },
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:34:47.910Z"
+        "fetched_at": "2026-11-28T12:34:47.910Z",
+        "derived": [
+          "colours",
+          "arrangement"
+        ]
       }
     },
     {
@@ -1283,10 +1630,15 @@
       "images": [
         "https://camellia.ge/wp-content/uploads/2026/03/T-14-e1785756330803.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "flowers": "tulip, eustoma"
+      },
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:34:51.209Z"
+        "fetched_at": "2026-11-28T12:34:51.209Z",
+        "derived": [
+          "flowers"
+        ]
       }
     },
     {
@@ -1306,10 +1658,15 @@
       "images": [
         "https://camellia.ge/wp-content/uploads/2026/02/T-15-e1785758360122.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "flowers": "tulip"
+      },
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:34:51.317Z"
+        "fetched_at": "2026-11-28T12:34:51.317Z",
+        "derived": [
+          "flowers"
+        ]
       }
     },
     {
@@ -1329,11 +1686,18 @@
       "images": [
         "https://camellia.ge/wp-content/uploads/2026/08/SP-18-e1786215341477.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "arrangement": "wreath",
+        "occasion": "funeral"
+      },
       "description": "Diameter: 60–70 cm On the wreath – with your preferred text. P.S. Orders must be placed at least 24 hours in advance.",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:34:52.350Z"
+        "fetched_at": "2026-11-28T12:34:52.350Z",
+        "derived": [
+          "arrangement",
+          "occasion"
+        ]
       }
     },
     {
@@ -1353,11 +1717,16 @@
       "images": [
         "https://camellia.ge/wp-content/uploads/2026/02/SP-01-1-e1786221039773.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "occasion": "funeral"
+      },
       "description": "P.S. Orders must be placed at least 24 hours in advance Length 60-70 cm Width 60-70 cm",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:31:35.069Z"
+        "fetched_at": "2026-11-28T12:31:35.069Z",
+        "derived": [
+          "occasion"
+        ]
       }
     },
     {
@@ -1377,11 +1746,18 @@
       "images": [
         "https://camellia.ge/wp-content/uploads/2026/02/SP-03-e1786223246161.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "arrangement": "wreath",
+        "occasion": "funeral"
+      },
       "description": "Diameter: 60–70 cm On the wreath – with your preferred text. P.S. Orders must be placed at least 24 hours in advance.",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:34:56.516Z"
+        "fetched_at": "2026-11-28T12:34:56.516Z",
+        "derived": [
+          "arrangement",
+          "occasion"
+        ]
       }
     },
     {
@@ -1401,11 +1777,16 @@
       "images": [
         "https://camellia.ge/wp-content/uploads/2026/08/S-04-e1786230005635.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "occasion": "funeral"
+      },
       "description": "Funeral Flowers Order at least 24 hours in advance",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:34:56.623Z"
+        "fetched_at": "2026-11-28T12:34:56.623Z",
+        "derived": [
+          "occasion"
+        ]
       }
     },
     {
@@ -1425,11 +1806,18 @@
       "images": [
         "https://camellia.ge/wp-content/uploads/2026/02/SP-05-e1786230031736.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "flowers": "rose",
+        "colours": "white"
+      },
       "description": "White Roses with black ribbon Amount: 30pcs",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:35:00.775Z"
+        "fetched_at": "2026-11-28T12:35:00.775Z",
+        "derived": [
+          "flowers",
+          "colours"
+        ]
       }
     },
     {
@@ -1449,10 +1837,15 @@
       "images": [
         "https://camellia.ge/wp-content/uploads/2026/08/SP-06-e1786230060880.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "occasion": "funeral"
+      },
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:35:00.874Z"
+        "fetched_at": "2026-11-28T12:35:00.874Z",
+        "derived": [
+          "occasion"
+        ]
       }
     },
     {
@@ -1472,11 +1865,16 @@
       "images": [
         "https://camellia.ge/wp-content/uploads/2026/08/SP-07-e1786231092517.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "occasion": "funeral"
+      },
       "description": "Length: 60-65 cm",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:35:01.919Z"
+        "fetched_at": "2026-11-28T12:35:01.919Z",
+        "derived": [
+          "occasion"
+        ]
       }
     },
     {
@@ -1496,10 +1894,15 @@
       "images": [
         "https://camellia.ge/wp-content/uploads/2026/03/R-30-e1781641345175.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "flowers": "rose"
+      },
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:35:02.924Z"
+        "fetched_at": "2026-11-28T12:35:02.924Z",
+        "derived": [
+          "flowers"
+        ]
       }
     },
     {
@@ -1519,11 +1922,22 @@
       "images": [
         "https://camellia.ge/wp-content/uploads/2026/09/SP-08-e1790793738190.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "flowers": "rose",
+        "colours": "white",
+        "arrangement": "bouquet",
+        "occasion": "funeral"
+      },
       "description": "Funeral Bouquet with white roses and white Chrisanthemums",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:32:46.240Z"
+        "fetched_at": "2026-11-28T12:32:46.240Z",
+        "derived": [
+          "flowers",
+          "colours",
+          "arrangement",
+          "occasion"
+        ]
       }
     },
     {
@@ -1543,11 +1957,16 @@
       "images": [
         "https://camellia.ge/wp-content/uploads/2026/09/SP-09-1-e1790795360892.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "occasion": "funeral"
+      },
       "description": "Funeral Composition",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:31:41.613Z"
+        "fetched_at": "2026-11-28T12:31:41.613Z",
+        "derived": [
+          "occasion"
+        ]
       }
     },
     {
@@ -1567,11 +1986,16 @@
       "images": [
         "https://camellia.ge/wp-content/uploads/2026/10/SP-10--e1791534664620.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "occasion": "funeral"
+      },
       "description": "Width- 1 meter",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:35:07.208Z"
+        "fetched_at": "2026-11-28T12:35:07.208Z",
+        "derived": [
+          "occasion"
+        ]
       }
     },
     {
@@ -1594,7 +2018,8 @@
       "attributes": {},
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:35:10.407Z"
+        "fetched_at": "2026-11-28T12:35:10.407Z",
+        "derived": []
       }
     },
     {
@@ -1614,11 +2039,16 @@
       "images": [
         "https://camellia.ge/wp-content/uploads/2026/11/file_000000000f5881f4bbaed65a6067e757-e1793563039544.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "arrangement": "bouquet"
+      },
       "description": "Dutch Flowers",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T11:23:24.223Z"
+        "fetched_at": "2026-11-28T11:23:24.223Z",
+        "derived": [
+          "arrangement"
+        ]
       }
     },
     {
@@ -1638,10 +2068,15 @@
       "images": [
         "https://camellia.ge/wp-content/uploads/2026/11/SP-11-e1794255412129.webp"
       ],
-      "attributes": {},
+      "attributes": {
+        "occasion": "funeral"
+      },
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:35:10.557Z"
+        "fetched_at": "2026-11-28T12:35:10.557Z",
+        "derived": [
+          "occasion"
+        ]
       }
     }
   ]

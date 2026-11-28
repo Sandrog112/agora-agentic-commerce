@@ -9,6 +9,7 @@ import type { Importer } from "./types.ts";
 import { DATA } from "../lib/paths.ts";
 import type { Product } from "../catalog/schema.ts";
 import { fetchPage } from "../lib/http.ts";
+import { loadVocab, tagProduct } from "../catalog/vocab.ts";
 import { jsonLdProducts, firstOffer, inStockFrom, toPrice, metaContent, textLines, labelValuePairs, stripTags, canonicalUrl, unescapeHtml } from "../lib/extract.ts";
 
 export interface Recipe {
@@ -36,6 +37,7 @@ export interface Recipe {
     fallback?: string[];                 // used when nothing above gave a category, e.g. ["other"]
   };
   currency_default?: string;
+  vocab?: string;                        // field vocabulary in data/vocab/<name>.json, e.g. "flowers": tags each product from its own text
   notes?: string;
 }
 
@@ -87,7 +89,8 @@ export function categoryFor(recipe: Recipe, url: string): string[] {
 // Shops often put HTML entities (sometimes escaped twice, "&amp;amp;") and their own name
 // ("Bouquet #38 - Monta&Go") into the product name. Keep only the product's own name.
 export function cleanTitle(raw: string, siteName?: string): string {
-  const title = unescapeHtml(unescapeHtml(raw)).replace(/\s+/g, " ").trim();
+  // Stray punctuation the shop typed before the name (",კაშია") goes too.
+  const title = unescapeHtml(unescapeHtml(raw)).replace(/\s+/g, " ").trim().replace(/^[,.;:\s]+/, "");
   if (!siteName) return title;
   const site = unescapeHtml(unescapeHtml(siteName)).trim().replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   return title.replace(new RegExp(`\\s*[-–—|:]\\s*${site}\\s*$`, "i"), "").trim() || title;
@@ -102,6 +105,7 @@ function withQuery(url: string, q?: string) {
 
 export function recipeImporter(recipe: Recipe): Importer {
   const d = recipe.discovery;
+  const vocab = recipe.vocab ? loadVocab(recipe.vocab) : null;
   const inc = (d.include ?? []).map(r => new RegExp(r));
   const exc = (d.exclude ?? []).map(r => new RegExp(r));
   const wanted = (u: string) => {
@@ -174,7 +178,7 @@ export function recipeImporter(recipe: Recipe): Importer {
       if (!category.size) (recipe.category?.fallback ?? []).forEach(w => category.add(w));
       const sku = String(ld.sku ?? ld.productID ?? ld.mpn ?? createHash("sha1").update(page).digest("hex").slice(0, 12));
       const brand = typeof ld.brand === "string" ? ld.brand : ld.brand?.name ?? (typeof ld.manufacturer === "string" ? ld.manufacturer : ld.manufacturer?.name);
-      return {
+      const product: Product = {
         id: `${recipe.merchant_id}:${sku}`,
         merchant_id: recipe.merchant_id,
         source_id: sku,
@@ -188,7 +192,8 @@ export function recipeImporter(recipe: Recipe): Importer {
         attributes,
         description: ld.description ? stripTags(String(ld.description)).slice(0, 600) || undefined : undefined,
         source: { method: "jsonld+html", fetched_at: fetchedAt },
-      } satisfies Product;
+      };
+      return vocab ? tagProduct(product, vocab) : product;
     },
   };
 }

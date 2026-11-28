@@ -22,5 +22,6 @@
       "flowers"
     ]
   },
-  "notes": "Product pages at /product/<slug> (Georgian) and /en/product/<slug> (English); the recipe reads English. /catalog/, /guide/ and /school/ are not products."
+  "notes": "Product pages at /product/<slug> (Georgian) and /en/product/<slug> (English); the recipe reads English. /catalog/, /guide/ and /school/ are not products.",
+  "vocab": "flowers"
 }

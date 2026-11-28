@@ -18,6 +18,7 @@ export interface Product {
   source: {
     method: "jsonld+html" | "inferred";
     fetched_at: string;       // ISO time the page was read
+    derived?: string[];       // attribute keys we derived from the shop's own text with a field vocabulary (data/vocab), not given by the shop
   };
 }
 

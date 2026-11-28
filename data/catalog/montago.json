@@ -25,11 +25,18 @@
       "images": [
         "https://montago.ge/wp-content/uploads/2021/02/image20.jpeg"
       ],
-      "attributes": {},
+      "attributes": {
+        "flowers": "rose",
+        "arrangement": "bouquet"
+      },
       "description": "ყვავილი - ვარდი, რაოდენობა - 20",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T11:35:12.179Z"
+        "fetched_at": "2026-11-28T11:35:12.179Z",
+        "derived": [
+          "flowers",
+          "arrangement"
+        ]
       }
     },
     {
@@ -49,11 +56,18 @@
       "images": [
         "https://montago.ge/wp-content/uploads/2025/04/89a5d6a5-22a4-496e-8998-5b3e9590b6b5-scaled.jpg"
       ],
-      "attributes": {},
+      "attributes": {
+        "flowers": "rose",
+        "arrangement": "bouquet"
+      },
       "description": "ყვავილი: ვარდი, სფრეი ვარდი",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:33:18.166Z"
+        "fetched_at": "2026-11-28T12:33:18.166Z",
+        "derived": [
+          "flowers",
+          "arrangement"
+        ]
       }
     },
     {
@@ -73,11 +87,18 @@
       "images": [
         "https://montago.ge/wp-content/uploads/2025/04/IMG_1479.jpg"
       ],
-      "attributes": {},
+      "attributes": {
+        "flowers": "rose",
+        "arrangement": "bouquet"
+      },
       "description": "ყვავილი: ვარდი, სფრეი ვარდი",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:33:19.021Z"
+        "fetched_at": "2026-11-28T12:33:19.021Z",
+        "derived": [
+          "flowers",
+          "arrangement"
+        ]
       }
     },
     {
@@ -97,11 +118,22 @@
       "images": [
         "https://montago.ge/wp-content/uploads/2025/02/b2e9f490-dea3-4cae-a835-d45bd7b4de19-scaled.jpg"
       ],
-      "attributes": {},
+      "attributes": {
+        "flowers": "rose",
+        "colours": "red",
+        "includes": "balloon",
+        "stems": "800"
+      },
       "description": "800 წითელი ვარდი და 100 ფოლგირებული ჰელიუმის გულის ფორმის ბუშტი.",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:31:29.681Z"
+        "fetched_at": "2026-11-28T12:31:29.681Z",
+        "derived": [
+          "flowers",
+          "colours",
+          "includes",
+          "stems"
+        ]
       }
     },
     {
@@ -121,11 +153,18 @@
       "images": [
         "https://montago.ge/wp-content/uploads/2025/04/IMG_9637-scaled.jpg"
       ],
-      "attributes": {},
+      "attributes": {
+        "flowers": "tulip",
+        "arrangement": "bouquet"
+      },
       "description": "ყვავილი: ტიტა 35",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:32:38.576Z"
+        "fetched_at": "2026-11-28T12:32:38.576Z",
+        "derived": [
+          "flowers",
+          "arrangement"
+        ]
       }
     },
     {
@@ -145,11 +184,18 @@
       "images": [
         "https://montago.ge/wp-content/uploads/2025/04/IMG_0243.jpg"
       ],
-      "attributes": {},
+      "attributes": {
+        "flowers": "rose, tulip, hydrangea, lily",
+        "arrangement": "bouquet"
+      },
       "description": "ყვავილები: ჰორტენზია, ლილია, სფრეი ვარდი, ვარდი, შოპაი, ტიტა, დეკორი.",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:33:20.072Z"
+        "fetched_at": "2026-11-28T12:33:20.072Z",
+        "derived": [
+          "flowers",
+          "arrangement"
+        ]
       }
     },
     {
@@ -169,11 +215,18 @@
       "images": [
         "https://montago.ge/wp-content/uploads/2025/04/IMG_0242.jpg"
       ],
-      "attributes": {},
+      "attributes": {
+        "flowers": "rose, tulip, gerbera",
+        "arrangement": "bouquet"
+      },
       "description": "ყვავილი: გერბერა, ტიტა, ვარდი, ევკალიპტი, დელფინიუმი, დეკორი.",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:33:06.293Z"
+        "fetched_at": "2026-11-28T12:33:06.293Z",
+        "derived": [
+          "flowers",
+          "arrangement"
+        ]
       }
     },
     {
@@ -193,11 +246,18 @@
       "images": [
         "https://montago.ge/wp-content/uploads/2025/04/IMG_0241.jpg"
       ],
-      "attributes": {},
+      "attributes": {
+        "flowers": "tulip",
+        "arrangement": "bouquet"
+      },
       "description": "ყვავილი: ტიტა შოპაი დეკორი.",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:33:21.143Z"
+        "fetched_at": "2026-11-28T12:33:21.143Z",
+        "derived": [
+          "flowers",
+          "arrangement"
+        ]
       }
     },
     {
@@ -217,11 +277,18 @@
       "images": [
         "https://montago.ge/wp-content/uploads/2025/02/6eef8b36-2fa5-410f-95e9-a7d806caba1c.jpg"
       ],
-      "attributes": {},
+      "attributes": {
+        "flowers": "tulip",
+        "arrangement": "bouquet"
+      },
       "description": "ტიტა",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:33:22.023Z"
+        "fetched_at": "2026-11-28T12:33:22.023Z",
+        "derived": [
+          "flowers",
+          "arrangement"
+        ]
       }
     },
     {
@@ -241,11 +308,18 @@
       "images": [
         "https://montago.ge/wp-content/uploads/2025/03/IMG_0240.jpg"
       ],
-      "attributes": {},
+      "attributes": {
+        "flowers": "rose, hydrangea",
+        "arrangement": "bouquet"
+      },
       "description": "ყვავილი: ჰორტენზია, ვარდი, დელფინიუმი.",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:31:30.500Z"
+        "fetched_at": "2026-11-28T12:31:30.500Z",
+        "derived": [
+          "flowers",
+          "arrangement"
+        ]
       }
     },
     {
@@ -265,11 +339,20 @@
       "images": [
         "https://montago.ge/wp-content/uploads/2025/02/15cbfc09-ba8d-41af-813a-73448aeb7c00.jpg"
       ],
-      "attributes": {},
+      "attributes": {
+        "flowers": "rose",
+        "colours": "pink",
+        "arrangement": "bouquet"
+      },
       "description": "ვარდი ვარდისფერი და სფრეი ვარდი",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:33:23.071Z"
+        "fetched_at": "2026-11-28T12:33:23.071Z",
+        "derived": [
+          "flowers",
+          "colours",
+          "arrangement"
+        ]
       }
     },
     {
@@ -289,11 +372,18 @@
       "images": [
         "https://montago.ge/wp-content/uploads/2025/02/1884e716-a5d3-4db3-b1c4-14de95ca69e3.jpg"
       ],
-      "attributes": {},
+      "attributes": {
+        "colours": "mixed colours",
+        "arrangement": "bouquet"
+      },
       "description": "ფერადი ჰოლანდიური ყვავილები.",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:33:24.192Z"
+        "fetched_at": "2026-11-28T12:33:24.192Z",
+        "derived": [
+          "colours",
+          "arrangement"
+        ]
       }
     },
     {
@@ -313,11 +403,18 @@
       "images": [
         "https://montago.ge/wp-content/uploads/2025/03/IMG_0239.jpg"
       ],
-      "attributes": {},
+      "attributes": {
+        "flowers": "tulip",
+        "arrangement": "bouquet"
+      },
       "description": "ყვავილი: ტიტა, დეკორი.",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:32:39.164Z"
+        "fetched_at": "2026-11-28T12:32:39.164Z",
+        "derived": [
+          "flowers",
+          "arrangement"
+        ]
       }
     },
     {
@@ -337,11 +434,16 @@
       "images": [
         "https://montago.ge/wp-content/uploads/2025/03/IMG_0238.jpg"
       ],
-      "attributes": {},
+      "attributes": {
+        "arrangement": "bouquet, box"
+      },
       "description": "პატარა ყუთი.",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:33:25.041Z"
+        "fetched_at": "2026-11-28T12:33:25.041Z",
+        "derived": [
+          "arrangement"
+        ]
       }
     },
     {
@@ -361,11 +463,18 @@
       "images": [
         "https://montago.ge/wp-content/uploads/2025/03/IMG_0237.jpg"
       ],
-      "attributes": {},
+      "attributes": {
+        "flowers": "rose, tulip, lily",
+        "arrangement": "bouquet"
+      },
       "description": "ყვავილი: ლილია, ტიტა, შოპაი, ვაქსი, სფრეი ვარდი.",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:33:26.098Z"
+        "fetched_at": "2026-11-28T12:33:26.098Z",
+        "derived": [
+          "flowers",
+          "arrangement"
+        ]
       }
     },
     {
@@ -385,11 +494,18 @@
       "images": [
         "https://montago.ge/wp-content/uploads/2025/03/IMG_0235.jpg"
       ],
-      "attributes": {},
+      "attributes": {
+        "flowers": "rose, tulip, eustoma",
+        "arrangement": "bouquet"
+      },
       "description": "ყვავილი: ტიტა, შოპაი, ვარდი, ეუსტომა, დეკორი.",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:31:31.548Z"
+        "fetched_at": "2026-11-28T12:31:31.548Z",
+        "derived": [
+          "flowers",
+          "arrangement"
+        ]
       }
     },
     {
@@ -409,11 +525,18 @@
       "images": [
         "https://montago.ge/wp-content/uploads/2025/03/IMG_0102-scaled.jpg"
       ],
-      "attributes": {},
+      "attributes": {
+        "flowers": "rose, hydrangea, lily",
+        "arrangement": "bouquet"
+      },
       "description": "ყვავილი: ჰორტენზია, ლილია, ვარდი.",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:33:27.013Z"
+        "fetched_at": "2026-11-28T12:33:27.013Z",
+        "derived": [
+          "flowers",
+          "arrangement"
+        ]
       }
     },
     {
@@ -433,11 +556,16 @@
       "images": [
         "https://montago.ge/wp-content/uploads/2025/03/IMG_1554-scaled.jpg"
       ],
-      "attributes": {},
+      "attributes": {
+        "arrangement": "bouquet"
+      },
       "description": "ნებისმიერი ინიციალის დაწერა არის შესაძლებელი.",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:33:28.115Z"
+        "fetched_at": "2026-11-28T12:33:28.115Z",
+        "derived": [
+          "arrangement"
+        ]
       }
     },
     {
@@ -457,11 +585,18 @@
       "images": [
         "https://montago.ge/wp-content/uploads/2025/03/IMG_1544-scaled.jpg"
       ],
-      "attributes": {},
+      "attributes": {
+        "flowers": "rose, hydrangea, lily, orchid, eustoma",
+        "arrangement": "bouquet"
+      },
       "description": "ყვავილი: ჰორტენზია, ლილია, ვარდი, სფრეი ვარდი, ეუსტომა, ორქიდეა.",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:33:07.123Z"
+        "fetched_at": "2026-11-28T12:33:07.123Z",
+        "derived": [
+          "flowers",
+          "arrangement"
+        ]
       }
     },
     {
@@ -481,11 +616,16 @@
       "images": [
         "https://montago.ge/wp-content/uploads/2025/03/IMG_1561-scaled.jpg"
       ],
-      "attributes": {},
+      "attributes": {
+        "arrangement": "bouquet"
+      },
       "description": "საშუალო ზომა.",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:33:28.986Z"
+        "fetched_at": "2026-11-28T12:33:28.986Z",
+        "derived": [
+          "arrangement"
+        ]
       }
     },
     {
@@ -505,11 +645,18 @@
       "images": [
         "https://montago.ge/wp-content/uploads/2025/03/IMG_1731-1-scaled.jpg"
       ],
-      "attributes": {},
+      "attributes": {
+        "flowers": "rose, hydrangea, gerbera, eustoma",
+        "arrangement": "bouquet"
+      },
       "description": "დიდი ზომის თაიგული. ყვავილი: ჰორტენზია, რანინკულუსი, გერბერა, სფრეი ვარდი, ვარდი, ეუსტომა, ვაქსი.",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:32:40.337Z"
+        "fetched_at": "2026-11-28T12:32:40.337Z",
+        "derived": [
+          "flowers",
+          "arrangement"
+        ]
       }
     },
     {
@@ -529,11 +676,18 @@
       "images": [
         "https://montago.ge/wp-content/uploads/2025/03/IMG_1737-scaled.jpg"
       ],
-      "attributes": {},
+      "attributes": {
+        "flowers": "rose, lily, gerbera, anthurium",
+        "arrangement": "bouquet"
+      },
       "description": "ყვავილები: რანინკულუსი, გერბერა, ლილია, ვარდი, ანთურიუმი.",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:31:32.663Z"
+        "fetched_at": "2026-11-28T12:31:32.663Z",
+        "derived": [
+          "flowers",
+          "arrangement"
+        ]
       }
     },
     {
@@ -553,11 +707,18 @@
       "images": [
         "https://montago.ge/wp-content/uploads/2025/03/Unknown-5-scaled.jpg"
       ],
-      "attributes": {},
+      "attributes": {
+        "flowers": "tulip",
+        "arrangement": "bouquet"
+      },
       "description": "ყვავილის სახეობა: ტიტა, ეუსტონა.",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:33:30.035Z"
+        "fetched_at": "2026-11-28T12:33:30.035Z",
+        "derived": [
+          "flowers",
+          "arrangement"
+        ]
       }
     },
     {
@@ -577,11 +738,22 @@
       "images": [
         "https://montago.ge/wp-content/uploads/2025/02/0f5e161f-04b4-4417-8933-07757747a37e.jpg"
       ],
-      "attributes": {},
+      "attributes": {
+        "flowers": "rose",
+        "colours": "red",
+        "arrangement": "bouquet",
+        "stems": "50"
+      },
       "description": "50 წითელი ვარდი",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:33:31.154Z"
+        "fetched_at": "2026-11-28T12:33:31.154Z",
+        "derived": [
+          "flowers",
+          "colours",
+          "arrangement",
+          "stems"
+        ]
       }
     },
     {
@@ -601,11 +773,20 @@
       "images": [
         "https://montago.ge/wp-content/uploads/2025/02/7e8585cf-5124-4d54-af49-e16f0da53d2f.jpg"
       ],
-      "attributes": {},
+      "attributes": {
+        "flowers": "tulip",
+        "arrangement": "bouquet",
+        "stems": "3"
+      },
       "description": "ყვავილი: ტიტა- 3 ცალი",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:33:32.128Z"
+        "fetched_at": "2026-11-28T12:33:32.128Z",
+        "derived": [
+          "flowers",
+          "arrangement",
+          "stems"
+        ]
       }
     },
     {
@@ -625,11 +806,20 @@
       "images": [
         "https://montago.ge/wp-content/uploads/2025/02/917aad35-1db4-48ff-b926-5fbac80d21bb.jpg"
       ],
-      "attributes": {},
+      "attributes": {
+        "flowers": "rose",
+        "arrangement": "bouquet",
+        "stems": "15"
+      },
       "description": "15 ვარდი",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T11:35:16.054Z"
+        "fetched_at": "2026-11-28T11:35:16.054Z",
+        "derived": [
+          "flowers",
+          "arrangement",
+          "stems"
+        ]
       }
     },
     {
@@ -649,11 +839,20 @@
       "images": [
         "https://montago.ge/wp-content/uploads/2025/02/7d4d2a02-f6db-47c7-8924-f078ac918592.jpg"
       ],
-      "attributes": {},
+      "attributes": {
+        "flowers": "rose",
+        "arrangement": "bouquet",
+        "stems": "50"
+      },
       "description": "50 ტოტი სფრეი ვარდი",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:33:33.032Z"
+        "fetched_at": "2026-11-28T12:33:33.032Z",
+        "derived": [
+          "flowers",
+          "arrangement",
+          "stems"
+        ]
       }
     },
     {
@@ -674,11 +873,18 @@
         "https://montago.ge/wp-content/uploads/2025/02/480632871_1334083774455171_4513253133233907813_n.jpg",
         "https://montago.ge/wp-content/uploads/2025/02/480632871_1334083774455171_4513253133233907813_n.jpg"
       ],
-      "attributes": {},
+      "attributes": {
+        "colours": "mixed colours",
+        "arrangement": "bouquet"
+      },
       "description": "ფერადი ყვავილებისგან დამზადებული დიდი ზომის საავტორო თაიგული. კომპოზიცია შესაძლოა იდენტური არ იყოს და შეიცვალოს ყვავილების ტიპი, თუმცა სტილი და ფერები იქნება დაცული და მაქსიმალურად შენარჩუნებული.",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:31:33.721Z"
+        "fetched_at": "2026-11-28T12:31:33.721Z",
+        "derived": [
+          "colours",
+          "arrangement"
+        ]
       }
     },
     {
@@ -698,11 +904,18 @@
       "images": [
         "https://montago.ge/wp-content/uploads/2025/02/32329068-9c77-48cf-9d08-ba0daa1e5662-scaled.jpg"
       ],
-      "attributes": {},
+      "attributes": {
+        "colours": "mixed colours",
+        "arrangement": "bouquet"
+      },
       "description": "ძალიან დიდი თაიგული ფერადი ყვავილების მიქსით. კომპოზიცია შესაძლოა იდენტური არ იყოს და შეიცვალოს ყვავილების ტიპი, თუმცა სტილი და ფერები იქნება დაცული და მაქსიმალურად შენარჩუნებული.",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:32:41.297Z"
+        "fetched_at": "2026-11-28T12:32:41.297Z",
+        "derived": [
+          "colours",
+          "arrangement"
+        ]
       }
     },
     {
@@ -722,11 +935,16 @@
       "images": [
         "https://montago.ge/wp-content/uploads/2025/02/IMG_5456-scaled.jpg"
       ],
-      "attributes": {},
+      "attributes": {
+        "includes": "balloon"
+      },
       "description": "1 ბუშტის ღირებულება",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:33:34.083Z"
+        "fetched_at": "2026-11-28T12:33:34.083Z",
+        "derived": [
+          "includes"
+        ]
       }
     },
     {
@@ -746,11 +964,18 @@
       "images": [
         "https://montago.ge/wp-content/uploads/2025/02/4b391b2f-e201-45e8-a95d-cbd3aff84958.jpg"
       ],
-      "attributes": {},
+      "attributes": {
+        "flowers": "rose",
+        "stems": "200"
+      },
       "description": "200 ვარდი",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:33:08.125Z"
+        "fetched_at": "2026-11-28T12:33:08.125Z",
+        "derived": [
+          "flowers",
+          "stems"
+        ]
       }
     },
     {
@@ -770,11 +995,18 @@
       "images": [
         "https://montago.ge/wp-content/uploads/2025/02/IMG_9684-2.jpg"
       ],
-      "attributes": {},
+      "attributes": {
+        "arrangement": "bouquet",
+        "includes": "sweets"
+      },
       "description": "ყვავილების დიდი ბოქსი ტკბილეულით",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:33:34.985Z"
+        "fetched_at": "2026-11-28T12:33:34.985Z",
+        "derived": [
+          "arrangement",
+          "includes"
+        ]
       }
     },
     {
@@ -794,11 +1026,20 @@
       "images": [
         "https://montago.ge/wp-content/uploads/2022/02/273461705_1081844355991686_5083037181838492984_n.jpg"
       ],
-      "attributes": {},
+      "attributes": {
+        "flowers": "rose",
+        "arrangement": "bouquet, box",
+        "stems": "25"
+      },
       "description": "ყუთში მოთავსებულია 25 ვარდი",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:33:36.016Z"
+        "fetched_at": "2026-11-28T12:33:36.016Z",
+        "derived": [
+          "flowers",
+          "arrangement",
+          "stems"
+        ]
       }
     },
     {
@@ -818,10 +1059,15 @@
       "images": [
         "https://montago.ge/wp-content/uploads/2022/02/273488971_4945892762123706_5227600705721464833_n.jpg"
       ],
-      "attributes": {},
+      "attributes": {
+        "arrangement": "bouquet"
+      },
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:31:34.627Z"
+        "fetched_at": "2026-11-28T12:31:34.627Z",
+        "derived": [
+          "arrangement"
+        ]
       }
     },
     {
@@ -841,11 +1087,20 @@
       "images": [
         "https://montago.ge/wp-content/uploads/2021/02/image5.jpeg"
       ],
-      "attributes": {},
+      "attributes": {
+        "flowers": "rose",
+        "arrangement": "bouquet",
+        "stems": "10"
+      },
       "description": "კონუსში განთავსებულია 10 ვარდი",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:33:37.227Z"
+        "fetched_at": "2026-11-28T12:33:37.227Z",
+        "derived": [
+          "flowers",
+          "arrangement",
+          "stems"
+        ]
       }
     },
     {
@@ -865,11 +1120,20 @@
       "images": [
         "https://montago.ge/wp-content/uploads/2020/10/8.jpg"
       ],
-      "attributes": {},
+      "attributes": {
+        "flowers": "rose, orchid",
+        "colours": "red",
+        "arrangement": "bouquet"
+      },
       "description": "წითელი ვარდი და ორქიდეა. შესაძლებელია კონკრეტულ მომენტში ფოტოზე არსებული ორქიდეა შეიცვალოს სხვა ფერის ორქიდეით,თაიგულის დიზაინი და შეფუთვა არ შეიცვლება",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:33:37.922Z"
+        "fetched_at": "2026-11-28T12:33:37.922Z",
+        "derived": [
+          "flowers",
+          "colours",
+          "arrangement"
+        ]
       }
     },
     {
@@ -889,11 +1153,18 @@
       "images": [
         "https://montago.ge/wp-content/uploads/2022/03/275066970_2997476400469217_885985702968388897_n.jpg"
       ],
-      "attributes": {},
+      "attributes": {
+        "flowers": "rose",
+        "arrangement": "bouquet"
+      },
       "description": "ყვავილი: სფრეი ვარდი - 20 სპრეი, ევკალიპტი",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:32:42.249Z"
+        "fetched_at": "2026-11-28T12:32:42.249Z",
+        "derived": [
+          "flowers",
+          "arrangement"
+        ]
       }
     },
     {
@@ -913,11 +1184,18 @@
       "images": [
         "https://montago.ge/wp-content/uploads/2025/02/30cc014e-f9b2-40ec-a037-528a3abb0877.jpeg"
       ],
-      "attributes": {},
+      "attributes": {
+        "flowers": "rose, chrysanthemum, lily, eustoma",
+        "arrangement": "bouquet"
+      },
       "description": "ყვავილი: წორტენზია, ვარდი, ეუსტომა, ლილია, ქრიზანთემა",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:33:39.193Z"
+        "fetched_at": "2026-11-28T12:33:39.193Z",
+        "derived": [
+          "flowers",
+          "arrangement"
+        ]
       }
     },
     {
@@ -937,11 +1215,16 @@
       "images": [
         "https://montago.ge/wp-content/uploads/2022/03/273604022_447516243737316_4786938246891206478_n.jpg"
       ],
-      "attributes": {},
+      "attributes": {
+        "arrangement": "bouquet"
+      },
       "description": "თაიგულიში არსებული ყვავილები შესაძლოა სეზონურობიდან გამომდინარე შეიცვალოს,ძირითადი ვიზუალი და ფერები დარჩება უცვლელი.",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:33:40.041Z"
+        "fetched_at": "2026-11-28T12:33:40.041Z",
+        "derived": [
+          "arrangement"
+        ]
       }
     },
     {
@@ -961,11 +1244,18 @@
       "images": [
         "https://montago.ge/wp-content/uploads/2022/03/274676355_2991521477731376_4065972855067081827_n.jpg"
       ],
-      "attributes": {},
+      "attributes": {
+        "flowers": "rose",
+        "arrangement": "bouquet"
+      },
       "description": "ყვავილი - ვარდის სფრეი, რაოდენობა - 20",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:31:35.592Z"
+        "fetched_at": "2026-11-28T12:31:35.592Z",
+        "derived": [
+          "flowers",
+          "arrangement"
+        ]
       }
     },
     {
@@ -985,11 +1275,18 @@
       "images": [
         "https://montago.ge/wp-content/uploads/2021/02/272849938_2975217236028467_5180685702509194393_n.jpg"
       ],
-      "attributes": {},
+      "attributes": {
+        "flowers": "rose",
+        "arrangement": "bouquet"
+      },
       "description": "ყვავილი - ვარდი, რაოდენობა - 100",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:33:41.114Z"
+        "fetched_at": "2026-11-28T12:33:41.114Z",
+        "derived": [
+          "flowers",
+          "arrangement"
+        ]
       }
     },
     {
@@ -1009,11 +1306,18 @@
       "images": [
         "https://montago.ge/wp-content/uploads/2020/10/4.jpg"
       ],
-      "attributes": {},
+      "attributes": {
+        "flowers": "rose",
+        "arrangement": "bouquet"
+      },
       "description": "თაიგული: ყვავილი - ვარდი, რაოდენობა - 20",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:33:42.090Z"
+        "fetched_at": "2026-11-28T12:33:42.090Z",
+        "derived": [
+          "flowers",
+          "arrangement"
+        ]
       }
     },
     {
@@ -1033,11 +1337,20 @@
       "images": [
         "https://montago.ge/wp-content/uploads/2022/02/273457661_1375128042932071_6398180783438970430_n.jpg"
       ],
-      "attributes": {},
+      "attributes": {
+        "flowers": "rose",
+        "colours": "red",
+        "arrangement": "bouquet, box"
+      },
       "description": "თაიგული ყუთში წითელი სფრეი ვარდით",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:33:09.162Z"
+        "fetched_at": "2026-11-28T12:33:09.162Z",
+        "derived": [
+          "flowers",
+          "colours",
+          "arrangement"
+        ]
       }
     },
     {
@@ -1057,11 +1370,20 @@
       "images": [
         "https://montago.ge/wp-content/uploads/2022/03/274114361_3147203542204631_8550682169014920770_n.jpg"
       ],
-      "attributes": {},
+      "attributes": {
+        "flowers": "rose",
+        "arrangement": "bouquet",
+        "stems": "150"
+      },
       "description": "თაიგული შედგება 150 ვარდისგან",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:33:43.222Z"
+        "fetched_at": "2026-11-28T12:33:43.222Z",
+        "derived": [
+          "flowers",
+          "arrangement",
+          "stems"
+        ]
       }
     },
     {
@@ -1081,11 +1403,18 @@
       "images": [
         "https://montago.ge/wp-content/uploads/2022/02/273561054_308444194641218_1947639711867087714_n.jpg"
       ],
-      "attributes": {},
+      "attributes": {
+        "flowers": "rose",
+        "arrangement": "bouquet, box"
+      },
       "description": "ყუთში მოთავსებულია 12-15 ვარდამდე",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:32:43.386Z"
+        "fetched_at": "2026-11-28T12:32:43.386Z",
+        "derived": [
+          "flowers",
+          "arrangement"
+        ]
       }
     },
     {
@@ -1105,11 +1434,22 @@
       "images": [
         "https://montago.ge/wp-content/uploads/2020/10/3.jpg"
       ],
-      "attributes": {},
+      "attributes": {
+        "flowers": "rose",
+        "colours": "red",
+        "arrangement": "bouquet",
+        "stems": "100"
+      },
       "description": "100 წითელი ვარდი",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:31:36.510Z"
+        "fetched_at": "2026-11-28T12:31:36.510Z",
+        "derived": [
+          "flowers",
+          "colours",
+          "arrangement",
+          "stems"
+        ]
       }
     },
     {
@@ -1129,11 +1469,18 @@
       "images": [
         "https://montago.ge/wp-content/uploads/2022/02/273494353_690988295646285_1653643792354623930_n.jpg"
       ],
-      "attributes": {},
+      "attributes": {
+        "flowers": "rose",
+        "arrangement": "bouquet"
+      },
       "description": "ვარდების რაოდენობა 150",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:33:44.114Z"
+        "fetched_at": "2026-11-28T12:33:44.114Z",
+        "derived": [
+          "flowers",
+          "arrangement"
+        ]
       }
     },
     {
@@ -1153,11 +1500,18 @@
       "images": [
         "https://montago.ge/wp-content/uploads/2020/09/70433886_2305338093016388_4933512522121609216_o.jpg"
       ],
-      "attributes": {},
+      "attributes": {
+        "flowers": "rose",
+        "arrangement": "bouquet"
+      },
       "description": "რაოდენობა-100 ვარდი",
       "source": {
         "method": "jsonld+html",
-        "fetched_at": "2026-11-28T12:33:45.090Z"
+        "fetched_at": "2026-11-28T12:33:45.090Z",
+        "derived": [
+          "flowers",
+          "arrangement"
+        ]
       }
     }
   ]

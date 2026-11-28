@@ -50,6 +50,8 @@ node src/importer/run.ts example
 
 Use `run.ts` for the import, not `start_import` through `mcp-call.ts`: that script stops the server when the call returns, which would stop a background import too.
 
+If the shop belongs to a field with a vocabulary in `data/vocab/` (for example flowers), add `"vocab": "flowers"` to its recipe, so every product gets English tags at import. A Georgian-only shop then turns up for English searches too.
+
 Then rebuild the merchant profiles for the dashboard (and `GET /merchants`):
 
 ```bash

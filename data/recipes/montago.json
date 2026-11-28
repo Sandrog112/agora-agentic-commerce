@@ -23,5 +23,6 @@
       "flowers"
     ]
   },
-  "notes": "WooCommerce. Georgian only. Product JSON-LD has no SKU, so ids come from the page URL."
+  "notes": "WooCommerce. Georgian only. Product JSON-LD has no SKU, so ids come from the page URL.",
+  "vocab": "flowers"
 }

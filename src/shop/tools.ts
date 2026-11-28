@@ -4,6 +4,7 @@
 
 import type { Merchant, Product } from "../catalog/schema.ts";
 import { ToolError } from "../mcp/rpc.ts";
+import { termMatchers, type Term } from "../catalog/vocab.ts";
 
 export interface Ctx { products: Product[]; merchants: Merchant[]; scope?: string }
 
@@ -11,16 +12,33 @@ const lc = (s: unknown) => String(s ?? "").toLowerCase();
 const tokens = (q: string) => lc(q).split(/[^\p{L}\p{N}]+/u).filter(t => t.length > 1);
 
 // Title and brand count most, then category and attributes, then the description.
-function score(p: Product, q: string[]) {
+// Each query word is a matcher: the word itself, or (through data/vocab) any of its forms in
+// another language, e.g. "roses" also matches "ვარდი", "ვარდების" and the tag "rose".
+// Only products tagged with a vocabulary match through it, so "roses" doesn't find a rosé wine.
+function score(p: Product, q: Term[]) {
   const title = lc([p.title, p.title_en, p.brand].join(" "));
   const facets = lc([p.category.join(" "), Object.values(p.attributes).join(" ")].join(" "));
   const desc = lc(p.description);
+  const tagged = !!p.source.derived?.length;
   let s = 0, matched = 0;
   for (const t of q) {
-    const w = title.includes(t) ? 3 : facets.includes(t) ? 2 : desc.includes(t) ? 1 : 0;
+    const w = t(title, tagged) ? 3 : t(facets, tagged) ? 2 : t(desc, tagged) ? 1 : 0;
     s += w; if (w) matched++;
   }
   return matched ? s + matched * 10 : 0; // matching more of the words beats matching one word well
+}
+
+// Don't let one shop fill the whole list: among the strong matches (within 60% of the best
+// score), take each shop's next best in turn, shops ordered by their best match.
+function mixShops<T extends { p: Product; score: number }>(ranked: T[], limit: number): T[] {
+  if (!ranked.length) return ranked;
+  const strong = ranked.filter(x => x.score >= ranked[0].score * 0.6);
+  const queues = new Map<string, T[]>();
+  for (const x of strong) { const k = x.p.merchant_id; if (!queues.has(k)) queues.set(k, []); queues.get(k)!.push(x); }
+  const out: T[] = [];
+  while (out.length < limit && [...queues.values()].some(q => q.length)) for (const q of queues.values()) if (q.length && out.length < limit) out.push(q.shift()!);
+  const taken = new Set(out);
+  return [...out, ...ranked.filter(x => !taken.has(x) && !strong.includes(x))].slice(0, limit);
 }
 
 function attrMatches(p: Product, filters: Record<string, unknown> | undefined) {
@@ -39,7 +57,7 @@ function attrMatches(p: Product, filters: Record<string, unknown> | undefined) {
 
 function summary(p: Product) {
   const a = p.attributes;
-  const key = ["grape", "region", "vintage", "volume", "colour", "technology", "publisher", "year", "language", "isbn"]
+  const key = ["grape", "region", "vintage", "volume", "colour", "technology", "publisher", "year", "language", "isbn", "flowers", "colours", "stems", "arrangement", "includes", "occasion"]
     .filter(k => a[k]).map(k => `${k}: ${a[k]}`).join(", ");
   return {
     id: p.id, merchant_id: p.merchant_id, title: p.title, ...(p.title_en && p.title_en !== p.title ? { title_en: p.title_en } : {}),
@@ -55,14 +73,15 @@ export const TOOLS = {
       query: { type: "string", description: "free text, e.g. 'saperavi qvevri', 'children science', 'red roses', 'ვარდები' (roses, for a Georgian catalog), an ISBN" },
       merchant_id: { type: "string", description: "limit to one shop, e.g. 8000vintages, biblusi" },
       category: { type: "string", description: "e.g. wine, red, white, dry, semi-sweet, sparkling, qvevri, amber, books, flowers" },
-      attributes: { type: "object", description: "filters on product attributes, e.g. {\"grape\": \"saperavi\", \"region\": \"kakheti\", \"vintage\": \"<=2020\"}. Text matches if it contains the value; numbers accept <, <=, >, >=. Call get_merchant to see a shop's attribute keys." },
+      attributes: { type: "object", description: "filters on product attributes, e.g. {\"grape\": \"saperavi\", \"region\": \"kakheti\", \"vintage\": \"<=2020\"} or, for flowers (English tags on every florist, whatever the catalog language), {\"flowers\": \"rose\", \"colours\": \"red\", \"stems\": \">=11\", \"arrangement\": \"box\", \"occasion\": \"birthday\"}. Text matches if it contains the value; numbers accept <, <=, >, >=. Call get_merchant to see a shop's attribute keys." },
       min_price: { type: "number" }, max_price: { type: "number", description: "in the product's currency (usually GEL)" },
       in_stock_only: { type: "boolean", description: "default true" },
       limit: { type: "number", description: "default 10, max 30" } } },
     run(ctx: Ctx, a: any) {
-      const q = tokens(a.query || "");
+      const q = termMatchers(tokens(a.query || ""));
       const inStockOnly = a.in_stock_only !== false;
-      const hits = ctx.products
+      const limit = Math.min(Number(a.limit) || 10, 30);
+      const ranked = ctx.products
         .filter(p => !a.merchant_id || p.merchant_id === a.merchant_id)
         .filter(p => !a.category || p.category.some(c => lc(c) === lc(a.category)))
         .filter(p => a.max_price == null || p.price.amount <= a.max_price)
@@ -71,8 +90,8 @@ export const TOOLS = {
         .filter(p => attrMatches(p, a.attributes))
         .map(p => ({ p, score: q.length ? score(p, q) : 1 }))
         .filter(x => x.score > 0)
-        .sort((x, y) => y.score - x.score || x.p.price.amount - y.p.price.amount)
-        .slice(0, Math.min(Number(a.limit) || 10, 30));
+        .sort((x, y) => y.score - x.score || x.p.price.amount - y.p.price.amount);
+      const hits = a.merchant_id ? ranked.slice(0, limit) : mixShops(ranked, limit);
       const shown = new Set(hits.map(x => x.p.merchant_id));
       // Nothing found: say why it might be, so the assistant can retry well instead of guessing.
       const searched = ctx.merchants.filter(m => !a.merchant_id || m.id === a.merchant_id);

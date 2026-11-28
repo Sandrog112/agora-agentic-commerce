@@ -107,6 +107,8 @@ All paths are resolved from the project root (`src/lib/paths.ts`), because some 
 - **Merchant:** delivery rules, payment, age restriction, checkout hand-off, contact, policies, hours, socials (links found on the shop's own site) and order channels (website, WhatsApp, phone, Instagram DM).
 - **Merchant profile** (`profiles.ts`): one record per merchant for the onboarding dashboard. It holds what the shop sells, how it was read (platform, read method, pages read), robots.txt status, catalog size, stock, price range, categories, delivery, order channels, logo and six sample products with photos. `node scripts/profiles.ts` builds `data/profiles.json`; run it after every import.
 
+- **Field vocabularies** (`vocab.ts`, `data/vocab/<field>.json`): English and Georgian word patterns for one field, e.g. flowers. Georgian patterns are word stems, so every ending matches. A recipe with `vocab: "flowers"` tags each product at import from its own title and description: `flowers`, `colours`, `arrangement`, `includes`, `occasion`, `stems`. The tags go in `attributes`, and their keys are listed in `source.derived`, so nobody mistakes them for the shop's own fields. `node scripts/tag.ts` re-tags imported catalogs after a vocabulary edit, without fetching anything.
+
 JSON files for now. `store.ts` can be swapped for SQLite later without touching anything else.
 
 ## 6. Shop MCP: `src/shop/`
@@ -115,7 +117,7 @@ JSON files for now. `store.ts` can be swapped for SQLite later without touching 
 
 | Tool | What it does |
 |---|---|
-| `search_catalog` | Text (weighted: title/brand > category/attributes > description), category, price range, in stock, and attribute filters like `{"grape": "saperavi", "vintage": "<=2020"}` |
+| `search_catalog` | Text (weighted: title/brand > category/attributes > description), category, price range, in stock, and attribute filters like `{"grape": "saperavi", "vintage": "<=2020"}` or `{"flowers": "rose", "stems": ">=101"}`. On products tagged with a vocabulary, each query word also matches its other forms and languages ("roses" finds ვარდები). Results mix shops: among the strong matches, each shop's next best in turn |
 | `show_products` | The final 3–5 picks, shown as product cards below the answer |
 | `get_product` | Every field of one product |
 | `get_merchant` | Delivery, payment, age rules, policies, plus catalog size, top categories and the attribute keys you can filter on |
