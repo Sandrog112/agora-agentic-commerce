@@ -66,6 +66,17 @@ cloudflared tunnel --url http://localhost:8787
 
 Use the printed `https://<random>.trycloudflare.com/mcp`. The laptop must stay on, and the address changes each time.
 
+## The connector's logo
+
+The server carries Agora's icon in two ways: in its MCP identity (`serverInfo.title` "Agora" and `serverInfo.icons`, from `src/shop/brand.ts`), and as favicon files at its root (`/favicon.ico`, `/icon.png`, `/icon.svg`, `/apple-touch-icon.png`, linked from `/`). Clients that read MCP icons show it.
+
+claude.ai doesn't read MCP icons for custom connectors yet (anthropics/claude-ai-mcp#152, open). Users there report that it shows Google's favicon for the **last two parts** of the connector's domain, saved when the connector is added. For `…run.app` that is `run.app`, Google's own domain, so no Cloud Run URL can show the Agora logo. To get it:
+
+1. Put the server on a domain Agora owns, e.g. `mcp.<agora-domain>` with a Cloud Run domain mapping. Avoid two-part endings like `.com.ge`, because only the last two parts are used.
+2. Make that domain's root (`https://<agora-domain>/`) serve the Agora favicon: the website already has it (`app/src/app/icon.svg`); add a PNG or `favicon.ico` too, since favicon services prefer them. If this server is mapped to the root, it serves them already.
+3. Check Google has it: `https://www.google.com/s2/favicons?domain=<agora-domain>&sz=64`. A new favicon can take days to appear.
+4. In claude.ai, remove the connector and add it again with the new URL (and update `CONNECTOR_URL` in `app/src/content/site.ts`).
+
 ## Later
 
 - Daily refresh on the server (a scheduled import writing to a persistent disk) instead of redeploying.

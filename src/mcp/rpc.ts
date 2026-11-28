@@ -37,6 +37,10 @@ export class ToolError extends Error {
 export interface ServerSpec {
   name: string;
   version: string;
+  /** Display name and icons for clients that show them (MCP 2025-11-25 `Implementation`). */
+  title?: string;
+  icons?: { src: string; mimeType?: string; sizes?: string[] }[];
+  websiteUrl?: string;
   instructions: string;
   tools: Record<string, ToolDef>;
   resources?: ResourceDef[];
@@ -83,7 +87,8 @@ export function createHandler(spec: ServerSpec) {
         const asked = msg.params?.protocolVersion;
         return ok({ protocolVersion: SUPPORTED.includes(asked) ? asked : SUPPORTED[1],
           capabilities: { tools: {}, ...(resources.length ? { resources: {} } : {}) },
-          serverInfo: { name: spec.name, version: spec.version }, instructions: spec.instructions });
+          serverInfo: { name: spec.name, version: spec.version, ...(spec.title ? { title: spec.title } : {}), ...(spec.icons?.length ? { icons: spec.icons } : {}), ...(spec.websiteUrl ? { websiteUrl: spec.websiteUrl } : {}) },
+          instructions: spec.instructions });
       }
       case "ping": return ok({});
       case "tools/list": return ok({ tools: listTools() });

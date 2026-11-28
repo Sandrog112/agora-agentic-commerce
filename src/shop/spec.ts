@@ -5,6 +5,7 @@ import { loadCatalog, loadMerchants } from "../catalog/store.ts";
 import { PAYMENT_TOOLS, TOOLS, type Ctx } from "./tools.ts";
 import { paymentsConfig, paymentsOn } from "../pay/config.ts";
 import { productView, VIEW_URI } from "./view.ts";
+import { SERVER_ICONS } from "./brand.ts";
 import { ToolError, type ToolDef, type ServerSpec } from "../mcp/rpc.ts";
 
 // How each tool is presented: a short title, read-only hints, and which tools show the product view.
@@ -50,7 +51,9 @@ export function shopSpec(scope?: string): ServerSpec {
     loadMerchants().filter(m => !scope || m.id === scope).map(m => `${m.name} (${m.id}): ${m.catalog_language ?? "unknown"}`).join("; ") + ". ";
   return {
     name: scope ? `agent-ready-${scope}` : "agent-ready-georgia",
-    version: "0.6.0",
+    title: shop ? `${shop.name} on Agora` : "Agora",
+    icons: SERVER_ICONS,
+    version: "0.6.1",
     instructions: (shop ? `${shop.name} (${shop.website}): ${shop.sells} ` : "Products from Georgian shops' own websites, in one searchable catalog. ") +
       languages +
       "Order of your reply: text first, cards last. The buyer reads your answer, then sees the cards below it, and buys from there. Text you write before show_products IS shown to the buyer; after show_products, end your turn with no second message (it would land under the cards and repeat the answer). " +

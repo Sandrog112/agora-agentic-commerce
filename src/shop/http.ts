@@ -8,6 +8,7 @@
 //   GET  /health           status + catalog sizes
 //   GET  /merchants        merchant profiles (data/profiles.json), /merchants/<id> for one
 //   GET  /                 what this is and how to connect
+//   GET  /favicon.ico, /icon.png, /icon.svg, /apple-touch-icon.png   Agora's icon
 //   /pay/<order>[/done]    our payment pages: choose a bank, then the bank's approval; where the bank sends the buyer back
 //   /sandbox-bank/…        the test bank for trying payments (only when data/payments.json is in sandbox mode)
 //
@@ -21,6 +22,7 @@ import { loadProfiles } from "../catalog/profiles.ts";
 import { handleBank } from "../pay/bank.ts";
 import { paymentsOn, setPublicBase } from "../pay/config.ts";
 import { handlePay } from "../pay/pages.ts";
+import { brandFile, ICON_LINKS } from "./brand.ts";
 
 const PORT = Number(process.env.PORT || 8787);
 const MAX_BODY = 1_000_000;
@@ -93,6 +95,13 @@ const server = createServer(async (req, res) => {
     return one ? send(res, 200, one) : send(res, 404, { error: `Unknown merchant ${pm[1]}` });
   }
 
+  // Agora's icon at the usual favicon addresses, for anything that shows this server with a logo.
+  const icon = (req.method === "GET" || req.method === "HEAD") && brandFile(url.pathname);
+  if (icon) {
+    res.writeHead(200, { ...CORS, "content-type": icon.type, "content-length": icon.body.length, "cache-control": "public, max-age=86400" });
+    return res.end(req.method === "HEAD" ? undefined : icon.body);
+  }
+
   if (req.method === "GET" && url.pathname === "/health") {
     const merchants = loadMerchants().map(x => ({ id: x.id, name: x.name, products: loadCatalog(x.id).length }));
     return send(res, 200, { ok: true, merchants });
@@ -101,9 +110,9 @@ const server = createServer(async (req, res) => {
   if (req.method === "GET" && url.pathname === "/") {
     const base = baseUrl(req);
     const rows = loadMerchants().map(x => `<li><b>${x.name}</b> (${loadCatalog(x.id).length} products): <code>${base}/m/${x.id}/mcp</code></li>`).join("");
-    return send(res, 200, `<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Agent-Ready Georgia</title>
-<style>body{font:16px/1.5 system-ui;max-width:680px;margin:32px auto;padding:0 16px}code{background:#f2f2f2;padding:2px 6px;border-radius:4px}</style>
-<h1>Agent-Ready Georgia</h1><p>Georgian shops' own websites as an MCP server any shopping assistant can shop from.</p>
+    return send(res, 200, `<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Agora</title>${ICON_LINKS}
+<style>body{font:16px/1.5 system-ui;max-width:680px;margin:32px auto;padding:0 16px}code{background:#f2f2f2;padding:2px 6px;border-radius:4px}h1{display:flex;align-items:center;gap:12px}</style>
+<h1><img src=/icon.svg alt="" width=40 height=40>Agora</h1><p>Georgian shops' own websites as an MCP server any shopping assistant can shop from.</p>
 <p><b>All shops:</b> <code>${base}/mcp</code></p><ul>${rows}</ul>
 <p>In any assistant that supports MCP connectors: add a custom connector and paste one of the URLs above.</p>`, "text/html; charset=utf-8");
   }
