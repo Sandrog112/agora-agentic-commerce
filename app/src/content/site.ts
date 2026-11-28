@@ -44,21 +44,16 @@ export const SITE = {
 };
 
 /**
- * "Open in …" links that prefill a prompt. `{prompt}` is replaced with the URL-encoded prompt.
- * These are de-facto URL parameters, not documented APIs: re-check them before launch.
+ * Main navigation. Everything is one page: each link scrolls to a section of it ("/#…" also works
+ * from the legal pages). Links are grouped by audience; the header draws a divider between groups.
  */
-export const OPEN_IN_LINKS = [
-  { id: "claude", label: "Claude", template: "https://claude.ai/new?q={prompt}" },
-  { id: "chatgpt", label: "ChatGPT", template: "https://chatgpt.com/?q={prompt}" },
-] as const;
-
-/** Main navigation. `href` values starting with "/#" scroll to a section on the home page. */
 export const NAV_LINKS = [
-  { id: "how", href: "/#how-it-works" },
-  { id: "connect", href: "/#connect" },
-  { id: "shops", href: "/#shops" },
-  { id: "merchants", href: "/merchants/" },
-  { id: "pricing", href: "/pricing/" },
+  { id: "how", href: "/#how-it-works", group: "shoppers" },
+  { id: "compare", href: "/#compare", group: "shoppers" },
+  { id: "connect", href: "/#connect", group: "shoppers" },
+  { id: "shops", href: "/#shops", group: "shoppers" },
+  { id: "merchants", href: "/#merchants", group: "merchants" },
+  { id: "pricing", href: "/#pricing", group: "merchants" },
 ] as const;
 
 export const FOOTER_LINKS = {
@@ -67,14 +62,14 @@ export const FOOTER_LINKS = {
     { id: "compare", href: "/#compare" },
     { id: "connect", href: "/#connect" },
     { id: "shops", href: "/#shops" },
-    { id: "try", href: "/#try" },
+    { id: "faq", href: "/#faq" },
   ],
   merchants: [
-    { id: "merchants", href: "/merchants/" },
-    { id: "onboarding", href: "/merchants/#onboarding" },
-    { id: "reports", href: "/merchants/#reports" },
-    { id: "pricing", href: "/pricing/" },
-    { id: "book", href: "/merchants/#book" },
+    { id: "merchants", href: "/#merchants" },
+    { id: "onboarding", href: "/#onboarding" },
+    { id: "reports", href: "/#reports" },
+    { id: "pricing", href: "/#pricing" },
+    { id: "book", href: "/#book" },
   ],
   legal: [
     { id: "privacy", href: "/privacy/" },
@@ -82,5 +77,5 @@ export const FOOTER_LINKS = {
   ],
 } as const;
 
-/** Where the merchant call-to-action buttons point. */
-export const MERCHANT_CTA_HREF = "/merchants/#book";
+/** The merchant sign-up form, at the end of the "For merchants" part of the page. */
+export const MERCHANT_CTA_HREF = "/#book";

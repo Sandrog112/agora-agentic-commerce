@@ -2,7 +2,7 @@
 
 import { Check, FileText, Globe, X } from "lucide-react";
 import { motion } from "motion/react";
-import { useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { AgoraGlyph } from "@/components/chat/ChatParts";
 import { Activity, Answer, ChatWindow, Panel, transcriptTimeline, UserMessage } from "@/components/chat/RealChat";
 import { ShopLogo } from "@/components/product/ShopLogo";
@@ -22,9 +22,8 @@ const VIEW = { once: true, margin: "0px 0px -80px 0px" } as const;
 type Side = "without" | "with";
 
 /**
- * "Without Agora vs with Agora": one question, two answers side by side.
- * Each side is one card: verdict, the assistant's answer, then what the buyer gets, row by row.
- * On wide screens the two cards share rows (CSS subgrid), so every row lines up across.
+ * "Without Agora vs with Agora": one question, two answers side by side, in chat windows of the
+ * same size. Below them, what the buyer gets, as one table with a "without" and a "with" column.
  */
 export function Comparison() {
   const [active, setActive] = useState(scenarios[0].id);
@@ -54,13 +53,12 @@ export function Comparison() {
         tabIndex={0}
         className="mt-8 rounded-[24px] outline-offset-4"
       >
-        <div
-          className="grid gap-3 md:grid-cols-2 md:gap-y-0"
-          style={{ gridTemplateRows: `repeat(${3 + s.outcomes.length}, auto)` }}
-        >
+        <div className="grid gap-3 md:grid-cols-2">
           <SideCard side="without" scenario={s} />
           <SideCard side="with" scenario={s} />
         </div>
+
+        <Benefits scenario={s} />
 
         {measured.length > 0 && (
           <div className="mt-3 rounded-[20px] border border-line bg-surface p-4 sm:p-5">
@@ -89,28 +87,40 @@ export function Comparison() {
   );
 }
 
+/** Both chat windows are this tall, so the two answers are shown at the same size. */
+const CHAT_HEIGHT = "h-[540px] sm:h-[600px]";
+
 function SideCard({ side, scenario }: { side: Side; scenario: Scenario }) {
   const c = t.home.compare;
   const good = side === "with";
   const chat = good ? scenario.with : scenario.without;
-  const rows = 3 + scenario.outcomes.length;
   // The "without" side plays slower: it's searching the web page by page.
   const step = good ? 0.16 : 0.42;
   const base = 0.9;
   const tl = transcriptTimeline(chat, base, step);
   const answerDone = tl.done;
 
+  // Like a chat app, keep the newest part of the conversation in view as it appears.
+  const body = useRef<HTMLDivElement>(null);
+  const [started, setStarted] = useState(false);
+  useEffect(() => {
+    if (!started) return;
+    const follow = () => body.current?.scrollTo({ top: body.current.scrollHeight, behavior: "smooth" });
+    const timers = [tl.answer, tl.panel, tl.done].map((sec) => setTimeout(follow, sec * 1000 + 450));
+    return () => timers.forEach(clearTimeout);
+  }, [started, tl.answer, tl.panel, tl.done]);
+
   return (
     <motion.article
       aria-label={good ? c.with : c.without}
       className={cn(
-        "min-w-0 overflow-hidden rounded-[22px] border bg-surface md:grid md:grid-cols-1 md:grid-rows-subgrid",
+        "flex min-w-0 flex-col overflow-hidden rounded-[22px] border bg-surface",
         good ? "border-accent-line shadow-[0_0_0_4px_var(--accent-soft)]" : "border-line",
       )}
-      style={{ gridRow: `span ${rows}` }}
       initial="hidden"
       whileInView="show"
       viewport={VIEW}
+      onViewportEnter={() => setStarted(true)}
       variants={{
         hidden: { opacity: 0, y: 16 },
         show: { opacity: 1, y: 0, transition: { duration: 0.6, delay: good ? 0.75 : 0.7, ease: EASE } },
@@ -149,50 +159,80 @@ function SideCard({ side, scenario }: { side: Side; scenario: Scenario }) {
       {/* 2. Which shops it reached */}
       <ShopsReached good={good} reached={scenario.webShopIds} delay={good ? tl.steps[1] : tl.steps[tl.steps.length - 1]} />
 
-      {/* 3. The conversation, as it looks in the assistant */}
-      <div className="flex min-w-0 flex-col gap-3 px-4 py-4 sm:px-5">
-        <ChatWindow title={scenario.chatTitle}>
+      {/* 3. The conversation, as it looks in the assistant, in a window the same size on both sides */}
+      <div className="flex flex-1 flex-col gap-3 px-4 py-4 sm:px-5">
+        <ChatWindow title={scenario.chatTitle} heightClass={CHAT_HEIGHT} bodyRef={body}>
           <UserMessage at={tl.user}>{scenario.prompt}</UserMessage>
           <Activity summary={chat.activity.summary} steps={chat.activity.steps} at={{ header: tl.header, steps: tl.steps }} />
           <Answer text={chat.answer} at={tl.answer} />
           {chat.panel && <Panel panel={chat.panel} at={tl.panel} />}
         </ChatWindow>
-        {!good && (
-          <Staggered delay={answerDone} className="mt-auto">
-            <p className="flex items-center gap-2.5 rounded-[14px] border border-dashed border-neg-line bg-neg-soft/50 px-4 py-3.5 text-[13px] text-fg-muted">
-              <FileText aria-hidden className="size-4 shrink-0 text-neg" />
-              {c.textOnly}
-            </p>
-          </Staggered>
-        )}
-      </div>
-
-      {/* 4. What you get, row by row */}
-      {scenario.outcomes.map((o, i) => (
-        <motion.div
-          key={o.id}
-          className={cn("flex items-start gap-3 border-t px-5 py-3", good ? "border-accent-line/60 bg-accent-soft/40" : "border-line bg-bg/40")}
-          variants={{
-            hidden: { opacity: 0, x: good ? 8 : -8 },
-            show: { opacity: 1, x: 0, transition: { duration: 0.4, delay: answerDone + 0.6 + i * 0.12, ease: EASE } },
-          }}
-        >
-          <span
-            aria-hidden
+        <Staggered delay={answerDone}>
+          <p
             className={cn(
-              "mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full",
-              good ? "bg-accent text-on-accent" : "border border-neg-line text-neg",
+              "flex items-center gap-2.5 rounded-[14px] border px-4 py-3.5 text-[13px]",
+              good ? "border-accent-line bg-accent-soft/60 text-fg" : "border-dashed border-neg-line bg-neg-soft/50 text-fg-muted",
             )}
           >
-            {good ? <Check className="size-3" strokeWidth={3} /> : <X className="size-3" strokeWidth={2.5} />}
-          </span>
-          <p className="min-w-0 text-[13px] leading-snug">
-            <span className="block text-[11px] tracking-wide text-fg-subtle uppercase">{o.label}</span>
-            <span className={good ? "text-fg" : "text-fg-muted"}>{good ? o.with : o.without}</span>
+            {good ? <Check aria-hidden className="size-4 shrink-0 text-accent" /> : <FileText aria-hidden className="size-4 shrink-0 text-neg" />}
+            {good ? c.withExtras : c.textOnly}
           </p>
-        </motion.div>
-      ))}
+        </Staggered>
+      </div>
     </motion.article>
+  );
+}
+
+/**
+ * What the buyer gets, side by side: one row per point, "without" and "with" in their own columns.
+ * On phones each row stacks, with "Without" and "With" spelled out.
+ */
+function Benefits({ scenario }: { scenario: Scenario }) {
+  const c = t.home.compare;
+  const cols = "md:grid-cols-[minmax(0,0.7fr)_minmax(0,1fr)_minmax(0,1fr)]";
+  return (
+    <Reveal className="mt-6">
+      <div role="table" aria-label={c.benefitsLabel} className="overflow-hidden rounded-[22px] border border-line bg-surface">
+        <div role="row" className={cn("hidden gap-6 border-b border-line bg-bg/40 px-6 py-4 md:grid", cols)}>
+          <span role="columnheader" className="text-[14px] font-medium text-fg-muted">
+            {c.benefitsLabel}
+          </span>
+          <span role="columnheader" className="flex items-center gap-2 text-[14px] font-medium text-neg">
+            <Globe aria-hidden className="size-4" />
+            {c.without}
+          </span>
+          <span role="columnheader" className="flex items-center gap-2 text-[14px] font-medium text-fg">
+            <AgoraGlyph className="h-3" />
+            {c.with}
+          </span>
+        </div>
+        {scenario.outcomes.map((o) => (
+          <div role="row" key={o.id} className={cn("grid gap-2.5 border-b border-line px-5 py-4 last:border-b-0 md:items-center md:gap-6 md:px-6", cols)}>
+            <span role="rowheader" className="text-[15px] font-medium text-fg">
+              {o.label}
+            </span>
+            <span role="cell" className="flex items-start gap-2.5 text-[14px] leading-snug text-fg-muted">
+              <span aria-hidden className="mt-px flex size-5 shrink-0 items-center justify-center rounded-full border border-neg-line text-neg">
+                <X className="size-3" strokeWidth={2.5} />
+              </span>
+              <span>
+                <span className="text-fg-subtle md:sr-only">{c.withoutShort}: </span>
+                {o.without}
+              </span>
+            </span>
+            <span role="cell" className="flex items-start gap-2.5 text-[14px] leading-snug text-fg">
+              <span aria-hidden className="mt-px flex size-5 shrink-0 items-center justify-center rounded-full bg-accent text-on-accent">
+                <Check className="size-3" strokeWidth={3} />
+              </span>
+              <span>
+                <span className="text-fg-subtle md:sr-only">{c.withShort}: </span>
+                {o.with}
+              </span>
+            </span>
+          </div>
+        ))}
+      </div>
+    </Reveal>
   );
 }
 

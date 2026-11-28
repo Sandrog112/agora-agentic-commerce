@@ -8,8 +8,9 @@ import { SITE } from "@/content/site";
  *   every pill 3 units tall with 1-unit gaps.
  * The wordmark is Space Grotesk Medium, converted to outlines and spaced as on the sheet.
  *
- * Colours follow the text colour (`currentColor`). With `twoTone`, the crossbar uses
- * the theme accent (Amber in dark mode, deep amber in light mode), as on the sheet.
+ * Colours follow the text colour (`currentColor`), except the crossbar (the middle bar),
+ * which is always Amber, the brand yellow, in both themes. `twoTone={false}` makes it
+ * one colour.
  *
  * ── LOGO SLOT ───────────────────────────────────────────────────────────────
  * To use your own logo file instead, put it in /public (e.g. /public/brand/agora-logo.svg)
@@ -28,7 +29,7 @@ type LogoProps = {
   title?: string;
 };
 
-export function Logo({ variant = "lockup", twoTone = false, className, title = SITE.name }: LogoProps) {
+export function Logo({ variant = "lockup", twoTone = true, className, title = SITE.name }: LogoProps) {
   const a11y = title ? { role: "img" as const, "aria-label": title } : { "aria-hidden": true as const };
 
   if (SITE.customLogoSrc) {
@@ -52,11 +53,11 @@ export function Logo({ variant = "lockup", twoTone = false, className, title = S
 }
 
 /** The four pills of the mark, in the 140 × 110 grid. */
-export function LogoMarkShapes({ twoTone = false }: { twoTone?: boolean }) {
+export function LogoMarkShapes({ twoTone = true }: { twoTone?: boolean }) {
   return (
     <g>
       <rect x="50" y="0" width="40" height="30" rx="15" />
-      <rect x="20" y="40" width="100" height="30" rx="15" fill={twoTone ? "var(--accent)" : undefined} />
+      <rect x="20" y="40" width="100" height="30" rx="15" fill={twoTone ? "var(--brand-amber)" : undefined} />
       <rect x="0" y="80" width="50" height="30" rx="15" />
       <rect x="90" y="80" width="50" height="30" rx="15" />
     </g>

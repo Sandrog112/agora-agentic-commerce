@@ -50,30 +50,25 @@ export function StepGuide({ assistant }: { assistant: Assistant }) {
         <h3 className="sr-only">{fmt(t.home.connect.stepsFor, { name: assistant.name })}</h3>
         {assistant.quickAdd && (
           <>
-            <div className="mb-4 rounded-[16px] border border-line-strong bg-surface p-4">
-              <p className="flex items-center gap-2 text-sm font-normal text-fg">
-                <Zap aria-hidden className="size-4 text-accent" />
-                {t.home.connect.quickTitle}
-              </p>
-              <p className="mt-1 text-[13px] text-fg-muted">{assistant.quickAdd.note}</p>
-              <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2">
-                <ButtonLink href={assistant.quickAdd.href} external>
-                  {assistant.quickAdd.label}
-                  <ArrowUpRight aria-hidden className="size-4" />
-                  <span className="sr-only">{t.common.openInNewTab}</span>
-                </ButtonLink>
-                {assistant.quickAdd.org && (
-                  <a
-                    href={assistant.quickAdd.org.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-[12px] font-normal text-fg-muted underline decoration-line-strong underline-offset-4 hover:text-fg"
-                  >
-                    {assistant.quickAdd.org.label}
-                    <span className="sr-only"> {t.common.openInNewTab}</span>
-                  </a>
-                )}
-              </div>
+            <div className="mb-5 flex flex-col gap-2 rounded-[16px] border border-line-strong bg-surface p-4">
+              <ButtonLink href={assistant.quickAdd.href} external className="self-start">
+                <Zap aria-hidden className="size-4" />
+                {assistant.quickAdd.label}
+                <ArrowUpRight aria-hidden className="size-4" />
+                <span className="sr-only">{t.common.openInNewTab}</span>
+              </ButtonLink>
+              <p className="text-[13px] text-fg-muted">{assistant.quickAdd.note}</p>
+              {assistant.quickAdd.org && (
+                <a
+                  href={assistant.quickAdd.org.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="self-start text-[12px] font-normal text-fg-subtle underline decoration-line-strong underline-offset-4 hover:text-fg"
+                >
+                  {assistant.quickAdd.org.label}
+                  <span className="sr-only"> {t.common.openInNewTab}</span>
+                </a>
+              )}
             </div>
             <p className="mb-2 px-1 text-[12px] font-normal text-fg-subtle">{t.home.connect.quickManual}</p>
           </>
@@ -109,9 +104,7 @@ export function StepGuide({ assistant }: { assistant: Assistant }) {
                     <span className="min-w-0">
                       <span className="sr-only">{fmt(t.home.connect.stepOf, { n: i + 1, total: steps.length })}: </span>
                       <span className={cn("type-title block", on ? "text-fg" : "text-fg-muted")}>{s.title}</span>
-                      <span className={cn("type-body mt-1 block text-fg-muted", !on && "sr-only sm:not-sr-only sm:line-clamp-1")}>
-                        {s.body}
-                      </span>
+                      <span className={cn("type-body mt-1 block text-fg-muted", !on && "sr-only")}>{s.body}</span>
                     </span>
                   </button>
                   {on && s.copy && (
@@ -138,43 +131,29 @@ export function StepGuide({ assistant }: { assistant: Assistant }) {
           })}
         </ol>
 
-        {/* Check it worked */}
-        <div className="mt-5 rounded-[16px] border border-line bg-surface p-4">
-          <p className="flex items-center gap-2 text-sm font-normal text-fg">
-            <CircleCheck aria-hidden className="size-4 text-accent" />
-            {t.home.connect.checkTitle}
+        {/* Test it, then what it needs: one line each */}
+        <div className="mt-5 flex items-center gap-2 rounded-[14px] border border-line bg-surface py-2 pr-2 pl-3.5">
+          <CircleCheck aria-hidden className="size-4 shrink-0 text-accent" />
+          <p className="min-w-0 flex-1 text-[13px] leading-snug text-fg">
+            <span className="text-fg-muted">{t.home.connect.checkTitle}: </span>
+            {assistant.verify.prompt}
           </p>
-          <p className="mt-1 text-[13px] text-fg-muted">{t.home.connect.checkLead}</p>
-          <div className="mt-3 flex items-start gap-2">
-            <p className="min-w-0 flex-1 rounded-[10px] border border-line bg-bg px-3 py-2 text-[13px] leading-relaxed text-fg">
-              {assistant.verify.prompt}
-            </p>
-            <CopyButton value={assistant.verify.prompt} label={t.home.connect.checkTitle} />
-          </div>
-          <p className="mt-3 text-[13px] leading-relaxed text-fg-muted">
-            <span className="font-normal text-fg">{t.home.connect.expect}: </span>
-            {assistant.verify.expect}
-          </p>
+          <CopyButton value={assistant.verify.prompt} label={t.home.connect.checkTitle} />
         </div>
-
-        <div className="mt-4 grid gap-1.5 px-1 text-[12px] text-fg-subtle">
-          <p>
-            <span className="font-normal text-fg-muted">{t.home.connect.requirements}: </span>
-            {assistant.requirements}
-          </p>
-          <p>
-            <a
-              href={assistant.docsUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 font-normal text-fg-muted underline decoration-line-strong underline-offset-4 hover:text-fg"
-            >
-              {t.home.connect.docs}
-              <ArrowUpRight aria-hidden className="size-3" />
-              <span className="sr-only">{t.common.openInNewTab}</span>
-            </a>
-          </p>
-        </div>
+        <p className="mt-3 px-1 text-[12px] leading-relaxed text-fg-subtle">
+          <span className="text-fg-muted">{t.home.connect.requirements}: </span>
+          {assistant.requirements}{" "}
+          <a
+            href={assistant.docsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-0.5 whitespace-nowrap text-fg-muted underline decoration-line-strong underline-offset-4 hover:text-fg"
+          >
+            {t.home.connect.docs}
+            <ArrowUpRight aria-hidden className="size-3" />
+            <span className="sr-only">{t.common.openInNewTab}</span>
+          </a>
+        </p>
       </div>
 
       {/* Mock-up */}

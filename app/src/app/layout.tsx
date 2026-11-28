@@ -4,6 +4,7 @@ import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { InlineScript } from "@/components/layout/InlineScript";
 import { Providers } from "@/components/layout/Providers";
+import { SectionScroll } from "@/components/layout/SectionScroll";
 import { SITE } from "@/content/site";
 import { locale, t } from "@/i18n";
 import { themeScript } from "@/lib/theme";
@@ -55,6 +56,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             {children}
           </main>
           <Footer />
+          <SectionScroll />
         </Providers>
       </body>
     </html>

@@ -1,13 +1,14 @@
 import { ArrowRight } from "lucide-react";
 import { AnimatedChat } from "@/components/chat/AnimatedChat";
+import { AudienceSwitch } from "@/components/ui/AudienceSwitch";
 import { ButtonLink } from "@/components/ui/Button";
-import { Eyebrow } from "@/components/ui/Section";
 import { Reveal } from "@/components/ui/Reveal";
 import { t } from "@/i18n";
 
+/** The top of the page and of its shoppers' half. */
 export function Hero() {
   return (
-    <section aria-labelledby="hero-title" className="relative overflow-hidden">
+    <section id="shoppers" aria-labelledby="hero-title" className="relative overflow-hidden">
       {/* Backdrop: faint grid + a warm glow behind the product */}
       <div aria-hidden className="bg-grid mask-radial pointer-events-none absolute inset-0 -top-16" />
       <div
@@ -16,24 +17,21 @@ export function Hero() {
         style={{ background: "radial-gradient(closest-side, var(--glow), transparent)" }}
       />
 
-      <div className="container-page relative grid items-center gap-14 pt-14 pb-20 sm:pt-20 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.02fr)] lg:gap-16 lg:pt-24 lg:pb-28">
-        <div className="max-w-xl">
+      <div className="container-page relative grid items-center gap-14 pt-12 pb-20 sm:pt-16 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:gap-14 lg:pt-20 lg:pb-28">
+        <div className="max-w-2xl">
           <Reveal>
-            <Eyebrow>{t.home.hero.eyebrow}</Eyebrow>
+            <AudienceSwitch active="shoppers" />
           </Reveal>
           <Reveal delay={0.05}>
-            <h1
-              id="hero-title"
-              className="type-display mt-4 text-fg"
-            >
-              <span className="block">{t.home.hero.title}</span>
-              <span className="block text-fg-muted">{t.home.hero.titleMuted}</span>
+            <h1 id="hero-title" className="type-display mt-8 text-fg">
+              {t.home.hero.title}
             </h1>
+            <p className="type-subtitle mt-3 text-fg-muted">{t.home.hero.titleMuted}</p>
           </Reveal>
           <Reveal delay={0.12}>
-            <p className="type-lead-lg mt-5 max-w-[31rem] text-fg-muted">{t.home.hero.lead}</p>
+            <p className="type-lead-lg mt-6 max-w-[31rem] text-fg-muted">{t.home.hero.lead}</p>
           </Reveal>
-          <Reveal delay={0.18} className="mt-7 flex flex-wrap gap-2.5">
+          <Reveal delay={0.18} className="mt-8 flex flex-wrap gap-2.5">
             <ButtonLink href="#connect" size="lg">
               {t.home.hero.primary}
               <ArrowRight aria-hidden className="size-4" />

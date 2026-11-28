@@ -61,6 +61,9 @@
   --neg-line: rgb(232 128 109 / 0.32);
   --pos: #7cc492;
   --pos-line: rgb(124 196 146 / 0.45);
+  /* Background of the "For merchants" part of the page: a warmer, lighter graphite. */
+  --zone: #16140f;
+  --zone-line: rgb(242 169 59 / 0.22);
 }
 
 [data-theme="light"] {
@@ -97,6 +100,8 @@
   --neg-line: rgb(166 61 43 / 0.3);
   --pos: #2f7a47;
   --pos-line: rgb(47 122 71 / 0.45);
+  --zone: #ebe4d5;
+  --zone-line: rgb(186 125 45 / 0.35);
 }
 
 /* ============================================================================
@@ -126,6 +131,8 @@
   --color-neg-line: var(--neg-line);
   --color-pos: var(--pos);
   --color-pos-line: var(--pos-line);
+  --color-zone: var(--zone);
+  --color-zone-line: var(--zone-line);
 
   --color-graphite: var(--brand-graphite);
   --color-carbon: var(--brand-carbon);
@@ -201,11 +208,8 @@
   }
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  html {
-    scroll-behavior: smooth;
-  }
-}
+/* No CSS smooth scrolling: it gets cut short on long jumps down the page. Links to sections are
+   animated by components/layout/SectionScroll.tsx instead. */
 
 /* Respect reduced motion for every CSS animation/transition on the site. */
 @media (prefers-reduced-motion: reduce) {
@@ -267,39 +271,62 @@
    slightly open tracking on text, hierarchy by colour rather than weight.
    -------------------------------------------------------------------------- */
 
-/* Small plain label above a section title. */
+/* The amber label above a section title: what the section is about. Set larger and bolder
+   than body text so it reads at a glance. */
 @utility eyebrow {
-  font-size: 14px;
+  font-size: 15px;
   line-height: 20px;
-  font-weight: 400;
+  font-weight: 550;
   letter-spacing: 0.01em;
+  @media (width >= 640px) {
+    font-size: 16px;
+    line-height: 22px;
+  }
 }
 
-/* Page titles (h1) and closing statements. */
+/* Page titles (h1) and the opening title of each audience. */
 @utility type-display {
   font-weight: 300;
-  font-size: 2.375rem;
-  line-height: 1.1;
-  letter-spacing: -0.02em;
+  font-size: 2.75rem;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
   @media (width >= 640px) {
-    font-size: 2.75rem;
-    line-height: 1.09;
+    font-size: 3.5rem;
+    line-height: 1.04;
   }
-  @media (width >= 1280px) {
-    font-size: 3rem;
-    line-height: 1.08;
+  @media (width >= 1024px) {
+    font-size: 4.25rem;
+    line-height: 1.02;
+  }
+}
+
+/* The quieter line under a display title. */
+@utility type-subtitle {
+  font-weight: 300;
+  font-size: 1.5rem;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  @media (width >= 640px) {
+    font-size: 1.875rem;
+  }
+  @media (width >= 1024px) {
+    font-size: 2.125rem;
   }
 }
 
 /* Section titles (h2). */
 @utility type-heading {
   font-weight: 300;
-  font-size: 1.75rem;
-  line-height: 1.15;
-  letter-spacing: -0.01em;
+  font-size: 2.125rem;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
   @media (width >= 640px) {
-    font-size: 2rem;
-    line-height: 1.125;
+    font-size: 2.625rem;
+    line-height: 1.08;
+  }
+  @media (width >= 1024px) {
+    font-size: 3rem;
+    line-height: 1.06;
   }
 }
 

@@ -25,9 +25,15 @@ export function Footer() {
             <ul className="mt-4 flex flex-col gap-2.5">
               {col.links.map((l) => (
                 <li key={l.id}>
-                  <Link href={l.href} className="type-body text-fg-muted transition-colors hover:text-fg">
-                    {t.footer.links[l.id]}
-                  </Link>
+                  {l.href.includes("#") ? (
+                    <a href={l.href} className="type-body text-fg-muted transition-colors hover:text-fg">
+                      {t.footer.links[l.id]}
+                    </a>
+                  ) : (
+                    <Link href={l.href} className="type-body text-fg-muted transition-colors hover:text-fg">
+                      {t.footer.links[l.id]}
+                    </Link>
+                  )}
                 </li>
               ))}
             </ul>

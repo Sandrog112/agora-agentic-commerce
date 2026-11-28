@@ -244,24 +244,6 @@ export type Assistant = {
   verify: { prompt: string; expect: string };
 };
 
-/* ------------------------------------------------------- prompts, pricing, faq */
-
-export type ExamplePrompt = { id: string; category: string; text: string };
-
-export type PricingTier = {
-  id: string;
-  name: string;
-  /** Marks name/price/features as placeholders on the page. */
-  placeholder: boolean;
-  blurb: string;
-  /** null = custom pricing ("Let's talk"). */
-  price: { monthly: number | null; yearly: number | null };
-  currency: Currency;
-  features: string[];
-  cta: { label: string; href: string };
-  highlighted?: boolean;
-};
-
-export type PricingComparisonRow = { label: string; values: (string | boolean)[] };
+/* ------------------------------------------------------------------- faq */
 
 export type FAQItem = { id: string; q: string; a: string };

@@ -49,6 +49,15 @@ export function ButtonLink({ href, variant = "primary", size = "md", className, 
       </a>
     );
   }
+  // Links to a section ("#connect", "/#pricing") are plain anchors: the browser scrolls there, and
+  // from another page it loads the home page straight at that section.
+  if (href.includes("#")) {
+    return (
+      <a href={href} className={classes} {...rest}>
+        {children}
+      </a>
+    );
+  }
   return (
     <Link href={href} className={classes} {...rest}>
       {children}

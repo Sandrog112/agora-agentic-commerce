@@ -35,9 +35,6 @@ export function WhyAgora() {
           );
         })}
       </ul>
-      <Reveal>
-        <p className="mt-5 text-[13px] text-fg-subtle">{w.note}</p>
-      </Reveal>
     </Section>
   );
 }

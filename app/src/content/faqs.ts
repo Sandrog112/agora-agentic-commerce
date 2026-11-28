@@ -22,7 +22,23 @@ export const shopperFaqs: FAQItem[] = [
   },
 ];
 
+/** Merchant questions, pricing included (one FAQ at the end of the "For merchants" part). */
 export const merchantFaqs: FAQItem[] = [
+  {
+    id: "price",
+    q: "How much does Agora cost?",
+    a: "Between $49 and $149 a month. Where you fall depends on your catalog size, the size of your business and what you need, such as how often your catalog is refreshed and which reports you want. We agree your price with you on a short call before you start. Shoppers never pay.",
+  },
+  {
+    id: "commission",
+    q: "Do you take a commission on sales?",
+    a: "No. You pay a monthly fee and nothing per order. Sales happen on your own site, and Agora never touches payments.",
+  },
+  {
+    id: "contract",
+    q: "Is there a contract?",
+    a: "No. You pay monthly and can cancel at any time.",
+  },
   {
     id: "refresh",
     q: "How often is my catalog updated?",
@@ -42,28 +58,5 @@ export const merchantFaqs: FAQItem[] = [
     id: "control",
     q: "Can I hide products or leave?",
     a: "Yes. Tell us which products or categories to leave out, or ask us to take your shop off Agora, and we'll do it.",
-  },
-];
-
-export const pricingFaqs: FAQItem[] = [
-  {
-    id: "shoppers",
-    q: "Do shoppers pay anything?",
-    a: "No. Connecting Agora to an assistant is free for shoppers. Only merchants pay.",
-  },
-  {
-    id: "commission",
-    q: "Do you take a commission on sales?",
-    a: "No. You pay a flat monthly plan. Sales happen on your own site, and Agora never touches payments.",
-  },
-  {
-    id: "change",
-    q: "Can I change plans later?",
-    a: "Yes. Move up or down at any time; the change applies from your next billing period.",
-  },
-  {
-    id: "contract",
-    q: "Is there a contract?",
-    a: "Monthly plans can be cancelled at any time. Yearly plans are billed once a year at a lower monthly price.",
   },
 ];

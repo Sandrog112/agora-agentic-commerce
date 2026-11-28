@@ -14,18 +14,22 @@ export function Section({
   labelledBy?: string;
 }) {
   return (
-    <section id={id} aria-labelledby={labelledBy} className={cn("relative py-24 sm:py-32 lg:py-40", className)}>
+    <section id={id} aria-labelledby={labelledBy} className={cn("relative py-24 sm:py-32 lg:py-36", className)}>
       <div className="container-page">{children}</div>
     </section>
   );
 }
 
+/** The amber label above a section title, set as a pill so it stands out. */
 export function Eyebrow({ children, className }: { children: ReactNode; className?: string }) {
   return (
-    <p className={cn("eyebrow flex items-center gap-2 text-accent-text", className)}>
-      <span aria-hidden className="flex gap-[3px]">
-        <span className="h-[5px] w-[9px] rounded-full bg-accent" />
-      </span>
+    <p
+      className={cn(
+        "eyebrow inline-flex items-center gap-2.5 rounded-full border border-accent-line bg-accent-soft px-3.5 py-1.5 text-accent-text",
+        className,
+      )}
+    >
+      <span aria-hidden className="h-[6px] w-[12px] shrink-0 rounded-full bg-accent" />
       {children}
     </p>
   );
@@ -50,12 +54,12 @@ export function SectionHeader({
   children?: ReactNode;
 }) {
   return (
-    <Reveal className={cn("max-w-2xl", align === "center" && "mx-auto text-center", className)}>
-      {eyebrow && <Eyebrow className={cn("mb-3", align === "center" && "justify-center")}>{eyebrow}</Eyebrow>}
-      <h2 id={id} className={cn("type-heading max-w-[17em] text-fg", align === "center" && "mx-auto")}>
+    <Reveal className={cn("max-w-3xl", align === "center" && "mx-auto text-center", className)}>
+      {eyebrow && <Eyebrow className="mb-5">{eyebrow}</Eyebrow>}
+      <h2 id={id} className={cn("type-heading max-w-[16em] text-fg", align === "center" && "mx-auto")}>
         {title}
       </h2>
-      {lead && <p className={cn("type-lead mt-4 max-w-[34rem] text-fg-muted", align === "center" && "mx-auto")}>{lead}</p>}
+      {lead && <p className={cn("type-lead-lg mt-5 max-w-[36rem] text-fg-muted", align === "center" && "mx-auto")}>{lead}</p>}
       {children}
     </Reveal>
   );

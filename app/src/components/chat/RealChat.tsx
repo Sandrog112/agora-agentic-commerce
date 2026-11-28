@@ -2,7 +2,7 @@
 
 import { ArrowUp, ArrowUpRight, ChevronDown, ChevronRight } from "lucide-react";
 import { motion } from "motion/react";
-import { Fragment, type ReactNode } from "react";
+import { Fragment, type ReactNode, type Ref } from "react";
 import { ProductImage } from "@/components/product/ProductImage";
 import { getProduct, getShop } from "@/content/shops";
 import type { ActivityStep, ProductPanel, Transcript } from "@/content/types";
@@ -46,15 +46,37 @@ function Appear({ at, children, className, y = 6 }: { at: number; children: Reac
   );
 }
 
-export function ChatWindow({ title, children }: { title: string; children: ReactNode }) {
+/**
+ * The chat window. With `heightClass` it has that fixed height and the conversation scrolls inside
+ * it, like a chat app (`bodyRef` is the scrolling part); without it, it grows with its content.
+ */
+export function ChatWindow({
+  title,
+  children,
+  heightClass,
+  bodyRef,
+}: {
+  title: string;
+  children: ReactNode;
+  heightClass?: string;
+  bodyRef?: Ref<HTMLDivElement>;
+}) {
   const r = t.chat.real;
   return (
-    <div className="flex h-full min-w-0 flex-col overflow-hidden rounded-[16px] border border-line bg-bg">
+    <div className={cn("flex min-w-0 flex-col overflow-hidden rounded-[16px] border border-line bg-bg", heightClass ?? "h-full")}>
       <div className="flex items-center gap-1 border-b border-line px-4 py-2.5 text-[13px] text-fg-muted">
         <span className="truncate">{title}</span>
         <ChevronDown aria-hidden className="size-3.5 shrink-0" />
       </div>
-      <div className="flex flex-1 flex-col gap-4 px-4 py-5 sm:px-5">{children}</div>
+      <div
+        ref={bodyRef}
+        className={cn(
+          "flex flex-1 flex-col gap-4 px-4 py-5 sm:px-5",
+          heightClass && "scrollbar-none min-h-0 overflow-y-auto overscroll-contain [mask-image:linear-gradient(to_bottom,transparent,black_20px,black_calc(100%-12px),transparent)]",
+        )}
+      >
+        {children}
+      </div>
       <div aria-hidden className="mx-3 mb-3 flex items-center justify-between rounded-[12px] border border-line-strong bg-surface px-3.5 py-2.5 text-[13px] text-fg-subtle">
         {r.reply}
         <span className="flex size-6 items-center justify-center rounded-[7px] bg-surface-3">
