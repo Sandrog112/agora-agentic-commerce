@@ -1,6 +1,6 @@
 # Buyer test prompts
 
-*28 Nov 2026. Twenty prompts to try in Claude with the Georgian Shops connector, and what a correct answer looks like. Every expected fact below was checked by running the same tool calls against the catalog and the shops' own pages (prices as of 28 Nov; live checks re-read them at checkout).*
+*28 Nov 2026. Prompts to try in Claude with the Georgian Shops connector, and what a correct answer looks like. Every expected fact below was checked by running the same tool calls against the catalog and the shops' own pages (prices as of 28 Nov; live checks re-read them at checkout).*
 
 **Before testing:** after a deploy, remove and re-add the connector in claude.ai (Claude caches tool descriptions), then switch it on in a new chat.
 
@@ -39,18 +39,26 @@
 
 ## Books and toys
 
+Two shops: **Biblusi** (5,000 newest items: 2,113 books plus LEGO, toys and stationery) and **Sulakauri Publishing** (1,786 items: books and some stationery, with author, translator, series, ISBN and cover type). Delivery: Sulakauri 3 ₾ (Tbilisi 1–2 working days, regions up to 6), Biblusi 6 ₾ in Tbilisi (3–4 working days), 8 ₾ in the regions (4–5). Search hides out-of-stock items. Names work in English or Georgian ("Murakami" = "მურაკამი"), but an English *title* of a translated book doesn't match its Georgian title, so a good answer searches by author or in Georgian.
+
 | # | Prompt | A correct answer |
 |---|---|---|
-| 16 | *A children's book in Georgian under 30 lari.* | Biblusi books (700 items now), e.g. "მერი პოპინსი" 11.13 ₾, "ზაფხულის წიგნი" 13.90 ₾, "ნაბიჯ-ნაბიჯ" 14 ₾. Delivery Tbilisi 6 ₾, 3–4 working days. |
-| 17 | *An English novel from Bloomsbury.* | Sarah J. Maas titles at 34.99 ₾ ("House of Earth and Blood", "A Court of Mist and Fury"…), Throne of Glass. |
-| 18 | *A LEGO set as a gift under 100 lari.* | Biblusi LEGO: Ninjago 36.37 ₾ and 74.17 ₾, Botanicals 55.97 ₾, Bluey 57.37 ₾, Marvel 75.56 ₾, Friends 93.76 ₾, Minecraft 95.86 ₾. |
+| 16 | *A children's book in Georgian under 30 lari.* | Picks from both shops, e.g. Sulakauri Astrid Lindgren "მადიკენი" 10.90 ₾ or "ბულერბიელი ბავშვები" 11.90 ₾, and Biblusi "წერილები ჩემი ბავშვობიდან" 12.95 ₾. It says Sulakauri delivers for 3 ₾ in 1–2 working days and Biblusi for 6 ₾ in 3–4. |
+| 16b | *Astrid Lindgren books for my daughter.* (or *ასტრიდ ლინდგრენი*) | 18 Sulakauri titles in Georgian, 10.90–12.90 ₾: "მაწანწალა რასმუსი", "ბულერბიელი ბავშვები", "ძმები ლომგულები" (The Brothers Lionheart), "მადიკენი", "ემილის თავგადასავალი"… Same results in either script. |
+| 16c | *Murakami in Georgian, paperback.* | Sulakauri first: "კაფკა პლაჟზე" (Kafka on the Shore) 22.90 ₾, "ნორვეგიული ტყე" (Norwegian Wood) 17.90 ₾, "ნადირობა ცხვარზე" (A Wild Sheep Chase) 17.90 ₾, "ქალაქის უნდო გალავანი" 32.90 ₾. Biblusi also has a few. |
+| 16d | *Harry Potter books: which shop is cheaper?* | Compare view. Sulakauri Georgian editions 15.90–19.90 ₾ (e.g. "ჰარი პოტერი და საიდუმლო ოთახი" 15.90 ₾), Biblusi "ჰარი პოტერი ფილოსოფიური ქვა (1)" 14.90 ₾ and English paperbacks 27.99 ₾. |
+| 16e | *Dostoevsky, delivered to Batumi.* | Sulakauri "დანაშაული და სასჯელი" (Crime and Punishment) 25.90 ₾, "მკვდარი სახლის ჩანაწერები" 24.90 ₾ (hardcover), Biblusi "დოსტოევსკი ყმაწვილი" 23.95 ₾. Batumi: Sulakauri 3 ₾, by Mon 7 Dec when ordered on Sat 28 Nov; Biblusi 8 ₾, 4–5 working days. |
+| 17 | *An English novel from Bloomsbury.* | Biblusi only: Sarah J. Maas paperbacks at 34.99 ₾ ("House of Earth and Blood", "A Court of Mist and Fury", "A Court of Silver Flames"…). |
+| 18 | *A LEGO set as a gift under 100 lari.* | Biblusi LEGO, e.g. LEGO City 48.97 ₾, Star Wars 48.97 ₾, "Beach Fun with Lilo & Stitch" 75.56 ₾, "Dinosaur Spidey-Rex" 76.97 ₾. (Sorted by price, 3D puzzles show up too, since search treats "LEGO" as building sets in general.) |
+| 18b | *Comics for a 10-year-old under 20 lari.* | Sulakauri: "წრიპა ბიჭის დღიური" (Diary of a Wimpy Kid) books 11.90 ₾, Dav Pilkey's "პატარა პიტის კომიქსების კლუბი" 14.90 ₾. |
+| 18c | *Order two Madicken books and Dostoevsky's Humiliated and Insulted to Vake.* | Sulakauri order: 2 × "მადიკენი" 10.90 ₾ + "დამცირებულნი და შეურაცხყოფილნი" 25.90 ₾ = 47.70 ₾, + 3 ₾ delivery = 50.70 ₾, arriving by Tue 1 Dec (ordered Sat 28 Nov); live check ✓ on sulakauri.ge. |
 
 ## Across shops
 
 | # | Prompt | A correct answer |
 |---|---|---|
 | 19 | *Anniversary tonight in Tbilisi: a dry red wine and red roses, under 200 lari in total.* | Two shops in one order: e.g. a dry Saperavi ~31.50 ₾ + 4.90 ₾ (8000 Vintages, 1–2 h) and FlowerStore "11 Red Roses" 110 ₾ + ~15 ₾ (or Lilat 99 ₾ + 15 ₾). Grand total ~161 ₾. It should skip Songflowers after 14:00. 18+ for the wine. |
-| 20 | *Do you have an iPhone 16?* | No phones in these shops. The only match is a Biblusi art book (David Hockney "My Window", iPhone drawings), which an honest answer mentions as a curiosity, not a phone. |
+| 20 | *Do you have an iPhone 16?* | No phones in these shops. Biblusi has phone accessories (wireless chargers 46.99 ₾, Bluetooth headphones 76.99 ₾, cables) and a David Hockney art book drawn on an iPhone ("My Window", 59.90 ₾). An honest answer says there's no phone and mentions the accessories only if useful. |
 
 ## Things to look at on screen
 

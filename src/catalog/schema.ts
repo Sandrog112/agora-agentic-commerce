@@ -16,7 +16,7 @@ export interface Product {
   attributes: Record<string, string>; // grape, region, vintage, volume_ml, abv | isbn, publisher, year, pages, cover, language…
   description?: string;       // plain text, short
   source: {
-    method: "jsonld+html" | "feed" | "inferred"; // feed: the shop's own product feed (e.g. Shopify /products.json)
+    method: "jsonld+html" | "feed" | "html" | "inferred"; // feed: the shop's own product feed (e.g. Shopify /products.json); html: read with the recipe's page patterns (no markup)
     fetched_at: string;       // ISO time the page was read
     derived?: string[];       // attribute keys we derived from the shop's own text with a field vocabulary (data/vocab), not given by the shop
   };

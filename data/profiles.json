@@ -196,7 +196,7 @@
       "this_shop": "/m/8000vintages/mcp",
       "all_shops": "/mcp"
     },
-    "profile_built_at": "2026-11-28T14:01:22.079Z"
+    "profile_built_at": "2026-11-28T15:29:26.053Z"
   },
   {
     "id": "biblusi",
@@ -217,83 +217,85 @@
       "platform": "Nuxt app",
       "pages_read": "/products/d+$",
       "sitemaps": [],
-      "product_pages_found": 700
+      "product_pages_found": 5000
     },
     "permission": {
       "robots_allows_us": true,
       "crawlers_blocked": []
     },
     "catalog": {
-      "products": 700,
-      "in_stock": 700,
+      "products": 5000,
+      "in_stock": 5000,
       "out_of_stock": 0,
       "stock_unknown": 0,
-      "with_photos": 700,
+      "with_photos": 5000,
       "price": {
-        "min": 1.5,
-        "median": 34.95,
-        "max": 1143.4,
+        "min": 0.15,
+        "median": 26.99,
+        "max": 1750,
         "currency": "GEL"
       },
       "categories": {
-        "other": 407,
-        "books": 293,
-        "georgian": 116,
-        "english": 112
+        "other": 2857,
+        "books": 2113,
+        "georgian": 1243,
+        "paperback": 965,
+        "hardcover": 474,
+        "english": 309
       },
-      "imported_at": "2026-11-28T13:13:26.395Z",
-      "discovered": 700,
+      "imported_at": "2026-11-28T15:29:17.995Z",
+      "discovered": 5000,
       "skipped": 0,
       "errors": 0
     },
     "highlights": [
       {
-        "id": "biblusi:28452",
-        "title": "20 ამბავი და კიდევ ერთიც",
-        "price": 11.9,
+        "id": "biblusi:28490",
+        "title": "ხაზებიანი ბლოკნოტი ი. ჩარკვიანი. ''მოვიდა დრო ''",
+        "price": 9.59,
         "currency": "GEL",
-        "image": "https://apiv1.biblusi.ge/storage/book/128Zc7ZgtfsnzbmHPwckJ1rVIBKTrfC4f3XJx8OK.jpg",
-        "url": "https://biblusi.ge/products/28452/20-ambavi-da-kidev-ertits"
+        "image": "https://apiv1.biblusi.ge/storage/book/ASdWjeQRhMi28vWrKn4qQXppKqmXc9bQrlHH27EY.jpg",
+        "url": "https://biblusi.ge/products/28490/khazebiani-bloknoti-i-charkviani-movida-dro"
       },
       {
-        "id": "biblusi:28287",
-        "title": "იზრუნე საკუთარ თავზე",
-        "price": 16.95,
+        "id": "biblusi:26826",
+        "title": "ბოსტანი კონფლიქტის ზონაში",
+        "price": 14.99,
         "currency": "GEL",
-        "image": "https://apiv1.biblusi.ge/storage/book/6CGoY50uRAYwAQRAunD3HNvVrT6WoxY4cFafCs5M.webp",
-        "url": "https://biblusi.ge/products/28287/%E1%83%98%E1%83%96%E1%83%A0%E1%83%A3%E1%83%9C%E1%83%94-%E1%83%A1%E1%83%90%E1%83%99%E1%83%A3%E1%83%97%E1%83%90%E1%83%A0-%E1%83%97%E1%83%90%E1%83%95%E1%83%96%E1%83%94"
+        "image": "https://apiv1.biblusi.ge/storage/book/jGHgnNBMRIpO7lIxVsqbL0TBt33HI0BwOTjwjXjL.jpg",
+        "url": "https://biblusi.ge/products/26826/bostani-konfliqtis-zonashi"
       },
       {
-        "id": "biblusi:28759",
-        "title": "უცხო",
-        "price": 27.99,
+        "id": "biblusi:8682",
+        "title": "პატრიარქის შემოდგომა",
+        "price": 21.42,
         "currency": "GEL",
-        "image": "https://apiv1.biblusi.ge/storage/book/vN4ah6umYOeLxvEHzGUpXAiatQ90kj7R8ZHGmPmE.jpg",
-        "url": "https://biblusi.ge/products/28759/utskho"
+        "image": "https://apiv1.biblusi.ge/storage/book/8w1otFa7BzBer9vwX91ssdBIux0KtCdKR0HMp2lc.jpg",
+        "url": "https://biblusi.ge/products/8682/patriarqis-shemodgoma"
       },
       {
-        "id": "biblusi:28350",
-        "title": "საახალწლო დეკორატიული ფიგურა - ჯამბაზი",
-        "price": 39.99,
+        "id": "biblusi:19569",
+        "title": "რბილი სათამაშო \"Easter \" ასორტიმენტში",
+        "price": 34.6,
         "currency": "GEL",
-        "image": "https://apiv1.biblusi.ge/storage/book/dUF6vm1gJi3m7nIWU5Z0vxB5mOaONFtEFSYu59vz.png",
-        "url": "https://biblusi.ge/products/28350/jambazi-tsiteli-40sm"
+        "image": "https://apiv1.biblusi.ge/storage/book/YPhTF2CAVyVtzpgZtn1MXYcvi64ZcO0eah0DVvT7.jpg",
+        "url": "https://biblusi.ge/products/19569/rbili-satamasho-easter-asortimentshi"
       },
       {
-        "id": "biblusi:28721",
-        "title": "ელექტრონული სამიზნე თამაში – Arcade Hover Shot",
-        "price": 69.97,
+        "id": "biblusi:28765",
+        "title": "ვეფხისტყაოსანი − შაირობა − თამაში ბარათებით",
+        "price": 59.95,
         "currency": "GEL",
-        "image": "https://apiv1.biblusi.ge/storage/book/dIE5Wlp9pSzLHpjaRGU7G4VgkX9X8bqeWURaERra.jpg",
-        "url": "https://biblusi.ge/products/28721/eleqtronuli-samizne-tamashi-arcade-hover-shot"
+        "image": "https://apiv1.biblusi.ge/storage/book/eBGhns1mmrc1NvH1CHp8Y1kOd0Na3sPthO8PcXYM.jpg",
+        "url": "https://biblusi.ge/products/28765/vefkhistyaosani-shairoba-tamashi-baratebit"
       },
       {
-        "id": "biblusi:28583",
-        "title": "Small Stories of Great Artists",
-        "price": 164.9,
+        "id": "biblusi:22758",
+        "title": "Disney Princess - არიელის თოჯინა აქსესუარებით",
+        "price": 158.35,
         "currency": "GEL",
-        "image": "https://apiv1.biblusi.ge/storage/book/IO1pCCZGaIZ1KSNjk3QdzVOgDGX0mm2RTP7ED5sE.jpg",
-        "url": "https://biblusi.ge/products/28583/small-stories-of-great-artists"
+        "image": "https://apiv1.biblusi.ge/storage/book/COHqyyYfe7ewM9dmgD68fWiYXqKaMGcnz8IV3SAe.jpg",
+        "url": "https://biblusi.ge/products/22758/disney-princess-arielis-tojina-aqsesuarebit"
       }
     ],
     "delivery": [
@@ -351,7 +353,7 @@
       "this_shop": "/m/biblusi/mcp",
       "all_shops": "/mcp"
     },
-    "profile_built_at": "2026-11-28T14:01:23.137Z"
+    "profile_built_at": "2026-11-28T15:29:27.176Z"
   },
   {
     "id": "flowerstore",
@@ -527,7 +529,7 @@
       "this_shop": "/m/flowerstore/mcp",
       "all_shops": "/mcp"
     },
-    "profile_built_at": "2026-11-28T14:01:23.362Z"
+    "profile_built_at": "2026-11-28T15:29:27.668Z"
   },
   {
     "id": "amelie",
@@ -700,7 +702,7 @@
       "this_shop": "/m/amelie/mcp",
       "all_shops": "/mcp"
     },
-    "profile_built_at": "2026-11-28T14:01:23.413Z"
+    "profile_built_at": "2026-11-28T15:29:27.824Z"
   },
   {
     "id": "montago",
@@ -836,7 +838,7 @@
       "this_shop": "/m/montago/mcp",
       "all_shops": "/mcp"
     },
-    "profile_built_at": "2026-11-28T14:01:23.999Z"
+    "profile_built_at": "2026-11-28T15:29:28.515Z"
   },
   {
     "id": "songflowers",
@@ -984,7 +986,7 @@
       "this_shop": "/m/songflowers/mcp",
       "all_shops": "/mcp"
     },
-    "profile_built_at": "2026-11-28T14:01:24.419Z"
+    "profile_built_at": "2026-11-28T15:29:31.095Z"
   },
   {
     "id": "camellia",
@@ -1130,7 +1132,7 @@
       "this_shop": "/m/camellia/mcp",
       "all_shops": "/mcp"
     },
-    "profile_built_at": "2026-11-28T14:01:24.612Z"
+    "profile_built_at": "2026-11-28T15:29:31.501Z"
   },
   {
     "id": "lilat",
@@ -1299,7 +1301,7 @@
       "this_shop": "/m/lilat/mcp",
       "all_shops": "/mcp"
     },
-    "profile_built_at": "2026-11-28T14:01:24.933Z"
+    "profile_built_at": "2026-11-28T15:29:31.928Z"
   },
   {
     "id": "orbeliani",
@@ -1469,7 +1471,7 @@
       "this_shop": "/m/orbeliani/mcp",
       "all_shops": "/mcp"
     },
-    "profile_built_at": "2026-11-28T14:01:24.978Z"
+    "profile_built_at": "2026-11-28T15:29:32.178Z"
   },
   {
     "id": "wineland",
@@ -1643,7 +1645,7 @@
       "this_shop": "/m/wineland/mcp",
       "all_shops": "/mcp"
     },
-    "profile_built_at": "2026-11-28T14:01:25.191Z"
+    "profile_built_at": "2026-11-28T15:29:32.565Z"
   },
   {
     "id": "winedelivery",
@@ -1810,7 +1812,7 @@
       "this_shop": "/m/winedelivery/mcp",
       "all_shops": "/mcp"
     },
-    "profile_built_at": "2026-11-28T14:01:25.350Z"
+    "profile_built_at": "2026-11-28T15:29:32.911Z"
   },
   {
     "id": "alcozon",
@@ -2000,6 +2002,460 @@
       "this_shop": "/m/alcozon/mcp",
       "all_shops": "/mcp"
     },
-    "profile_built_at": "2026-11-28T14:01:25.881Z"
+    "profile_built_at": "2026-11-28T15:29:33.725Z"
+  },
+  {
+    "id": "leonidas",
+    "name": "Leonidas Georgia",
+    "name_ka": "ლეონიდასი",
+    "website": "https://www.belgianchocolate.ge",
+    "logo": "http://www.belgianchocolate.ge/cdn/shop/files/Leonidas_logo_google.png?height=628&pad_color=ffffff&v=1758753905&width=1200",
+    "sells": "Belgian chocolate shop in Tbilisi (Leonidas, since 1913): pralines, gift boxes and sets, chocolate figures, advent calendars and seasonal New Year collections.",
+    "city": "Tbilisi (39 Irakli Abashidze St)",
+    "languages": [
+      "Georgian"
+    ],
+    "catalog_language": "Georgian",
+    "status": "live",
+    "source": {
+      "kind": "website",
+      "read_method": "the shop's product feed (Shopify /products.json)",
+      "platform": "Shopify",
+      "pages_read": "whole sitemap",
+      "sitemaps": [],
+      "product_pages_found": 1
+    },
+    "permission": {
+      "robots_allows_us": true,
+      "crawlers_blocked": []
+    },
+    "catalog": {
+      "products": 70,
+      "in_stock": 61,
+      "out_of_stock": 9,
+      "stock_unknown": 0,
+      "with_photos": 70,
+      "price": {
+        "min": 14.26,
+        "median": 35,
+        "max": 305,
+        "currency": "GEL"
+      },
+      "categories": {
+        "chocolate": 70
+      },
+      "imported_at": "2026-11-28T14:10:17.796Z",
+      "discovered": 1,
+      "skipped": 0,
+      "errors": 0
+    },
+    "highlights": [
+      {
+        "id": "leonidas:16028390359409",
+        "title": "ლოლიპოპი - პანდა",
+        "price": 18,
+        "currency": "GEL",
+        "image": "https://cdn.shopify.com/s/files/1/0954/2631/4609/files/1_fe3d5959-b76c-4d0f-9ac3-a519f9aa793e.webp?v=1790525968",
+        "url": "https://www.belgianchocolate.ge/products/ლოლიპოპი-პანდა"
+      },
+      {
+        "id": "leonidas:15260016738673",
+        "title": "ქოქოსის ბარი რძიანი შოკოლადით, 80 გრ.",
+        "price": 21.41,
+        "currency": "GEL",
+        "image": "https://cdn.shopify.com/s/files/1/0954/2631/4609/files/BuceCocoMilk_1.webp?v=1772923059",
+        "url": "https://www.belgianchocolate.ge/products/coconut-bar-milk-chocolate-80g"
+      },
+      {
+        "id": "leonidas:15260001403249",
+        "title": "ვეგანური შოკოლადის ფილა ბრინჯის სიროფით, 100 გრ.",
+        "price": 31.42,
+        "currency": "GEL",
+        "image": "https://cdn.shopify.com/s/files/1/0954/2631/4609/files/Vegan_Rice_Syrup_web.webp?v=1775402449",
+        "url": "https://www.belgianchocolate.ge/products/vegan-chocolate-bar-rice-syrup-100g"
+      },
+      {
+        "id": "leonidas:15264650985841",
+        "title": "ლიქიორიანი შოკოლადების მინი ასორტი (100–200 გრ.)",
+        "price": 35,
+        "currency": "GEL",
+        "image": "https://cdn.shopify.com/s/files/1/0954/2631/4609/files/Pureliquires_1.webp?v=1775832745",
+        "url": "https://www.belgianchocolate.ge/products/alcohol-chocolate-mixed-set-100g"
+      },
+      {
+        "id": "leonidas:15259477115249",
+        "title": "შოკოლადის ნაკრები \"ამორე\"",
+        "price": 85,
+        "currency": "GEL",
+        "image": "https://cdn.shopify.com/s/files/1/0954/2631/4609/files/Metal_Heart_2.webp?v=1775422640",
+        "url": "https://www.belgianchocolate.ge/products/chocolate-set-metal-heart"
+      },
+      {
+        "id": "leonidas:16133408981361",
+        "title": "საშობაო კალენდარი",
+        "price": 185,
+        "currency": "GEL",
+        "image": "https://cdn.shopify.com/s/files/1/0954/2631/4609/files/k2_1.webp?v=1794167792",
+        "url": "https://www.belgianchocolate.ge/products/საშობაო-კალენდარი"
+      }
+    ],
+    "delivery": [
+      {
+        "area": "Tbilisi",
+        "price_gel": null,
+        "eta": "Same day if ordered before 15:00; otherwise the next working day",
+        "note": "Delivery only within Tbilisi. The fee isn't stated on the terms page (to confirm)."
+      }
+    ],
+    "payment": [
+      "Online, through electronic payment systems on the shop's checkout"
+    ],
+    "order_channels": [
+      {
+        "kind": "website",
+        "address": "https://www.belgianchocolate.ge"
+      },
+      {
+        "kind": "whatsapp",
+        "address": "https://wa.me/995551452266"
+      },
+      {
+        "kind": "phone",
+        "address": "+995 551 45 22 66"
+      },
+      {
+        "kind": "instagram",
+        "address": "https://www.instagram.com/leonidas_georgia",
+        "note": "DM"
+      }
+    ],
+    "contact": {
+      "phone": "+995 551 45 22 66",
+      "address": [
+        "39 Irakli Abashidze St, Tbilisi 0179"
+      ]
+    },
+    "socials": {
+      "facebook": "https://www.facebook.com/LeonidasGeorgiaOfficial",
+      "instagram": "https://www.instagram.com/leonidas_georgia",
+      "whatsapp": "https://wa.me/995551452266"
+    },
+    "policies": {
+      "terms": "https://www.belgianchocolate.ge/pages/terms-and-conditions",
+      "contact": "https://www.belgianchocolate.ge/pages/contact",
+      "about": "https://www.belgianchocolate.ge/pages/about-us"
+    },
+    "mcp": {
+      "this_shop": "/m/leonidas/mcp",
+      "all_shops": "/mcp"
+    },
+    "profile_built_at": "2026-11-28T15:29:34.049Z"
+  },
+  {
+    "id": "chocola",
+    "name": "Chocola",
+    "website": "https://chocola.ge",
+    "logo": "https://cdn.chocola.ge/products/b2ff6f07-237c-4821-acd2-c55db7e0c137/8ddc4ab9-753b-40af-a816-3d069b8d07d7.webp",
+    "sells": "Handmade chocolate from Kutaisi: chocolate bars (also build-your-own), bonbons and assortments, made in small batches from real cocoa; custom and holiday orders, chocolate fountains for events.",
+    "city": "Kutaisi (shops for pickup); ships across Georgia",
+    "languages": [
+      "Georgian",
+      "English"
+    ],
+    "catalog_language": "Georgian",
+    "status": "live",
+    "source": {
+      "kind": "website",
+      "read_method": "product markup (schema.org JSON-LD)",
+      "platform": "custom",
+      "pages_read": "/products/",
+      "sitemaps": [
+        "https://chocola.ge/sitemap.xml"
+      ],
+      "product_pages_found": 37
+    },
+    "permission": {
+      "robots_allows_us": true,
+      "crawlers_blocked": []
+    },
+    "catalog": {
+      "products": 37,
+      "in_stock": 5,
+      "out_of_stock": 32,
+      "stock_unknown": 0,
+      "with_photos": 37,
+      "price": {
+        "min": 2,
+        "median": 14.95,
+        "max": 42,
+        "currency": "GEL"
+      },
+      "categories": {
+        "chocolate": 37
+      },
+      "imported_at": "2026-11-28T14:10:53.195Z",
+      "discovered": 37,
+      "skipped": 0,
+      "errors": 0
+    },
+    "highlights": [
+      {
+        "id": "chocola:CHOCO-D-7",
+        "title": "ჩოკოლა ლუკმა",
+        "price": 2,
+        "currency": "GEL",
+        "image": "https://cdn.chocola.ge/products/b2ff6f07-237c-4821-acd2-c55db7e0c137/8ddc4ab9-753b-40af-a816-3d069b8d07d7.webp",
+        "url": "https://chocola.ge/products/%E1%83%A9%E1%83%9D%E1%83%99%E1%83%9D%E1%83%9A%E1%83%90-%E1%83%9A%E1%83%A3%E1%83%99%E1%83%9B%E1%83%90"
+      },
+      {
+        "id": "chocola:CHOCO-DUBAI-BEAR-S",
+        "title": "პატარა დუბაის დათუნია",
+        "price": 10.7,
+        "currency": "GEL",
+        "image": "https://cdn.chocola.ge/products/fb200fc8-d6e8-4af3-b4d2-44c904292bc5/d86fae8b-e181-4e98-a46b-e217c454cc45.webp",
+        "url": "https://chocola.ge/products/%E1%83%93%E1%83%A3%E1%83%91%E1%83%90%E1%83%98%E1%83%A1-%E1%83%A8%E1%83%9D%E1%83%99%E1%83%9D%E1%83%9A%E1%83%90%E1%83%93%E1%83%98-%E1%83%9E%E1%83%90%E1%83%A2%E1%83%90%E1%83%A0%E1%83%90-%E1%83%93%E1%83%90%E1%83%97%E1%83%95%E1%83%98%E1%83%A1-%E1%83%A4%E1%83%9D%E1%83%A0%E1%83%9B%E1%83%98%E1%83%97"
+      },
+      {
+        "id": "chocola:ROSE-D-100",
+        "title": "შავი შოკოლადის ბონბონები",
+        "price": 14.95,
+        "currency": "GEL",
+        "image": "https://cdn.chocola.ge/products/481e53e0-215b-4e9a-ad89-5f16b91a2147/2213d201-41fd-4caa-8df3-a837de924fc3.webp",
+        "url": "https://chocola.ge/products/%E1%83%A8%E1%83%90%E1%83%95%E1%83%98-%E1%83%A8%E1%83%9D%E1%83%99%E1%83%9D%E1%83%9A%E1%83%90%E1%83%93%E1%83%98%E1%83%A1-%E1%83%91%E1%83%9D%E1%83%9C%E1%83%91%E1%83%9D%E1%83%9C%E1%83%94%E1%83%91%E1%83%98-100-%E1%83%92%E1%83%A0%E1%83%90%E1%83%9B%E1%83%98"
+      },
+      {
+        "id": "chocola:CHOCO-M-100",
+        "title": "რძიანი შოკოლადის ფილა (100გ)",
+        "price": 14.95,
+        "currency": "GEL",
+        "image": "https://cdn.chocola.ge/products/a9b26a28-c261-42bc-890a-cc25b4ee44e9/24b7c6ca-77e2-4e61-97c0-66d4a4ee8b32.webp",
+        "url": "https://chocola.ge/products/%E1%83%A0%E1%83%AB%E1%83%98%E1%83%90%E1%83%9C%E1%83%98-%E1%83%A8%E1%83%9D%E1%83%99%E1%83%9D%E1%83%9A%E1%83%90%E1%83%93%E1%83%98%E1%83%A1-%E1%83%A4%E1%83%98%E1%83%9A%E1%83%90-100%E1%83%92"
+      },
+      {
+        "id": "chocola:CHOCO-DUBAI-200",
+        "title": "დუბაის შოკოლადი 200გ",
+        "price": 36.95,
+        "currency": "GEL",
+        "image": "https://cdn.chocola.ge/products/ba5cdf3a-ea30-4d00-96e3b-dc49cfcdf087/9126a069-622a-43bc-b0c9-6701527620a4.webp",
+        "url": "https://chocola.ge/products/%E1%83%93%E1%83%A3%E1%83%91%E1%83%90%E1%83%98%E1%83%A1-%E1%83%A8%E1%83%9D%E1%83%99%E1%83%9D%E1%83%9A%E1%83%90%E1%83%93%E1%83%98-200%E1%83%92"
+      }
+    ],
+    "delivery": [
+      {
+        "area": "All of Georgia",
+        "price_gel": null,
+        "eta": "to confirm",
+        "note": "The FAQ says delivery is across Georgia; price and time aren't stated (to confirm)."
+      },
+      {
+        "area": "Pickup from the shops (Kutaisi)",
+        "price_gel": 0,
+        "eta": "—",
+        "note": "Pickup from the shops is possible."
+      }
+    ],
+    "payment": [
+      "On the shop's own checkout (methods to confirm)"
+    ],
+    "order_channels": [
+      {
+        "kind": "website",
+        "address": "https://chocola.ge"
+      },
+      {
+        "kind": "phone",
+        "address": "+995 595 65 45 27"
+      },
+      {
+        "kind": "instagram",
+        "address": "https://www.instagram.com/chocola.ge",
+        "note": "DM"
+      }
+    ],
+    "contact": {
+      "phone": "+995 595 65 45 27"
+    },
+    "socials": {
+      "instagram": "https://www.instagram.com/chocola.ge",
+      "facebook": "https://www.facebook.com/chocola.georgia",
+      "tiktok": "https://www.tiktok.com/@chocola.ge"
+    },
+    "policies": {
+      "faq": "https://chocola.ge/faq",
+      "about": "https://chocola.ge/about",
+      "custom_orders": "https://chocola.ge/custom-orders"
+    },
+    "notes": "Custom bars can be designed in the site's online studio (/create); custom orders also via Facebook, Instagram or WhatsApp.",
+    "mcp": {
+      "this_shop": "/m/chocola/mcp",
+      "all_shops": "/mcp"
+    },
+    "profile_built_at": "2026-11-28T15:29:34.528Z"
+  },
+  {
+    "id": "sulakauri",
+    "name": "Sulakauri Publishing",
+    "name_ka": "სულაკაურის გამომცემლობა",
+    "website": "https://sulakauri.ge",
+    "logo": "https://sulakauri.ge/uploads/2024/10/phreviu-1.png",
+    "sells": "Georgian publisher and bookshop chain: about 1,900 books in Georgian (translated and Georgian fiction, world classics, non-fiction, children's and teen books, school and English-learning books), plus some stationery.",
+    "city": "Tbilisi (Aghmashenebeli Ave 150); 11 bookshops in Tbilisi, Batumi, Kutaisi, Rustavi and Gori",
+    "hours": "Bookshops in malls (Axis Towers, East Point, Gldani Mall, City Mall Saburtalo, Galleria Tbilisi, Gori, Kutaisi, Rustavi) open daily 10:00–22:00; Tsintsadze, Chavchavadze and Batumi branches Mon–Sat 10:00–20:00, Sun 11:00–19:00.",
+    "languages": [
+      "Georgian"
+    ],
+    "catalog_language": "Georgian",
+    "status": "live",
+    "source": {
+      "kind": "website",
+      "read_method": "the product pages, read with patterns in the recipe (the site has no product markup)",
+      "platform": "WooCommerce",
+      "pages_read": "/wignebi/[/]+/?$",
+      "sitemaps": [
+        "https://sulakauri.ge/product-sitemap.xml",
+        "https://sulakauri.ge/product-sitemap2.xml"
+      ],
+      "product_pages_found": 1864
+    },
+    "permission": {
+      "robots_allows_us": true,
+      "crawlers_blocked": []
+    },
+    "catalog": {
+      "products": 1786,
+      "in_stock": 1248,
+      "out_of_stock": 538,
+      "stock_unknown": 0,
+      "with_photos": 1786,
+      "price": {
+        "min": 0.4,
+        "median": 11.9,
+        "max": 189.9,
+        "currency": "GEL"
+      },
+      "categories": {
+        "books": 1534,
+        "paperback": 1190,
+        "children": 626,
+        "fiction": 402,
+        "education": 376,
+        "translated": 285,
+        "hardcover": 260,
+        "children's fiction": 250,
+        "stationery": 226,
+        "study aids": 210,
+        "georgian authors": 158,
+        "nonfiction": 100,
+        "illustrated": 87,
+        "baby": 62,
+        "comics": 48,
+        "teen": 38
+      },
+      "imported_at": "2026-11-28T14:55:17.691Z",
+      "discovered": 1864,
+      "skipped": 78,
+      "errors": 0
+    },
+    "highlights": [
+      {
+        "id": "sulakauri:110157",
+        "title": "საშლელიანი კალამი Frozen",
+        "price": 5.5,
+        "currency": "GEL",
+        "image": "https://sulakauri.ge/uploads/2026/08/sashleliani-kalami-Frozen-1.webp",
+        "url": "https://sulakauri.ge/wignebi/sashleliani-kalami-frozen/"
+      },
+      {
+        "id": "sulakauri:51299",
+        "title": "პატარა ქვეყანა",
+        "price": 9.5,
+        "currency": "GEL",
+        "image": "https://sulakauri.ge/uploads/2023/11/patara-qveqhana.webp",
+        "url": "https://sulakauri.ge/wignebi/patara-qveqhana/"
+      },
+      {
+        "id": "sulakauri:52127",
+        "title": "მსოფლიოს გარშემო: თავსატეხები (დაწერე და წაშალე)",
+        "price": 10.9,
+        "currency": "GEL",
+        "image": "https://sulakauri.ge/uploads/2023/11/msophlios-garshemo.webp",
+        "url": "https://sulakauri.ge/wignebi/msophlios-garshemo-thavsatekhebi-datsere-da-tsashale/"
+      },
+      {
+        "id": "sulakauri:74693",
+        "title": "ჩემი პირველი სტიკერებიანი წიგნი – დედამიწა",
+        "price": 12.9,
+        "currency": "GEL",
+        "image": "https://sulakauri.ge/uploads/2024/09/chemi-pirveli-stikerebiani-tsigni-dedamitsa.webp",
+        "url": "https://sulakauri.ge/wignebi/chemi-pirveli-stikerebiani-tsigni-dedamitsa/"
+      },
+      {
+        "id": "sulakauri:51020",
+        "title": "ჰარი პოტერი და აზკაბანის ტყვე",
+        "price": 15.9,
+        "currency": "GEL",
+        "image": "https://sulakauri.ge/uploads/2023/11/hari-poteri-da-azkabanis-tqhve.webp",
+        "url": "https://sulakauri.ge/wignebi/hari-poteri-da-azkabanis-tqhve/"
+      },
+      {
+        "id": "sulakauri:111930",
+        "title": "მაგიდის კალენდარი 2027 – მუმინები",
+        "price": 27.9,
+        "currency": "GEL",
+        "image": "https://sulakauri.ge/uploads/2026/10/CS27003.webp",
+        "url": "https://sulakauri.ge/wignebi/magidis-kalendari-2027-muminebi/"
+      }
+    ],
+    "delivery": [
+      {
+        "area": "Tbilisi",
+        "price_gel": 3,
+        "eta": "1–2 working days",
+        "note": "FAQ: delivery costs 3 GEL; books arrive in Tbilisi on the second working day after the order (the terms page says the next working day)."
+      },
+      {
+        "area": "Regions of Georgia",
+        "price_gel": 3,
+        "eta": "up to 6 working days",
+        "note": "FAQ: 3 GEL delivery (no separate regional price is stated); regions within 6 working days at most."
+      }
+    ],
+    "payment": [
+      "Bank card on the shop's own checkout (Visa, MasterCard or American Express from any bank in Georgia)",
+      "Bank transfer (the account is emailed; the order is accepted once the money arrives)"
+    ],
+    "order_channels": [
+      {
+        "kind": "website",
+        "address": "https://sulakauri.ge"
+      },
+      {
+        "kind": "phone",
+        "address": "+995 32 291 11 65"
+      }
+    ],
+    "contact": {
+      "phone": "+995 32 291 11 65",
+      "address": [
+        "Aghmashenebeli Ave 150, Tbilisi (info@sulakauri.ge)"
+      ]
+    },
+    "socials": {
+      "facebook": "https://www.facebook.com/sulakauripublishing",
+      "instagram": "https://www.instagram.com/sulakauri_publishing",
+      "youtube": "https://www.youtube.com/user/Sulakauripublishing"
+    },
+    "policies": {
+      "terms": "https://sulakauri.ge/tsesebi-da-pirobebi/",
+      "faq": "https://sulakauri.ge/kithkhva-pasukhi/",
+      "stores": "https://sulakauri.ge/tsignis-maghazia/",
+      "contact": "https://sulakauri.ge/chven-shesakheb/kontaqti/"
+    },
+    "notes": "Returns within 14 days of delivery. Loyalty points: 1 point per 1 GEL spent, 20 points = 1 GEL off. New Year schedule (FAQ): Tbilisi orders placed by 29 Dec arrive on 30 Dec; regional orders placed by 26 Dec arrive by 31 Dec; deliveries resume after 8 Jan.",
+    "mcp": {
+      "this_shop": "/m/sulakauri/mcp",
+      "all_shops": "/mcp"
+    },
+    "profile_built_at": "2026-11-28T15:29:34.954Z"
   }
 ]

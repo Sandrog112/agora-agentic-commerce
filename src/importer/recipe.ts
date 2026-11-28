@@ -26,6 +26,20 @@ export interface Recipe {
     feed?: { kind: "shopify"; url?: string }; // read the shop's product feed instead of its pages (see shopify.ts)
   };
   fields?: { title?: ("og:title" | "jsonld.name" | "h1")[]; title_strip?: string }; // title_strip: regex removed from titles, e.g. " - Shop Name$"
+  // For sites without product markup (no JSON-LD): regexes on the page's HTML, the first capture group is the value.
+  // Used only when a page has no JSON-LD product. Missing title/image/description fall back to og: tags.
+  page?: {
+    title?: string;
+    price: string;                       // the current price, e.g. "<p class=\"price\">(?:<ins>)?.*?<bdi>([\\d.,]+)"; "8,90" → 8.90
+    regular_price?: string;              // the price before a sale (kept as attributes.regular_price when higher)
+    in_stock?: string;                   // matches → in stock
+    out_of_stock?: string;               // matches → out of stock (checked first)
+    sku?: string;                        // the shop's id; otherwise a hash of the URL
+    image?: string;
+    description?: string;
+    categories?: string;                 // each match's capture group, split on spaces and commas, gives slugs mapped like URL segments (category.exact/prefix/suffix), e.g. the product's CSS classes
+    attributes?: Record<string, string>; // our key → regex; every match is kept, joined with ", "
+  };
   attributes?: Record<string, string>;   // label on the page → our key, e.g. { "Vintage Year": "vintage" }; {} = take none (a site whose only pairs are option pickers)
   category?: {
     base?: string[];                     // e.g. ["wine"]
@@ -56,7 +70,10 @@ export function saveRecipe(r: Recipe) {
   if (!r.merchant_id || !/^[a-z0-9-]+$/.test(r.merchant_id)) throw new Error("merchant_id must be lowercase letters, digits, dashes");
   if (!/^https?:\/\//.test(r.website)) throw new Error("website must be an absolute URL");
   if (!r.discovery?.sitemaps?.length && !r.discovery?.listing && !r.discovery?.feed) throw new Error("discovery needs sitemaps, listing or feed");
-  for (const rx of [...(r.discovery.include ?? []), ...(r.discovery.exclude ?? []), ...(r.category?.by_attribute ?? []).map(b => b.match ?? ""), ...(r.category?.by_title ?? []).map(b => b.match)]) new RegExp(rx); // throws on a bad regex
+  const pg = r.page;
+  if (pg && !pg.price) throw new Error("page needs a price pattern");
+  const pageRx = pg ? [pg.title, pg.price, pg.regular_price, pg.in_stock, pg.out_of_stock, pg.sku, pg.image, pg.description, pg.categories, ...Object.values(pg.attributes ?? {})] : [];
+  for (const rx of [...(r.discovery.include ?? []), ...(r.discovery.exclude ?? []), ...(r.category?.by_attribute ?? []).map(b => b.match ?? ""), ...(r.category?.by_title ?? []).map(b => b.match), ...pageRx.map(x => x ?? "")]) new RegExp(rx); // throws on a bad regex
   r.website = new URL(r.website).origin;
   mkdirSync(RECIPES(), { recursive: true });
   writeFileSync(join(RECIPES(), `${r.merchant_id}.json`), JSON.stringify(r, null, 2));
@@ -74,13 +91,13 @@ export async function sitemapUrls(url: string, depth = 0): Promise<string[]> {
   return locs;
 }
 
-export function categoryFor(recipe: Recipe, url: string): string[] {
+export function categoryFor(recipe: Recipe, url: string, extraSegments: string[] = []): string[] {
   const c = recipe.category ?? {};
   const segs = new URL(url).pathname.split("/").filter(Boolean).slice(0, -1);
   const base = (segs[0] && c.base_by_first_segment?.[segs[0]]) || c.base || [];
   const out = new Set<string>(base);
   const byLen = (o?: Record<string, string>) => Object.entries(o ?? {}).sort((a, b) => b[0].length - a[0].length);
-  for (const s of segs) {
+  for (const s of [...segs, ...extraSegments]) {
     if (c.exact?.[s]) { out.add(c.exact[s]); continue; }
     const p = byLen(c.prefix).find(([k]) => s.startsWith(k));
     const x = byLen(c.suffix).find(([k]) => s.endsWith(k) && s !== k);
@@ -111,6 +128,16 @@ export function cleanTitle(raw: string, siteName?: string): string {
   return title.replace(new RegExp(`\\s*[-–—|:]\\s*${site}\\s*$`, "i"), "").trim() || title;
 }
 
+/** A price as a page shows it: "8,90&nbsp;₾", "1 250,00", "1,250.00" → a number. */
+export function pagePrice(s?: string): number | null {
+  if (!s) return null;
+  let t = unescapeHtml(stripTags(s)).replace(/[\s  ]/g, "").replace(/[^\d.,]/g, "");
+  if (t.includes(",") && t.includes(".")) t = t.lastIndexOf(",") > t.lastIndexOf(".") ? t.replace(/\./g, "").replace(",", ".") : t.replace(/,/g, "");
+  else if (/,\d{1,2}$/.test(t)) t = t.replace(/,(?=\d{1,2}$)/, ".").replace(/,/g, "");
+  else t = t.replace(/,/g, "");
+  return toPrice(t);
+}
+
 function withQuery(url: string, q?: string) {
   if (!q) return url;
   const u = new URL(url);
@@ -128,6 +155,54 @@ export function recipeImporter(recipe: Recipe): Importer {
     const path = new URL(u).pathname;
     return (!inc.length || inc.some(r => r.test(path))) && !exc.some(r => r.test(path));
   };
+
+  // Pages without product markup: read each field with the recipe's page patterns.
+  function fromPage(url: string, html: string, fetchedAt: string): Product | null {
+    const p = recipe.page!;
+    const first = (rx?: string) => { if (!rx) return undefined; const m = html.match(new RegExp(rx)); return m ? (m[1] ?? m[0]) : undefined; };
+    const all = (rx: string) => [...html.matchAll(new RegExp(rx, "g"))].map(m => m[1] ?? m[0]);
+    const price = pagePrice(first(p.price));
+    if (price === null) return null;
+
+    const siteName = metaContent(html, "og:site_name");
+    const og = metaContent(html, "og:title");
+    const h1 = (html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/i) || [])[1];
+    const raw = first(p.title) ?? (og && og !== siteName ? og : undefined) ?? (h1 ? stripTags(h1) : undefined);
+    if (!raw) return null;
+    let title = cleanTitle(stripTags(raw), siteName);
+    if (recipe.fields?.title_strip) title = title.replace(new RegExp(recipe.fields.title_strip, "i"), "").trim() || title;
+
+    const attributes: Record<string, string> = {};
+    for (const [key, rx] of Object.entries(p.attributes ?? {})) {
+      const vs = [...new Set(all(rx).map(v => stripTags(v)).filter(Boolean))];
+      if (vs.length) attributes[key] = vs.join(", ");
+    }
+    const was = pagePrice(first(p.regular_price));
+    if (was !== null && was > price) attributes.regular_price = was.toFixed(2);
+
+    const page = (canonicalUrl(html) || url).split(/[?#]/)[0];
+    const category = new Set(categoryFor(recipe, page, p.categories ? all(p.categories).flatMap(s => s.split(/[\s,]+/)).filter(Boolean) : []));
+    categoryRules(recipe, attributes, title).forEach(w => category.add(w));
+    if (!category.size) (recipe.category?.fallback ?? []).forEach(w => category.add(w));
+    const sku = first(p.sku) ?? createHash("sha1").update(page).digest("hex").slice(0, 12);
+    const image = first(p.image) ?? metaContent(html, "og:image");
+    const description = first(p.description) ?? metaContent(html, "og:description");
+    const product: Product = {
+      id: `${recipe.merchant_id}:${sku}`,
+      merchant_id: recipe.merchant_id,
+      source_id: sku,
+      url: new URL(page, recipe.website).toString(),
+      title,
+      category: [...category],
+      price: { amount: price, currency: (recipe.currency_default || "GEL") as Product["price"]["currency"] },
+      in_stock: p.out_of_stock && new RegExp(p.out_of_stock).test(html) ? false : p.in_stock && new RegExp(p.in_stock).test(html) ? true : null,
+      images: image ? [new URL(unescapeHtml(image), recipe.website).toString()] : [],
+      attributes,
+      description: description ? stripTags(description).slice(0, 600) || undefined : undefined,
+      source: { method: "html", fetched_at: fetchedAt },
+    };
+    return vocab ? tagProduct(product, vocab) : product;
+  }
 
   return {
     merchantId: recipe.merchant_id,
@@ -159,7 +234,7 @@ export function recipeImporter(recipe: Recipe): Importer {
 
     parse(url, html, fetchedAt) {
       const ld = jsonLdProducts(html)[0];
-      if (!ld) return null;
+      if (!ld) return recipe.page ? fromPage(url, html, fetchedAt) : null;
       const offer = firstOffer(ld);
       const price = toPrice(offer.price ?? offer.lowPrice);
       if (price === null) return null;

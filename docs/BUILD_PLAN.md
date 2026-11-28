@@ -21,7 +21,7 @@ Tick boxes as you go. Each milestone ends with something you can show.
 ## M1 — Full imports, clean data
 
 - [x] 8000 Vintages: full import. About a quarter of sitemap URLs are 404 (removed wines); counted, not fixed.
-- [ ] Biblusi: full import (raise `discovery.listing.max_pages` to 900, ~6 h at 1 page/s). Now 240 pages (~6,000 newest items).
+- [ ] Biblusi: full import (raise `discovery.listing.max_pages` to 900, ~6 h at 1 page/s). 5,000 newest items imported on 28 Nov (2,113 books); 240 listing pages now.
 - [x] Titles: stray leading punctuation removed (",კაშია"); 8000 Vintages gift certificates filed as `gift card`, not `wine`.
 - [x] Biblusi: details table. `cover: "660"` was the shop's own page, not our bug; the importer never takes a known label as a value.
 - [x] Biblusi: category. The shop also sells toys and stationery, so `category.by_attribute` gives `books` (978/979 ISBN, publisher or book language) or `other`.
@@ -82,7 +82,8 @@ Tick boxes as you go. Each milestone ends with something you can show.
 - [ ] Biblusi: `title_en` and English categories, translated at import time and marked `source.method: "inferred"`.
 - [x] Search across scripts and typos: Georgian script is transliterated (საფერავი = Saperavi, ქვევრი = qvevri), near-misses match (saperavy), rare words weigh more than common ones, numbers match whole (50 ≠ 750ml); `sort`, `offset`, `total` and facets for browsing.
 - [ ] Wine: normalise grape and region spellings in the data itself (Saperavi/საფერავი, Kakheti/კახეთი).
-- [ ] Read product pages that have no structured data, on one more site, to show the approach generalises.
+- [x] Read product pages that have no structured data: recipe `page` patterns (regexes on the HTML), first used for Sulakauri Publishing (1,786 items, author/translator/series/ISBN). Admin `read_page` has `html_around` for writing them.
+- [x] Book cover type as category words (`hardcover`, `paperback`) for both book shops; "plush" no longer matches softcover books, "poetry" no longer matches dictionaries.
 
 ## M6 — Demo
 

@@ -16,7 +16,7 @@ Onboarded through the admin MCP flow on 27 Nov 2026. Recipe: `data/recipes/biblu
 
 - Listing: `https://biblusi.ge/products?page=N`, 25 items per page, newest first, about 857 pages (≈21,400 items) in Nov 2026. Category listings look like `/products?page=1&category=291&category_id=310`.
 - Product links on the listing: `href="/products/<id>"` (canonical form `/products/<id>/<slug>`).
-- The recipe's `discovery.listing.max_pages` is **40** (newest ~1,000 items) so `test_recipe` stays quick (it walks every listing page before sampling). **Raise it to 900 for a full import.**
+- The recipe's `discovery.listing.max_pages` is **240** (newest ~6,000 items). `test_recipe` walks every listing page before sampling, so it's slow with this setting (the listing pages are cached for 24 h). Raise it to 900 for the whole catalog.
 - Product ids go up to roughly 28,850 in Nov 2026. Not all exist; don't loop over ids.
 
 ## Reading a product page
@@ -44,6 +44,12 @@ Labels seen (recipe key in brackets):
 **Author:** not in JSON-LD or the details table. It's only the text of a link to `/author/<id>` (e.g. "სარა ჯ. მაასი" → `/author/1039`). The recipe can't read it yet.
 
 **Odd values are the shop's own:** the old note blamed our importer for `cover: "660"`, but the page itself is wrong. Product 28848 shows ასაკი (age) = "Paperback" and ყდა (cover) = "660"; product 28026 shows გვერდების რაოდენობა (pages) = "14.5X20.5"; product 28143 shows ასაკი = "+". We keep what the page says.
+
+## Imported (28 Nov 2026)
+
+- **5,000 newest items** (`node src/importer/run.ts biblusi --limit 5000`, about 1.5 hours at one page per second): **2,113 books** (1,243 in Georgian, 309 in English by the language field) and 2,857 other items (LEGO, toys, puzzles, stationery, decorations), all in stock and all with a photo. The listing seems to show only items in stock.
+- Cover type gives the category words `hardcover` (474) and `paperback` (965): `მაგარი` / `Hardcover` and `რბილი` / `Softcover` / `Paperback` (recipe `by_attribute` rules).
+- The rest of the ~21,400 items: raise `max_pages` and run a bigger `--limit`.
 
 ## Delivery (from product pages, Nov 2026)
 

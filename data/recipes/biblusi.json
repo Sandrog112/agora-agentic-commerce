@@ -74,6 +74,20 @@
         "add": [
           "english"
         ]
+      },
+      {
+        "attribute": "cover",
+        "match": "^(მაგარი|[Hh]ardcover|[Hh]ardback)",
+        "add": [
+          "hardcover"
+        ]
+      },
+      {
+        "attribute": "cover",
+        "match": "^(რბილი|[Ss]oftcover|[Pp]aperback)",
+        "add": [
+          "paperback"
+        ]
       }
     ],
     "fallback": [

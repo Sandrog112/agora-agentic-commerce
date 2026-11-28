@@ -53,10 +53,16 @@ const tools: Record<string, ToolDef> = {
   },
 
   read_page: {
-    description: "Read one page's visible text (for delivery terms, returns, payment, or to inspect a product page). Polite: obeys robots.txt and caches.",
-    inputSchema: { type: "object", required: ["url"], properties: { url: str("absolute URL"), max_chars: { type: "number", description: "default 6000" } } },
+    description: "Read one page's visible text (for delivery terms, returns, payment, or to inspect a product page). With html_around, returns the raw HTML around that text instead (to write recipe.page patterns for a site without product markup). Polite: obeys robots.txt and caches.",
+    inputSchema: { type: "object", required: ["url"], properties: { url: str("absolute URL"), max_chars: { type: "number", description: "default 6000" }, html_around: str("optional: text to find in the raw HTML, e.g. the price as shown ('8,90') or a label ('ISBN'); returns up to 3 snippets") } },
     run: async (a) => {
       const p = await fetchPage(a.url);
+      if (a.html_around) {
+        const snippets: string[] = [];
+        for (let i = p.body.indexOf(a.html_around); i >= 0 && snippets.length < 3; i = p.body.indexOf(a.html_around, i + 1200))
+          snippets.push(p.body.slice(Math.max(0, i - 800), i + 800).replace(/\s+/g, " "));
+        return { url: p.url, status: p.status, html_around: a.html_around, found: snippets.length, snippets };
+      }
       const text = textLines(p.body).join("\n");
       const max = Math.min(Number(a.max_chars) || 6000, 20000);
       return { url: p.url, status: p.status, chars: text.length, text: text.slice(0, max) + (text.length > max ? "\n…(truncated)" : "") };
@@ -81,7 +87,7 @@ const tools: Record<string, ToolDef> = {
 
   save_recipe: {
     description: "Step 3. Save the recipe that tells the importer where product pages are and how to read them (start from analyze_site's draft_recipe, fixed by you). merchant_id must match save_merchant.",
-    inputSchema: { type: "object", required: ["recipe"], properties: { recipe: { type: "object", description: "Recipe: merchant_id, website, discovery {sitemaps[] | listing {url_template with {page}, link_pattern regex, max_pages}, include[], exclude[], drop_prefix_pages, url_query}, fields {title[]}, attributes {page label: key}, category {base[], base_by_first_segment, exact, prefix, suffix, by_attribute [{attribute: our key, match?: regex, add: words}], fallback[]}, currency_default" } } },
+    inputSchema: { type: "object", required: ["recipe"], properties: { recipe: { type: "object", description: "Recipe: merchant_id, website, discovery {sitemaps[] | listing {url_template with {page}, link_pattern regex, max_pages} | feed {kind:'shopify'}, include[], exclude[], drop_prefix_pages, url_query}, fields {title[], title_strip}, attributes {page label: key} ({} = none), page (sites without JSON-LD: regexes on the HTML, first capture group) {title?, price, regular_price?, in_stock?, out_of_stock?, sku?, image?, description?, categories? (captured text split on spaces → slugs mapped like URL segments), attributes {key: regex}}, category {base[], base_by_first_segment, exact, prefix, suffix, by_attribute [{attribute: our key, match?: regex, add: words}], by_title [{match: regex, add: words}], by_type {feed product type: words}, fallback[]}, vocab (data/vocab name, e.g. 'flowers'), currency_default" } } },
     run: (a) => {
       const r = a.recipe as Recipe;
       if (JSON.stringify(r).includes("TODO")) throw new ToolError("INVALID", "The recipe still contains TODO placeholders. Replace or remove them.");
@@ -168,7 +174,7 @@ serveStdio({
   version: "0.2.0",
   instructions: [
     "You turn a shop's website into an agent-ready MCP. When the user pastes a website:",
-    "1. analyze_site(url). Read the samples. If product pages have no JSON-LD product data, say so and stop (that fallback isn't built yet).",
+    "1. analyze_site(url). Read the samples. If product pages have no JSON-LD product data: for a Shopify shop use discovery.feed {kind:'shopify'}; otherwise write recipe.page patterns from read_page with html_around (e.g. the price as shown), anchored to the product's own block so related items don't match.",
     "2. read_page the delivery/terms/payment pages from policy_pages, then save_merchant with facts from those pages only (mark anything unknown as 'to confirm').",
     "3. Fix the draft_recipe: a short lowercase merchant_id; include/exclude so only product pages match; English snake_case attribute keys; translate URL segments into English category words (use prefix/suffix for compound segments). Then save_recipe.",
     "4. test_recipe. Check coverage and compare 2–3 sample products against read_page of the live page. Fix the recipe and repeat until it's right.",

@@ -1,6 +1,6 @@
 # Merchants and sources by field
 
-*Researched 28 Nov 2026. Nine fields. For each one: well-known **websites**, small **Instagram** sellers and **WhatsApp** merchants, with how Agora reads each. Every website was tested with our own `analyze_site` and the polite fetcher (robots.txt, 1 request per second). Live today: 8000 Vintages and Biblusi.*
+*Researched 28 Nov 2026. Nine fields. For each one: well-known **websites**, small **Instagram** sellers and **WhatsApp** merchants, with how Agora reads each. Every website was tested with our own `analyze_site` and the polite fetcher (robots.txt, 1 request per second). Live today: wine, flowers, chocolate and books shops (see each field).*
 
 ## How we read each source
 
@@ -59,8 +59,8 @@ Demo: *"Cheapest MacBook Air in Tbilisi, in stock today"*, compared across Elit,
 
 | Merchant | Source | Address | Read | Notes |
 |---|---|---|---|---|
-| **Biblusi** | Website | biblusi.ge | **Live** | 200 of ~21,400 items imported |
-| **Sulakauri Publishing** | Website | sulakauri.ge | **Page** | ~1,860 book pages, every sample with price and cart button |
+| **Biblusi** | Website | biblusi.ge | **Live** (markup) | 5,000 of ~21,400 items imported (books, LEGO and toys, stationery) |
+| **Sulakauri Publishing** | Website | sulakauri.ge | **Live** (page patterns) | All 1,786 books and stationery; author, translator, series, ISBN, pages, cover. Delivery 3 ₾ |
 | **Palitra L** | Website | palitral.ge | **Page** | Prices on pages; sitemap lists only 38 URLs, so walk the listings |
 | **Pepela** (Biblusi's toy chain) | Website | pepela.ge | **Browser** | Cart buttons, but prices load by script |
 | **SuperStore** | Website | superstore.ge | **Markup** ✓ | Department store; filter to toys |
@@ -162,17 +162,17 @@ Nikora and Spar: no online shop found.
 
 | Merchant | Source | Address | Read | Notes |
 |---|---|---|---|---|
-| **Leonidas Georgia** | Website | belgianchocolate.ge | **Feed** | Belgian pralines, gift sets; 70 products |
+| **Leonidas Georgia** | Website | belgianchocolate.ge | **Live** (feed) | Belgian pralines, gift sets, figures, advent calendars; 70 products; Tbilisi, same day before 15:00 |
 | **Davidov Chocolate** | Website | davidovchocolate.com | **Browser** | Tilda site; chocolate strawberries, ~110 pages |
-| **Chocola** (Kutaisi) | Website | chocola.ge | **Markup** | Handmade chocolate, bonbons |
-| **Konditer.ge** | Website | konditer.ge | **Feed** | Confectionery and baking supplies; 250+ products |
+| **Chocola** (Kutaisi) | Website | chocola.ge | **Live** (markup) | Handmade chocolate bars and bonbons; 37 products (made in small batches, 5 in stock on 28 Nov); ships across Georgia |
+| Konditer.ge | Website | konditer.ge | Feed (not added) | Baking and confectionery supplies (~1,000); left out of chocolate gifts on purpose |
 | Chocolaterie Artisan | Instagram | @artisanchocolaterieandmore | **IG** | Handmade chocolate, patisserie |
 | Chicolli | Instagram | @chicolli.shop | **IG** | Luxury handmade chocolate |
 | SPACEBOX | Instagram | @spacebox_ | **IG** | Chocolate gift boxes |
 | Tbiliberry | Instagram | @tbiliberry | **IG** | Chocolate strawberries, DM orders |
 | ChocoTam | Instagram | @chocotam____ | **IG** | Batumi, handmade |
 | But First Cacao | Instagram | @but_first_cacao | **IG** | Bean-to-bar bars |
-| **Chokolatea** | WhatsApp | ask them for the catalog link | **WA** | No source gives its catalog link. madloba.info lists +995 599 16 77 11 (not checked) |
+| **Chokolatea** | WhatsApp | wa.me/c/995599167711 | **IG** or Meta catalog | Catalog link confirmed (same number as madloba). A WhatsApp Business app catalog has no API, and scraping it breaks WhatsApp's terms. Automatic routes: their business Instagram (Business Discovery) or a Meta Commerce Manager catalog they connect |
 | Davidov Chocolate, Leonidas Georgia | WhatsApp | chat links on their sites | — | Order chats, not catalogs |
 
 Barambo, the most famous Georgian chocolate brand: a brand site with no shop.

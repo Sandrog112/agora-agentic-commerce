@@ -49,7 +49,7 @@
 |---|---|---|---|---|
 | **Website: markup** | Product data (JSON-LD) on sample pages | The existing importer | Category and attribute mapping (once) | `jsonld` |
 | **Website: feed** ✅ built | `/products.json` answers (Shopify) | Feed reader (`src/importer/shopify.ts`): whole catalog in a few requests | Mapping the shop's product types to categories (once, `by_type`) | `feed` |
-| **Website: page** | Prices and cart buttons in the HTML, no markup | Importer applies CSS selectors from the recipe | **Agent** finds and tests the selectors | `selectors` |
+| **Website: page** ✅ built | Prices and cart buttons in the HTML, no markup | Importer applies the recipe's `page` patterns (regexes on the HTML) | **Agent** finds and tests the patterns (`read_page` with `html_around`, then `test_recipe`) | `html` |
 | **Website: browser** | Page is an empty shell, or 403 to plain fetchers | Playwright renders the page under our honest bot name, then markup or page | Same as above | `rendered` |
 | **Instagram** | `instagram.com/<name>` or `@name` | **Business Discovery** (official API, no seller login): bio, website, posts (caption, link, date, photo) | One call per post: is this a product? name, price, flowers, colours, size | `llm`, needs review |
 | **WhatsApp** | `wa.me/c/<number>` | The merchant shares the link and asks to be listed; read once at their request (or they forward items) | One call per item | `llm` / `merchant` |

@@ -822,5 +822,190 @@
         "note": "DM"
       }
     ]
+  },
+  {
+    "id": "leonidas",
+    "name": "Leonidas Georgia",
+    "name_ka": "ლეონიდასი",
+    "website": "https://www.belgianchocolate.ge",
+    "sells": "Belgian chocolate shop in Tbilisi (Leonidas, since 1913): pralines, gift boxes and sets, chocolate figures, advent calendars and seasonal New Year collections.",
+    "city": "Tbilisi (39 Irakli Abashidze St)",
+    "languages": [
+      "Georgian"
+    ],
+    "catalog_language": "Georgian",
+    "delivery": [
+      {
+        "area": "Tbilisi",
+        "price_gel": null,
+        "eta": "Same day if ordered before 15:00; otherwise the next working day",
+        "note": "Delivery only within Tbilisi. The fee isn't stated on the terms page (to confirm)."
+      }
+    ],
+    "payment": [
+      "Online, through electronic payment systems on the shop's checkout"
+    ],
+    "checkout": {
+      "kind": "product_page"
+    },
+    "contact": {
+      "phone": "+995 551 45 22 66",
+      "address": [
+        "39 Irakli Abashidze St, Tbilisi 0179"
+      ]
+    },
+    "policies": {
+      "terms": "https://www.belgianchocolate.ge/pages/terms-and-conditions",
+      "contact": "https://www.belgianchocolate.ge/pages/contact",
+      "about": "https://www.belgianchocolate.ge/pages/about-us"
+    },
+    "socials": {
+      "facebook": "https://www.facebook.com/LeonidasGeorgiaOfficial",
+      "instagram": "https://www.instagram.com/leonidas_georgia",
+      "whatsapp": "https://wa.me/995551452266"
+    },
+    "order_channels": [
+      {
+        "kind": "website",
+        "address": "https://www.belgianchocolate.ge"
+      },
+      {
+        "kind": "whatsapp",
+        "address": "https://wa.me/995551452266"
+      },
+      {
+        "kind": "phone",
+        "address": "+995 551 45 22 66"
+      },
+      {
+        "kind": "instagram",
+        "address": "https://www.instagram.com/leonidas_georgia",
+        "note": "DM"
+      }
+    ]
+  },
+  {
+    "id": "chocola",
+    "name": "Chocola",
+    "website": "https://chocola.ge",
+    "sells": "Handmade chocolate from Kutaisi: chocolate bars (also build-your-own), bonbons and assortments, made in small batches from real cocoa; custom and holiday orders, chocolate fountains for events.",
+    "city": "Kutaisi (shops for pickup); ships across Georgia",
+    "languages": [
+      "Georgian",
+      "English"
+    ],
+    "catalog_language": "Georgian",
+    "delivery": [
+      {
+        "area": "All of Georgia",
+        "price_gel": null,
+        "eta": "to confirm",
+        "note": "The FAQ says delivery is across Georgia; price and time aren't stated (to confirm)."
+      },
+      {
+        "area": "Pickup from the shops (Kutaisi)",
+        "price_gel": 0,
+        "eta": "—",
+        "note": "Pickup from the shops is possible."
+      }
+    ],
+    "payment": [
+      "On the shop's own checkout (methods to confirm)"
+    ],
+    "checkout": {
+      "kind": "product_page"
+    },
+    "contact": {
+      "phone": "+995 595 65 45 27"
+    },
+    "policies": {
+      "faq": "https://chocola.ge/faq",
+      "about": "https://chocola.ge/about",
+      "custom_orders": "https://chocola.ge/custom-orders"
+    },
+    "notes": "Custom bars can be designed in the site's online studio (/create); custom orders also via Facebook, Instagram or WhatsApp.",
+    "socials": {
+      "instagram": "https://www.instagram.com/chocola.ge",
+      "facebook": "https://www.facebook.com/chocola.georgia",
+      "tiktok": "https://www.tiktok.com/@chocola.ge"
+    },
+    "order_channels": [
+      {
+        "kind": "website",
+        "address": "https://chocola.ge"
+      },
+      {
+        "kind": "phone",
+        "address": "+995 595 65 45 27"
+      },
+      {
+        "kind": "instagram",
+        "address": "https://www.instagram.com/chocola.ge",
+        "note": "DM"
+      }
+    ]
+  },
+  {
+    "id": "sulakauri",
+    "name": "Sulakauri Publishing",
+    "name_ka": "სულაკაურის გამომცემლობა",
+    "website": "https://sulakauri.ge",
+    "sells": "Georgian publisher and bookshop chain: about 1,900 books in Georgian (translated and Georgian fiction, world classics, non-fiction, children's and teen books, school and English-learning books), plus some stationery.",
+    "city": "Tbilisi (Aghmashenebeli Ave 150); 11 bookshops in Tbilisi, Batumi, Kutaisi, Rustavi and Gori",
+    "languages": [
+      "Georgian"
+    ],
+    "catalog_language": "Georgian",
+    "delivery": [
+      {
+        "area": "Tbilisi",
+        "price_gel": 3,
+        "eta": "1–2 working days",
+        "note": "FAQ: delivery costs 3 GEL; books arrive in Tbilisi on the second working day after the order (the terms page says the next working day)."
+      },
+      {
+        "area": "Regions of Georgia",
+        "price_gel": 3,
+        "eta": "up to 6 working days",
+        "note": "FAQ: 3 GEL delivery (no separate regional price is stated); regions within 6 working days at most."
+      }
+    ],
+    "payment": [
+      "Bank card on the shop's own checkout (Visa, MasterCard or American Express from any bank in Georgia)",
+      "Bank transfer (the account is emailed; the order is accepted once the money arrives)"
+    ],
+    "checkout": {
+      "kind": "product_page",
+      "cart_url": "https://sulakauri.ge/kalatha/"
+    },
+    "contact": {
+      "phone": "+995 32 291 11 65",
+      "address": [
+        "Aghmashenebeli Ave 150, Tbilisi (info@sulakauri.ge)"
+      ]
+    },
+    "hours": "Bookshops in malls (Axis Towers, East Point, Gldani Mall, City Mall Saburtalo, Galleria Tbilisi, Gori, Kutaisi, Rustavi) open daily 10:00–22:00; Tsintsadze, Chavchavadze and Batumi branches Mon–Sat 10:00–20:00, Sun 11:00–19:00.",
+    "policies": {
+      "terms": "https://sulakauri.ge/tsesebi-da-pirobebi/",
+      "faq": "https://sulakauri.ge/kithkhva-pasukhi/",
+      "stores": "https://sulakauri.ge/tsignis-maghazia/",
+      "contact": "https://sulakauri.ge/chven-shesakheb/kontaqti/"
+    },
+    "socials": {
+      "facebook": "https://www.facebook.com/sulakauripublishing",
+      "instagram": "https://www.instagram.com/sulakauri_publishing",
+      "youtube": "https://www.youtube.com/user/Sulakauripublishing"
+    },
+    "order_channels": [
+      {
+        "kind": "website",
+        "address": "https://sulakauri.ge"
+      },
+      {
+        "kind": "phone",
+        "address": "+995 32 291 11 65"
+      }
+    ],
+    "notes": "Returns within 14 days of delivery. Loyalty points: 1 point per 1 GEL spent, 20 points = 1 GEL off. New Year schedule (FAQ): Tbilisi orders placed by 29 Dec arrive on 30 Dec; regional orders placed by 26 Dec arrive by 31 Dec; deliveries resume after 8 Jan."
   }
 ]

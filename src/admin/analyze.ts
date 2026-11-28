@@ -134,7 +134,7 @@ export async function analyzeSite(inputUrl: string, sampleCount = 8) {
     policy_pages: policyPages,
     draft_recipe: draft,
     next_steps: [
-      "Check the samples: do product pages have JSON-LD with price and stock? If none do, this site needs the page-reading fallback (not built yet).",
+      "Check the samples: do product pages have JSON-LD with price and stock? If none do: a Shopify shop → discovery.feed {kind:'shopify'}; otherwise add recipe.page patterns (regexes on the HTML; read_page with html_around shows the raw HTML around a price or label).",
       "Edit draft_recipe: merchant_id, include/exclude, attribute keys (English, snake_case), category words (translate URL segments; use prefix/suffix for compound segments). Remove TODOs.",
       "read_page the delivery/terms pages in policy_pages, then save_merchant.",
       "save_recipe, then test_recipe and compare 3 products with the live pages.",

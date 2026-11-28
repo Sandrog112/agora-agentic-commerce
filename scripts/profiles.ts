@@ -96,7 +96,8 @@ for (const m of loadMerchants()) {
     source: {
       kind: "website",
       read_method: products.some(p => p.source.method === "feed") ? "the shop's product feed (Shopify /products.json)"
-        : products.some(p => p.source.method === "jsonld+html") ? "product markup (schema.org JSON-LD)" : "not imported yet",
+        : products.some(p => p.source.method === "jsonld+html") ? "product markup (schema.org JSON-LD)"
+        : products.some(p => p.source.method === "html") ? "the product pages, read with patterns in the recipe (the site has no product markup)" : "not imported yet",
       platform: html ? platformOf(html) : "unknown",
       pages_read: include.replace(/[\^\\]/g, "") || (recipe?.discovery.listing ? "listing pages" : "whole sitemap"),
       sitemaps: recipe?.discovery.sitemaps ?? [],
