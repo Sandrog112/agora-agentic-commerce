@@ -34,7 +34,7 @@ Merchants so far: **8000 Vintages** (wine, [8000vintages.ge](https://8000vintage
 | `data/merchants.json` | Shop facts: delivery, payment, age rules, checkout |
 | `data/recipes/` | One recipe per website |
 | `data/catalog/` | Imported products, one file per shop (shipped with the deploy) |
-| `docs/` | [Idea](docs/IDEA.md), [pitch](docs/PITCH.md), [architecture](docs/ARCHITECTURE.md), [build plan](docs/BUILD_PLAN.md), [demo](docs/DEMO.md), [hosting](docs/HOSTING.md), [adding a merchant](docs/ADDING_A_MERCHANT.md), [merchant notes](docs/merchants/) |
+| `docs/` | **[Handover: start here](docs/HANDOVER.md)**, [idea](docs/IDEA.md), [pitch](docs/PITCH.md), [architecture](docs/ARCHITECTURE.md), [build plan](docs/BUILD_PLAN.md), [demo](docs/DEMO.md), [hosting](docs/HOSTING.md), [adding a merchant](docs/ADDING_A_MERCHANT.md), [merchant notes](docs/merchants/) |
 | `eval/prompts.json` | Frozen prompts for the before/after test |
 | `scripts/` | `smoke.ts` (end-to-end check), `mcp-call.ts` (call one tool from the terminal) |
 | `Dockerfile` | Builds the public shop MCP only |
