@@ -16,17 +16,24 @@ export const merchantDemo = {
   nextRefreshHours: 6,
   /** The two products shown in the merchant hero's chat window. */
   heroPickIds: ["8000vintages-4860115440018", "8000vintages-4860112290234"],
+  /** Why each one is a pick, on its card. */
+  heroPickReasons: ["Qvevri Saperavi, 2018", "Everyday red under 20 ₾"],
 };
 
 /** The conversation shown in "Your shop, the way buyers see it". */
 export const merchantChat: { prompt: string; messages: ChatMessage[] } = {
   prompt: "Two bottles for dinner tonight, one red and one amber, under 100 ₾ together.",
   messages: [
-    { kind: "tool", label: "Searched Agora", detail: "5 wine shops searched" },
-    { kind: "products", productIds: ["8000vintages-4868403010028", "8000vintages-3001037"] },
+    { kind: "tool", label: "Used Agora" },
     {
       kind: "assistant",
-      text: "8000 Vintages has both in stock: Binekhi Mtsvane Qvevri 2014 (63 ₾), an aged amber wine that's ready to drink, and Kvareli Winery Saperavi 2018 (26.35 ₾), a dry red. Together 89.35 ₾, delivered in Tbilisi in 1–2 hours for 4.90 ₾. Each one links to its page on 8000vintages.ge.",
+      text: "8000 Vintages has both in stock: Binekhi Mtsvane Qvevri 2014 (63 ₾), an aged amber wine that's ready to drink, and Kvareli Winery Saperavi 2018 (26.35 ₾), a dry red. Together 89.35 ₾, delivered in Tbilisi in 1–2 hours for 4.90 ₾.",
+    },
+    {
+      kind: "products",
+      title: "Red and amber for tonight, under 100 ₾",
+      productIds: ["8000vintages-4868403010028", "8000vintages-3001037"],
+      reasons: ["Aged amber, ready to drink", "Dry red, best value"],
     },
   ],
 };

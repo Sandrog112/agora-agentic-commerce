@@ -61,6 +61,10 @@
   --neg-line: rgb(232 128 109 / 0.32);
   --pos: #7cc492;
   --pos-line: rgb(124 196 146 / 0.45);
+  /* Links and highlights inside the assistant mock-ups (the chat app's own blue). */
+  --info: #8db4f5;
+  --info-line: rgb(141 180 245 / 0.55);
+  --info-soft: rgb(141 180 245 / 0.12);
   /* Background of the "For merchants" part of the page: a warmer, lighter graphite. */
   --zone: #16140f;
   --zone-line: rgb(242 169 59 / 0.22);
@@ -100,6 +104,9 @@
   --neg-line: rgb(166 61 43 / 0.3);
   --pos: #2f7a47;
   --pos-line: rgb(47 122 71 / 0.45);
+  --info: #2457c5;
+  --info-line: rgb(36 87 197 / 0.45);
+  --info-soft: rgb(36 87 197 / 0.08);
   --zone: #ebe4d5;
   --zone-line: rgb(186 125 45 / 0.35);
 }
@@ -132,6 +139,9 @@
   --color-pos: var(--pos);
   --color-pos-line: var(--pos-line);
   --color-zone: var(--zone);
+  --color-info: var(--info);
+  --color-info-line: var(--info-line);
+  --color-info-soft: var(--info-soft);
   --color-zone-line: var(--zone-line);
 
   --color-graphite: var(--brand-graphite);
@@ -439,6 +449,37 @@
 
 .animate-flow {
   animation: flow 1.2s linear infinite;
+}
+
+/* Assistant mock-ups: the pointer comes in to press a button; form fields fill in one by one. */
+@keyframes tap-in {
+  from {
+    opacity: 0;
+    transform: translate(16px, 14px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(0, 0);
+  }
+}
+
+@keyframes field-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-tap {
+  animation: tap-in 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-field {
+  animation: field-in 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .text-shimmer {

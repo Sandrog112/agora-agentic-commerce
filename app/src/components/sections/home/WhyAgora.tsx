@@ -1,5 +1,4 @@
 import { Landmark, Search, ShoppingBasket } from "lucide-react";
-import { Badge } from "@/components/ui/Badge";
 import { Reveal } from "@/components/ui/Reveal";
 import { Section, SectionHeader } from "@/components/ui/Section";
 import { t } from "@/i18n";
@@ -23,12 +22,9 @@ export function WhyAgora() {
           const Icon = icons[i];
           return (
             <Reveal as="li" key={p.title} delay={i * 0.08} className="rounded-[22px] border border-line bg-surface p-6">
-              <div className="flex items-center justify-between gap-3">
-                <span className="flex size-10 items-center justify-center rounded-[12px] border border-accent-line bg-accent-soft text-accent-text">
-                  <Icon aria-hidden className="size-[18px]" />
-                </span>
-                {p.badge && <Badge tone="accent">{p.badge}</Badge>}
-              </div>
+              <span className="flex size-10 items-center justify-center rounded-[12px] border border-accent-line bg-accent-soft text-accent-text">
+                <Icon aria-hidden className="size-[18px]" />
+              </span>
               <h3 className="type-title mt-5 text-fg">{p.title}</h3>
               <p className="type-body mt-1.5 text-fg-muted">{p.body}</p>
             </Reveal>

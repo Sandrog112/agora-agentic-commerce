@@ -1,5 +1,5 @@
 /**
- * The animated hero chat and the "Without Agora vs With Agora" tabs.
+ * The animated hero chat (one story, question to paid order) and the "Without Agora vs With Agora" tabs.
  *
  * The "with Agora" side uses real products from ./shops.ts, with the prices, details and
  * delivery terms the shops publish (data/merchants.json in the main repo). Match counts
@@ -10,70 +10,47 @@
  * Each side is a realistic transcript: the activity list (what the assistant did), the
  * answer, and on the Agora side the product card panel. Keep them short.
  *
- * `outcomes` is the row-by-row summary under the two chats. Keep it to what the chats say.
+ * `outcomes` is the table under the two chats: speed, choice, tokens, convenience, visibility, buying.
  *
  * Metrics: PLACEHOLDERS until the before/after test in docs/DEMO.md is run (time,
  * products found, wrong facts, reached a buy link). They stay hidden on the page until
  * at least one has `placeholder: false`.
  */
-import type { HeroConversation, Scenario } from "./types";
+import type { HeroStory, Scenario } from "./types";
 
-export const heroConversations: HeroConversation[] = [
-  {
-    id: "dinner-gift",
-    prompt: "An amber wine and a bouquet for dinner at a friend's tonight, about 170 ₾ in total.",
-    searchingLabel: "Searching 13 shops on Agora",
-    resultLabel: "wine and flowers from 2 shops",
-    productIds: ["8000vintages-4868403010028", "flowerstore-690faa298380ae5f767b35f5", "flowerstore-1bddc4eb5750e4138350b00d"],
-    reply:
-      "Binekhi Mtsvane Qvevri 2014 (63 ₾, 8000 Vintages) is an aged amber wine that's ready to drink, and FlowerStore.ge's lily bouquet “Aroma” is 100 ₾: 163 ₾ together, and both can arrive tonight. Add chocolate strawberries (65 ₾) from the same florist if you want to go all out.",
+/**
+ * The hero animation. Products, prices, delivery and the age limit are 8000 Vintages' own
+ * (Tbilisi: 4.90 ₾, 1–2 hours). "206" is the number of in-stock amber qvevri wines between
+ * 40 and 80 ₾ across Agora's shops. The buyer's details and the order number are made up.
+ */
+export const heroStory: HeroStory = {
+  chatTitle: "Amber wine gift",
+  prompt: "An amber wine as a gift for a colleague, around 60 ₾. Something special.",
+  reply:
+    "For something special, I'd pick **Binekhi Mtsvane Qvevri 2014** (63 ₾, 8000 Vintages): an amber wine made in qvevri, from the 2014 vintage, so it feels like a real gift. Two options for less are below, and the top pick can arrive in Tbilisi in 1–2 hours.",
+  picksTitle: "Amber wine gifts, around 60 ₾",
+  total: 206,
+  picks: [
+    { productId: "8000vintages-4868403010028", reason: "Aged amber, a real gift" },
+    { productId: "alcozon-8524444762266", reason: "Classic qvevri, great value" },
+    { productId: "alcozon-15495144439962", reason: "Lowest price of the three" },
+  ],
+  checkout: {
+    deliveryGel: 4.9,
+    fields: [
+      { label: "First name", value: "Nino" },
+      { label: "Last name", value: "Beridze" },
+      { label: "Phone", value: "+995 555 12 34 56" },
+      { label: "Email", value: "nino@example.com" },
+      { label: "City", value: "Tbilisi" },
+      { label: "Street address", value: "12 Chavchavadze Ave" },
+    ],
+    address: "12 Chavchavadze Ave, Tbilisi",
+    orderId: "ORD-7F3A21C4",
+    account: "Nino Beridze · ••0001",
+    paidAt: "19:42",
   },
-  {
-    id: "party-drinks",
-    prompt: "Drinks for a party tonight: two amber wines and a sparkling, under 120 ₾, delivered within the hour.",
-    searchingLabel: "Searching 13 shops on Agora",
-    resultLabel: "all three from Alcozon",
-    productIds: ["alcozon-8524444762266", "alcozon-15495144439962", "alcozon-9151349981338"],
-    reply:
-      "Alcozon can bring all three in 15–60 minutes: Tchotiashvili Rcheuli Qvevri Rkatsiteli 2017 (42 ₾) and Vine Ponto Mtsvane 2022 (35 ₾), both dry amber wines, plus Corvezzo Prosecco Rosé (35 ₾). 112 ₾ together, with 5 ₾ delivery.",
-  },
-  {
-    id: "tulips",
-    prompt: "Tulips delivered in Tbilisi today, up to 100 ₾.",
-    searchingLabel: "Searching 13 shops on Agora",
-    resultLabel: "3 bouquets from Monta&Go",
-    productIds: ["montago-33738bcd0637", "montago-6b0fe6018481", "montago-ef705b9fdeaa"],
-    reply:
-      "Monta&Go has three: bouquet #37 of tulips (90 ₾), #40 with roses, tulips and gerberas (100 ₾), and a small bouquet of 3 tulips (30 ₾). They deliver daily until 01:00 for 10–20 ₾; order 2–3 hours ahead.",
-  },
-  {
-    id: "georgian-books",
-    prompt: "Three books in Georgian as a gift, under 25 ₾ each.",
-    searchingLabel: "Searching 13 shops on Agora",
-    resultLabel: "from 2 bookshops",
-    productIds: ["sulakauri-64995", "sulakauri-110189", "biblusi-28129"],
-    reply:
-      "Three good picks in Georgian: Orwell's Animal Farm (15.90 ₾) and Jemal Karchkhadze's Antonio and David (16.90 ₾) from Sulakauri, and Andersen's fairy tales in hardcover (24.90 ₾) from Biblusi.",
-  },
-  {
-    id: "everyday-wines",
-    prompt: "Two everyday Georgian wines under 20 ₾, a red and a white.",
-    searchingLabel: "Searching 13 shops on Agora",
-    resultLabel: "from 3 wine shops",
-    productIds: ["8000vintages-4860112290234", "wineland-10190", "winedelivery-f5947aaa38b8"],
-    reply:
-      "For red, Winery of the Future Saperavi 2021 (18.70 ₾, 8000 Vintages) is dry and made the classic way. For white, Rtvelisi Rkatsiteli 2025 (12.49 ₾, Wineland) is dry and the cheapest here. Kiskisi Kindzmarauli (19 ₾, WineDelivery.ge) is another red to try.",
-  },
-  {
-    id: "birthday-gift",
-    prompt: "A birthday bouquet that comes with a gift, under 150 ₾, for tomorrow.",
-    searchingLabel: "Searching 13 shops on Agora",
-    resultLabel: "from 3 florists",
-    productIds: ["lilat-wp-18823", "songflowers-15754", "flowerstore-0a5aefe1f6c4150488e98778"],
-    reply:
-      "Three that come with a gift: Dutch tulips with a teddy bear (125 ₾, Lilat Flowers), Ruby, red roses with chocolates and sweets (110 ₾, Songflowers), and roses with chocolate strawberries (140 ₾, FlowerStore.ge). All three can be booked for tomorrow.",
-  },
-];
+};
 
 export const scenarios: Scenario[] = [
   {
@@ -117,15 +94,15 @@ export const scenarios: Scenario[] = [
           { productId: "orbeliani-40453", reason: "Same day, order by 23:00" },
           { productId: "winedelivery-656160767a50", reason: "24/7 delivery backup" },
         ],
-        chips: ["Compare the top two", "Something cheaper"],
       },
     },
     webShopIds: ["8000vintages"],
     outcomes: [
       { id: "speed", label: "Speed", without: "Minutes, page by page", with: "Seconds, one search" },
       { id: "choice", label: "Choice", without: "1 bottle from 1 shop", with: "84 matches from 4 wine shops, the best 3 picked" },
-      { id: "price", label: "Price and stock", without: "Price from the page, stock unknown", with: "Exact prices, in stock now" },
-      { id: "delivery", label: "Delivery today", without: "Not checked", with: "Yes, in 1–2 hours for 4.90 ₾" },
+      { id: "tokens", label: "Tokens", without: "Many spent reading whole web pages, menus and ads included", with: "Far fewer: only clean product data from each shop" },
+      { id: "convenience", label: "Convenience", without: "You open the shops' sites and compare them yourself", with: "Ask once, then compare, choose and pay in the chat" },
+      { id: "visibility", label: "Visibility", without: "Only shops that rank high in a web search", with: "Every shop on Agora, small shops included" },
       { id: "buy", label: "Buying", without: "Go to the shop's site and order yourself", with: "Basket and checkout right in the chat" },
     ],
     metrics: [
@@ -176,15 +153,15 @@ export const scenarios: Scenario[] = [
           { productId: "lilat-wp-19180", reason: "Comes with a card" },
           { productId: "flowerstore-e219f40b67a4e97b6bfd39ef", reason: "Simplest, 110 ₾" },
         ],
-        chips: ["Write the card for me", "Something cheaper"],
       },
     },
     webShopIds: ["flowerstore"],
     outcomes: [
       { id: "speed", label: "Speed", without: "Minutes, page by page", with: "Seconds, one search" },
       { id: "choice", label: "Choice", without: "1 bouquet from 1 florist", with: "51 matches from 4 florists, the best 3 picked" },
-      { id: "price", label: "Price and stock", without: "Price from the page, availability unknown", with: "Exact prices: 194 ₾, 159 ₾ and 110 ₾" },
-      { id: "delivery", label: "Tomorrow morning", without: "Not checked", with: "Yes, 09:00–14:00, 15 ₾ delivery" },
+      { id: "tokens", label: "Tokens", without: "Many spent reading whole web pages, menus and ads included", with: "Far fewer: only clean product data from each shop" },
+      { id: "convenience", label: "Convenience", without: "You check florists, delivery times and prices yourself", with: "Ask once, then compare, choose and order in the chat" },
+      { id: "visibility", label: "Visibility", without: "Only shops that rank high in a web search", with: "Every shop on Agora, small shops included" },
       { id: "buy", label: "Buying", without: "Order on the site or WhatsApp yourself", with: "Order prepared in the chat, card text included" },
     ],
     metrics: [
@@ -234,15 +211,15 @@ export const scenarios: Scenario[] = [
           { productId: "sulakauri-75790", reason: "Picture book, ages 5–7" },
           { productId: "sulakauri-95687", reason: "For first readers, 10.90 ₾" },
         ],
-        chips: ["Explain each one", "Something for older kids"],
       },
     },
     webShopIds: ["biblusi"],
     outcomes: [
       { id: "speed", label: "Speed", without: "Minutes, page by page", with: "Seconds, one search" },
       { id: "choice", label: "Choice", without: "1 shop, titles it couldn't read", with: "14 matches from 2 bookshops, titles explained in English" },
-      { id: "price", label: "Price and stock", without: "No price found", with: "Exact: 22.90 ₾, 19.90 ₾ and 10.90 ₾, in stock" },
-      { id: "delivery", label: "Delivery", without: "Not checked", with: "1–2 working days, 3 ₾" },
+      { id: "tokens", label: "Tokens", without: "Many spent reading whole web pages, menus and ads included", with: "Far fewer: only clean product data from each shop" },
+      { id: "convenience", label: "Convenience", without: "You search each bookshop in Georgian yourself", with: "Ask in your language; titles are explained for you" },
+      { id: "visibility", label: "Visibility", without: "Only shops that rank high in a web search", with: "Every shop on Agora, small shops included" },
       { id: "buy", label: "Buying", without: "Search the shop's site and order yourself", with: "Basket and checkout right in the chat" },
     ],
     metrics: [

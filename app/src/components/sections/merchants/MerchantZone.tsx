@@ -105,7 +105,6 @@ export function MerchantZone() {
                   {t.chat.agoraConnected}
                 </span>
               }
-              source="agora"
               prompt={merchantChat.prompt}
               messages={merchantChat.messages}
             />

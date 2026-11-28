@@ -5,7 +5,6 @@ import { ConnectAssistant } from "@/components/sections/home/ConnectAssistant";
 import { Hero } from "@/components/sections/home/Hero";
 import { HowItWorks } from "@/components/sections/home/HowItWorks";
 import { ShopMarquee } from "@/components/sections/home/ShopMarquee";
-import { ShopsSection } from "@/components/sections/home/ShopsSection";
 import { WhyAgora } from "@/components/sections/home/WhyAgora";
 import { MerchantZone } from "@/components/sections/merchants/MerchantZone";
 import { Reveal } from "@/components/ui/Reveal";
@@ -33,7 +32,6 @@ export default function HomePage() {
       <HowItWorks />
       <Comparison />
       <ConnectAssistant />
-      <ShopsSection />
       <Section id="faq" labelledBy="faq-title" className="border-t border-line">
         <div className="grid gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16">
           <SectionHeader id="faq-title" eyebrow={t.home.faq.eyebrow} title={t.home.faq.title} />

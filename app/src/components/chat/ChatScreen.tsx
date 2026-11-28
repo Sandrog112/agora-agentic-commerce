@@ -4,15 +4,14 @@ import { motion } from "motion/react";
 import type { ReactNode } from "react";
 import type { ChatMessage, Screenshot } from "@/content/types";
 import { fmt, t } from "@/i18n";
-import { AssistantText, ChatFrame, ProductRow, ToolRow, UserBubble } from "./ChatParts";
+import { PickCard, PicksHead, UsedAgora, WidgetHeader } from "./AgoraWidget";
+import { ChatFrame, UserBubble } from "./ChatParts";
 
 type ChatScreenProps = {
   title: string;
   subtitle?: string;
   badge?: ReactNode;
   tone?: "neutral" | "muted" | "accent";
-  /** Where tool calls come from: drives the tool icon. */
-  source: "web" | "agora";
   prompt?: string;
   messages: ChatMessage[];
   /** When set, a real screenshot replaces the mock (see content/scenarios.ts). */
@@ -21,10 +20,10 @@ type ChatScreenProps = {
 };
 
 /**
- * A static chat screen: user prompt, tool calls, product cards, assistant reply.
- * Messages fade in one after another whenever the screen mounts (e.g. on tab change).
+ * A still conversation, drawn the way the assistant shows it today: the question, "Used Agora",
+ * the answer, then Agora's cards. Parts fade in one after another when the screen mounts.
  */
-export function ChatScreen({ title, subtitle, badge, tone, source, prompt, messages, screenshot, className }: ChatScreenProps) {
+export function ChatScreen({ title, subtitle, badge, tone, prompt, messages, screenshot, className }: ChatScreenProps) {
   if (screenshot) {
     return (
       <ChatFrame title={title} subtitle={subtitle} badge={badge} tone={tone} className={className}>
@@ -45,14 +44,28 @@ export function ChatScreen({ title, subtitle, badge, tone, source, prompt, messa
   messages.forEach((m, i) => {
     const key = `m${i}`;
     if (m.kind === "user") items.push(<UserBubble key={key}>{m.text}</UserBubble>);
+    else if (m.kind === "tool") items.push(<UsedAgora key={key} />);
     else if (m.kind === "assistant")
       items.push(
-        <AssistantText key={key} hedge={m.hedge}>
+        <p key={key} className="font-serif text-[14px] leading-[1.6] text-fg/90">
+          <span className="sr-only">{t.chat.assistant}: </span>
           {m.text}
-        </AssistantText>,
+        </p>,
       );
-    else if (m.kind === "tool") items.push(<ToolRow key={key} label={m.label} detail={m.detail} state={m.state} source={source} />);
-    else items.push(<ProductRow key={key} productIds={m.productIds} columns={m.productIds.length >= 3 ? 3 : 2} />);
+    else
+      items.push(
+        <div key={key} className="flex flex-col gap-3">
+          <WidgetHeader />
+          {m.title && <PicksHead title={m.title} />}
+          <ul className="grid grid-cols-2 gap-2">
+            {m.productIds.map((id, k) => (
+              <li key={id} className="min-w-0">
+                <PickCard productId={id} reason={m.reasons?.[k] ?? ""} top={k === 0 && m.productIds.length > 1} />
+              </li>
+            ))}
+          </ul>
+        </div>,
+      );
   });
 
   return (

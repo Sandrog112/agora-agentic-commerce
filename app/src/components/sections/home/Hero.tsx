@@ -42,7 +42,7 @@ export function Hero() {
           </Reveal>
         </div>
 
-        <Reveal delay={0.15} y={28} className="relative">
+        <Reveal delay={0.15} y={28} className="relative min-w-0">
           <h2 className="sr-only">{t.home.hero.demoLabel}</h2>
           <AnimatedChat />
         </Reveal>

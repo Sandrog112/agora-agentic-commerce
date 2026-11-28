@@ -3,9 +3,9 @@
 import { Check, Lock } from "lucide-react";
 import { animate, motion, useInView, useReducedMotion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
-import { AgoraGlyph, ChatFrame, ToolRow } from "@/components/chat/ChatParts";
+import { PickCard, UsedAgora, WidgetHeader } from "@/components/chat/AgoraWidget";
+import { AgoraGlyph, ChatFrame } from "@/components/chat/ChatParts";
 import { ProductImage } from "@/components/product/ProductImage";
-import { ProductCard } from "@/components/product/ProductCard";
 import { merchantDemo } from "@/content/merchants";
 import { getProducts, getShop, products } from "@/content/shops";
 import { t } from "@/i18n";
@@ -114,12 +114,13 @@ export function MerchantHeroVisual() {
               {v.live}
             </span>
           }
-          bodyClassName="flex flex-col gap-3 p-3.5"
+          bodyClassName="flex flex-col gap-2.5 p-3.5"
         >
-          <ToolRow source="agora" label={t.chat.searchedAgora} detail={shop.name} />
+          <UsedAgora className="text-[12px]" />
+          <WidgetHeader className="text-[11px]" />
           <div className="grid grid-cols-2 gap-2">
-            {picks.map((p) => (
-              <ProductCard key={p.id} product={p} size="sm" />
+            {picks.map((p, i) => (
+              <PickCard key={p.id} productId={p.id} reason={merchantDemo.heroPickReasons[i]} top={i === 0} />
             ))}
           </div>
         </ChatFrame>

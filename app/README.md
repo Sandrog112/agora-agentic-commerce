@@ -3,7 +3,7 @@
 The marketing site for Agora: a static, front-end-only site with no backend, no API calls and no real data.
 
 - **Stack:** Next.js 16 (App Router, static export), Tailwind CSS 4, Motion, Lucide icons.
-- **Pages:** one page, `/`, in two halves: **for shoppers** (how it works, compare, connect, shops, FAQ), then **for merchants** on its own warmer background (onboarding, reports, pricing, sign-up form, FAQ). The header links to every main section and marks the one being read. `/privacy`, `/terms` and a 404 page; the old `/merchants` and `/pricing` addresses forward to their sections.
+- **Pages:** one page, `/`, in two halves: **for shoppers** (how it works, compare, connect, FAQ), then **for merchants** on its own warmer background (onboarding, reports, pricing, sign-up form, FAQ). The header links to every main section and marks the one being read. `/privacy`, `/terms` and a 404 page; the old `/merchants` and `/pricing` addresses forward to their sections.
 - **Themes:** dark (default) and light. The toggle is in the header and the choice is remembered.
 
 ## Run it locally
@@ -33,7 +33,7 @@ All sample content is in `src/content/`. To swap in real content, edit these fil
 |---|---|
 | `src/content/site.ts` | **Connector URL** (defined once), site URL, contact email, navigation (grouped by audience), footer links, the optional custom-logo path |
 | `src/content/shops.ts` | Shops and products: names, categories, product counts, last-updated times, prices, stock, product-page URLs, and the currency per shop |
-| `src/content/scenarios.ts` | Hero chat conversations, the "Without vs With Agora" scenarios and their metrics |
+| `src/content/scenarios.ts` | The hero story (one conversation from question to paid order: answer, cards, basket, checkout, bank payment), the "Without vs With Agora" scenarios, their benefit rows and metrics |
 | `src/content/assistants.ts` | Setup steps for each assistant (with links to the official docs), "check it worked" prompts, and the support table |
 | `src/content/pricing.ts` | Merchant pricing: the monthly range ($49–$149), what sets a merchant's price, and what's always included |
 | `src/content/faqs.ts` | FAQs for shoppers and for merchants (pricing questions included) |
@@ -82,8 +82,8 @@ src/
   components/
     brand/        Logo
     ui/           Button, Badge, CopyButton, Tabs, Section, Reveal, RelativeTime, AudienceSwitch
-    product/      ProductCard, ProductArt
-    chat/         ChatScreen, AnimatedChat, ChatParts
+    product/      ProductImage, ProductArt, ShopLogo
+    chat/         AgoraWidget (Agora's cards and checkout as the assistant shows them today), AnimatedChat, ChatScreen, RealChat, ChatParts
     assistants/   AgentTile, StepGuide, StepMockup, SupportTable
     faq/          FAQ
     layout/       Header, Footer, ThemeToggle, Providers, SectionScroll (animated jumps to sections), Redirect

@@ -1,8 +1,8 @@
 "use client";
 
-import { Lock, MousePointer2 } from "lucide-react";
-import { motion, useInView, useReducedMotion } from "motion/react";
+import { useInView, useReducedMotion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
+import { ActionButton, Tap, WidgetHeader } from "@/components/chat/AgoraWidget";
 import { AgoraGlyph } from "@/components/chat/ChatParts";
 import { ProductImage } from "@/components/product/ProductImage";
 import { ShopLogo } from "@/components/product/ShopLogo";
@@ -109,54 +109,46 @@ export function SearchVisual() {
   );
 }
 
+/** Step 3: ordering right in the chat. Delivery is chosen, then the pointer pays with the bank app. */
 export function BuyVisual() {
-  const { ref, ms } = useInViewClock(3500);
+  const { ref, ms } = useInViewClock(3600);
+  const v = t.home.how.visual;
   const product = getProduct(howItWorksProductId);
   const shop = getShop(product.shopId);
-  const hover = ms > 1100;
-  const press = ms > 1900;
+  // FlowerStore.ge prices Tbilisi delivery by district: Vake is 15 ₾.
+  const delivery = 15;
+  const total = formatPrice(product.price + delivery, shop.currency);
+  const chosen = ms > 900;
+  const pressing = ms > 1700 && ms < 2500;
+  const paid = ms > 2500;
   return (
-    <div ref={ref} className={cn(frame, "flex flex-col")} aria-hidden>
-      <div className="flex items-center gap-2 border-b border-line px-3 py-2">
-        <span className="flex gap-1">
-          <span className="size-2 rounded-full bg-fg-subtle/25" />
-          <span className="size-2 rounded-full bg-fg-subtle/25" />
-        </span>
-        <span className="flex flex-1 items-center gap-1.5 rounded-[7px] bg-surface px-2 py-1 text-[10px] text-fg-muted">
-          <Lock className="size-2.5" />
-          {shop.domain}
-        </span>
-      </div>
-      <div className="flex flex-1 items-center gap-3 p-3.5">
-        <div className="size-20 shrink-0 overflow-hidden rounded-[10px] border border-line">
+    <div ref={ref} className={cn(frame, "flex flex-col gap-2 p-3")} aria-hidden>
+      <WidgetHeader className="text-[10.5px]" />
+      <div className="flex items-center gap-2.5 rounded-[10px] border border-line px-2.5 py-2">
+        <span className="h-10 w-9 shrink-0 overflow-hidden rounded-[6px] bg-white">
           <ProductImage product={product} />
-        </div>
-        <div className="min-w-0 flex-1">
-          <p className="truncate text-[12px] font-normal text-fg">{product.name}</p>
-          <p className="mt-0.5 text-sm text-fg tabular-nums">{formatPrice(product.price, shop.currency)}</p>
-          <div className="relative mt-2.5 inline-flex">
-            <motion.span
-              className="inline-flex h-7 items-center rounded-[8px] bg-btn px-3 text-[11px] font-normal text-on-btn"
-              animate={{ scale: press && ms < 2150 ? 0.95 : 1, boxShadow: hover ? "0 0 0 4px var(--accent-soft)" : "0 0 0 0px transparent" }}
-              transition={{ duration: 0.2 }}
-            >
-              {t.home.how.visual.checkout}
-            </motion.span>
-            <motion.span
-              className="absolute -right-3 -bottom-3 text-fg drop-shadow"
-              initial={false}
-              animate={hover ? { opacity: 1, x: 0, y: 0 } : { opacity: 0, x: 30, y: 22 }}
-              transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-            >
-              <MousePointer2 className="size-4 fill-bg" />
-            </motion.span>
-          </div>
-        </div>
+        </span>
+        <span className="min-w-0 flex-1">
+          <span className="block truncate text-[11.5px] text-fg">{product.name}</span>
+          <span className="block truncate text-[10px] text-fg-muted">{shop.name}</span>
+        </span>
+        <span className="text-[12px] font-semibold text-fg tabular-nums">{formatPrice(product.price, shop.currency)}</span>
       </div>
-      <p className="flex items-center gap-1.5 border-t border-line px-3.5 py-2 text-[11px] text-fg-subtle">
-        <Lock className="size-3" />
-        {t.home.how.visual.secure}
-      </p>
+      <div className="grid grid-cols-2 gap-1.5">
+        <span className={cn("rounded-[8px] border px-2 py-1 text-[11px] text-fg transition-all duration-300", chosen ? "border-info shadow-[inset_0_0_0_1px_var(--info)]" : "border-line")}>
+          {v.delivery} · Vake · {formatPrice(delivery, shop.currency)}
+        </span>
+        <span className="rounded-[8px] border border-line px-2 py-1 text-[11px] text-fg-muted">{v.pickup}</span>
+      </div>
+      {paid ? (
+        <span className="mt-auto flex h-8 items-center justify-center rounded-[9px] border border-pos-line text-[11.5px] font-semibold text-pos">
+          {fmt(v.paid, { amount: total })}
+        </span>
+      ) : (
+        <Tap on={pressing} className="mt-auto">
+          <ActionButton full>{fmt(v.pay, { amount: total })}</ActionButton>
+        </Tap>
+      )}
     </div>
   );
 }

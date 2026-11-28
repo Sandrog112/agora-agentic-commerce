@@ -96,7 +96,7 @@ export type ChatMessage =
   | { kind: "user"; text: string }
   | { kind: "assistant"; text: string; hedge?: boolean }
   | { kind: "tool"; label: string; detail?: string; state?: "done" | "failed" | "running" }
-  | { kind: "products"; productIds: string[] };
+  | { kind: "products"; productIds: string[]; reasons?: string[]; title?: string };
 
 /** A real screenshot that replaces a mocked chat screen. Put files in /public/screens/. */
 export type Screenshot = { src: string; alt: string; width: number; height: number };
@@ -120,8 +120,6 @@ export type ProductPanel = {
   /** All matches, for "See all N". */
   total: number;
   picks: { productId: string; reason: string }[];
-  /** Follow-up suggestions under the cards. */
-  chips?: string[];
 };
 
 /**
@@ -164,13 +162,28 @@ export type Scenario = {
   metrics: Metric[];
 };
 
-export type HeroConversation = {
-  id: string;
+/**
+ * The hero animation: one conversation from question to paid order, as it looks in the
+ * assistant today (answer, product cards, basket, checkout, bank payment).
+ */
+export type HeroStory = {
+  chatTitle: string;
   prompt: string;
-  searchingLabel: string;
-  resultLabel: string;
-  productIds: string[];
+  /** The answer, with **bold** for the top pick. */
   reply: string;
+  picksTitle: string;
+  /** All matches for the search, for "See all N". */
+  total: number;
+  picks: { productId: string; reason: string }[];
+  /** The order: the top pick, delivered. */
+  checkout: {
+    deliveryGel: number;
+    fields: { label: string; value: string; wide?: boolean }[];
+    address: string;
+    orderId: string;
+    account: string;
+    paidAt: string;
+  };
 };
 
 /* ------------------------------------------------------------ assistants */

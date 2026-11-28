@@ -51,7 +51,6 @@ export const NAV_LINKS = [
   { id: "how", href: "/#how-it-works", group: "shoppers" },
   { id: "compare", href: "/#compare", group: "shoppers" },
   { id: "connect", href: "/#connect", group: "shoppers" },
-  { id: "shops", href: "/#shops", group: "shoppers" },
   { id: "merchants", href: "/#merchants", group: "merchants" },
   { id: "pricing", href: "/#pricing", group: "merchants" },
 ] as const;
@@ -61,7 +60,6 @@ export const FOOTER_LINKS = {
     { id: "how", href: "/#how-it-works" },
     { id: "compare", href: "/#compare" },
     { id: "connect", href: "/#connect" },
-    { id: "shops", href: "/#shops" },
     { id: "faq", href: "/#faq" },
   ],
   merchants: [

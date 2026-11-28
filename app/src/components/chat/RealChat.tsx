@@ -1,15 +1,12 @@
 "use client";
 
-import { ArrowUp, ArrowUpRight, ChevronDown, ChevronRight } from "lucide-react";
+import { ArrowUp, ChevronDown, ChevronRight } from "lucide-react";
 import { motion } from "motion/react";
 import { Fragment, type ReactNode, type Ref } from "react";
-import { ProductImage } from "@/components/product/ProductImage";
-import { getProduct, getShop } from "@/content/shops";
 import type { ActivityStep, ProductPanel, Transcript } from "@/content/types";
-import { fmt, t } from "@/i18n";
+import { t } from "@/i18n";
 import { cn } from "@/lib/cn";
-import { formatPrice } from "@/lib/format";
-import { AgoraGlyph } from "./ChatParts";
+import { PickCard, PicksHead, WidgetHeader } from "./AgoraWidget";
 
 /*
  * A chat window that looks like a real assistant conversation: the question, the
@@ -188,27 +185,14 @@ export function Answer({ text, at }: { text: string; at: number }) {
   );
 }
 
-/** Agora's product card panel, as it appears under the answer. */
+/** Agora's product cards, as they appear under the answer (the same cards as everywhere on the site). */
 export function Panel({ panel, at }: { panel: ProductPanel; at: number }) {
-  const r = t.chat.real;
   return (
     <Appear at={at}>
-      <p className="flex items-center gap-1.5 text-[11.5px] text-fg-subtle">
-        <AgoraGlyph className="h-2.5" />
-        {r.panelSource}
-      </p>
-      <div className="mt-2 flex flex-wrap items-end justify-between gap-2">
-        <div className="min-w-0">
-          <p className="text-[14px] leading-snug font-semibold text-fg">{panel.title}</p>
-          <p className="mt-0.5 text-[11.5px] text-fg-subtle">{panel.subtitle}</p>
-        </div>
-        <div aria-hidden className="flex items-center gap-1.5 text-[11px]">
-          <span className="inline-flex rounded-[7px] border border-line-strong p-0.5">
-            <span className="rounded-[5px] bg-btn px-2 py-0.5 text-on-btn">{r.cards}</span>
-            <span className="px-2 py-0.5 text-fg-muted">{r.compare}</span>
-          </span>
-          <span className="rounded-[7px] border border-line-strong px-2 py-1 text-fg-muted">{fmt(r.seeAll, { count: panel.total })}</span>
-        </div>
+      <WidgetHeader />
+      <div className="mt-3">
+        <PicksHead title={panel.title} total={panel.total} />
+        <p className="mt-0.5 text-[11.5px] text-fg-subtle">{panel.subtitle}</p>
       </div>
       <ul className="mt-3 grid grid-cols-3 gap-2">
         {panel.picks.map((p, i) => (
@@ -220,49 +204,10 @@ export function Panel({ panel, at }: { panel: ProductPanel; at: number }) {
               show: { opacity: 1, y: 0, transition: { duration: 0.4, delay: at + 0.15 + i * 0.12, ease: EASE } },
             }}
           >
-            <PanelCard productId={p.productId} reason={p.reason} top={i === 0} />
+            <PickCard productId={p.productId} reason={p.reason} top={i === 0} />
           </motion.li>
         ))}
       </ul>
-      {panel.chips && (
-        <div aria-hidden className="mt-3 flex flex-wrap gap-1.5">
-          {panel.chips.map((c) => (
-            <span key={c} className="rounded-full border border-line-strong px-2.5 py-1 text-[11px] text-fg-muted">
-              {c}
-            </span>
-          ))}
-        </div>
-      )}
     </Appear>
-  );
-}
-
-function PanelCard({ productId, reason, top }: { productId: string; reason: string; top: boolean }) {
-  const r = t.chat.real;
-  const p = getProduct(productId);
-  const shop = getShop(p.shopId);
-  return (
-    <article className="flex h-full flex-col overflow-hidden rounded-[12px] border border-line bg-surface">
-      <div className="relative aspect-[4/5] overflow-hidden bg-white">
-        <ProductImage product={p} />
-        {top && <span className="absolute top-1.5 left-1.5 rounded-[5px] bg-white px-1.5 py-0.5 text-[9.5px] font-semibold text-neutral-900 shadow-sm">{r.topPick}</span>}
-      </div>
-      <div className="flex flex-1 flex-col gap-1 p-2.5">
-        <p className="text-[10.5px] leading-tight text-accent-text">{reason}</p>
-        <h4 className="line-clamp-2 text-[12px] leading-snug font-semibold text-fg">{p.name}</h4>
-        <p className="truncate text-[10.5px] text-fg-subtle">{shop.name}</p>
-        <div className="mt-auto flex flex-wrap items-center justify-between gap-1 pt-1.5">
-          <span className="text-[12.5px] font-semibold text-fg tabular-nums">{formatPrice(p.price, shop.currency)}</span>
-          <span className="rounded-full border border-pos-line px-1.5 text-[9.5px] leading-4 text-pos">{t.product.inStock}</span>
-        </div>
-        <span aria-hidden className="mt-1.5 rounded-[8px] border border-line-strong py-1.5 text-center text-[11px] font-semibold text-fg">
-          {r.addToBasket}
-        </span>
-        <span aria-hidden className="inline-flex items-center gap-0.5 text-[10.5px] text-accent-text">
-          {t.product.viewInShop}
-          <ArrowUpRight className="size-3" />
-        </span>
-      </div>
-    </article>
   );
 }

@@ -1,5 +1,4 @@
 import type { ReactNode } from "react";
-import { t } from "@/i18n";
 import { cn } from "@/lib/cn";
 
 type Tone = "neutral" | "accent" | "outline";
@@ -20,20 +19,6 @@ export function Badge({ children, tone = "neutral", className }: { children: Rea
       )}
     >
       {children}
-    </span>
-  );
-}
-
-/** Marks content that still needs real values (metrics, prices…). */
-export function PlaceholderBadge({ className, label = t.common.placeholder }: { className?: string; label?: string }) {
-  return (
-    <span
-      className={cn(
-        "inline-flex items-center gap-1 rounded-full border border-dashed border-accent-line px-2 py-px text-[11px] leading-4 text-accent-text",
-        className,
-      )}
-    >
-      {label}
     </span>
   );
 }

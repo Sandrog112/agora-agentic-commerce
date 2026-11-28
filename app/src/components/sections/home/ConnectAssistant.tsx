@@ -43,7 +43,7 @@ export function ConnectAssistant() {
           role="tablist"
           aria-label={t.home.connect.pickerLabel}
           onKeyDown={onKeyDown}
-          className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6"
+          className="grid grid-cols-3 gap-2"
         >
           {assistants.map((a) => (
             <AgentTile

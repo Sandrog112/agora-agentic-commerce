@@ -2,7 +2,6 @@
 
 import { TrendingUp } from "lucide-react";
 import { motion } from "motion/react";
-import { PlaceholderBadge } from "@/components/ui/Badge";
 import { sampleReport } from "@/content/merchants";
 import { getProduct } from "@/content/shops";
 import { fmt, t } from "@/i18n";
@@ -22,7 +21,6 @@ export function ReportMock() {
           <p className="text-sm font-normal text-fg">{r.title}</p>
           <p className="text-[12px] text-fg-subtle">{r.range}</p>
         </div>
-        <PlaceholderBadge label={t.common.sampleData} />
       </div>
 
       <dl className="grid grid-cols-2 border-b border-line">
