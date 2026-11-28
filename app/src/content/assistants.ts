@@ -1,0 +1,305 @@
+/**
+ * Assistant setup guides and the support table.
+ *
+ * Steps were taken from each assistant's official documentation (see `docsUrl`),
+ * checked on 2026-11-28. Menus change often: re-check before launch.
+ *
+ * - `status: "coming-soon"` hides the steps and shows a "Coming soon" tile. Use it
+ *   for any assistant whose steps you can't confirm.
+ * - `support` feeds the small support table:
+ *     works        = Agora's tools can be used from this assistant
+ *     productCards = the assistant can show Agora's interactive product cards
+ *   "unconfirmed" renders as "Not confirmed". PLACEHOLDER: confirm each value with
+ *   your own tests.
+ * - The connector URL comes from ./site.ts (defined once).
+ */
+import { CONNECTOR_NAME, CONNECTOR_URL } from "./site";
+import type { Assistant } from "./types";
+
+const VERIFY_PROMPT = `Use ${CONNECTOR_NAME} to find three products under $50 that are in stock right now.`;
+
+const CODEX_TOML = `[mcp_servers.agora]
+url = "${CONNECTOR_URL}"`;
+
+const CURSOR_JSON = `{
+  "mcpServers": {
+    "agora": {
+      "url": "${CONNECTOR_URL}"
+    }
+  }
+}`;
+
+const CLAUDE_CODE_ADD = `claude mcp add --transport http agora ${CONNECTOR_URL}`;
+
+export const assistants: Assistant[] = [
+  {
+    id: "claude",
+    name: "Claude",
+    surface: "Web, desktop & mobile",
+    status: "available",
+    requirements:
+      "Free (one custom connector), Pro, Max, Team and Enterprise. On Team and Enterprise, an owner adds it first.",
+    docsUrl: "https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp",
+    support: { works: "yes", productCards: "yes" },
+    monogram: "Cl",
+    steps: [
+      {
+        title: "Open Customize → Connectors",
+        body: "In Claude on the web or desktop, open Customize, then Connectors.",
+        mock: { type: "menu", title: "Claude", trail: ["Customize", "Connectors"] },
+      },
+      {
+        title: "Add a custom connector",
+        body: "Click Add, then Add custom connector. Name it Agora, paste the connector URL and click Continue.",
+        copy: { label: "Connector URL", value: CONNECTOR_URL },
+        mock: {
+          type: "form",
+          title: "Add custom connector",
+          fields: [
+            { label: "Name", value: CONNECTOR_NAME },
+            { label: "Remote MCP server URL", value: CONNECTOR_URL, mono: true },
+          ],
+          submit: "Continue",
+        },
+      },
+      {
+        title: "Choose “No sign in”, then Add",
+        body: "Agora doesn't need an account. Under Authentication, choose No sign in and click Add.",
+        mock: {
+          type: "choice",
+          title: "Authentication",
+          options: ["Sign in now", "Sign in when needed", "No sign in"],
+          selected: 2,
+          submit: "Add",
+        },
+      },
+      {
+        title: "Switch it on in a chat",
+        body: "In any chat, click + (or type /), open Connectors and switch on Agora.",
+        mock: { type: "toggle", title: "Connectors", items: [CONNECTOR_NAME], on: CONNECTOR_NAME },
+      },
+    ],
+    verify: {
+      prompt: VERIFY_PROMPT,
+      expect: "Claude runs an Agora search, then shows product cards with exact prices and a link to each shop.",
+    },
+  },
+  {
+    id: "chatgpt",
+    name: "ChatGPT",
+    surface: "Web",
+    status: "available",
+    requirements:
+      "ChatGPT on the web, on Pro, Business and Enterprise/Edu plans. In a Business workspace, an admin or owner adds it.",
+    docsUrl: "https://help.openai.com/en/articles/12584461-developer-mode-apps-and-full-mcp-connectors-in-chatgpt-beta",
+    support: { works: "yes", productCards: "yes" },
+    monogram: "Gp",
+    steps: [
+      {
+        title: "Open Plugins",
+        body: "On the web, go to chatgpt.com/plugins.",
+        mock: { type: "menu", title: "ChatGPT", trail: ["Plugins"] },
+      },
+      {
+        title: "Add a custom MCP server",
+        body: "Select +, then Add custom MCP server. Name it Agora and paste the connector URL under Connection.",
+        copy: { label: "Connector URL", value: CONNECTOR_URL },
+        mock: {
+          type: "form",
+          title: "Add custom MCP server",
+          fields: [
+            { label: "Name", value: CONNECTOR_NAME },
+            { label: "Connection", value: CONNECTOR_URL, mono: true },
+          ],
+        },
+      },
+      {
+        title: "Choose “No authentication” and create",
+        body: "Pick No authentication, tick “I understand and want to continue”, then select Create as a plugin and install it.",
+        mock: {
+          type: "choice",
+          title: "Authentication",
+          options: ["OAuth", "No authentication"],
+          selected: 1,
+          checkbox: "I understand and want to continue",
+          submit: "Create as a plugin",
+        },
+      },
+      {
+        title: "Pick it in a chat",
+        body: "In the prompt box, type @ and choose Agora.",
+        mock: { type: "composer", typed: "@", picker: [CONNECTOR_NAME], pick: CONNECTOR_NAME },
+      },
+    ],
+    verify: {
+      prompt: `@${CONNECTOR_NAME} find three products under $50 that are in stock right now.`,
+      expect: "ChatGPT calls Agora and shows products with exact prices and a link to each shop.",
+    },
+  },
+  {
+    id: "gemini",
+    name: "Gemini",
+    surface: "Web app",
+    status: "available",
+    requirements:
+      "The Gemini web app with a personal Google Account (not work or school accounts). Availability is limited; check Google's requirements.",
+    docsUrl: "https://support.google.com/gemini/answer/17209137",
+    support: { works: "yes", productCards: "unconfirmed" },
+    monogram: "Ge",
+    steps: [
+      {
+        title: "Open Settings → Connected Apps",
+        body: "On gemini.google.com, click Settings, then Connected Apps.",
+        mock: { type: "menu", title: "Gemini", trail: ["Settings", "Connected Apps"] },
+      },
+      {
+        title: "Add a custom app",
+        body: "Under Custom apps, click Add a custom app and paste the connector URL.",
+        copy: { label: "Connector URL", value: CONNECTOR_URL },
+        mock: {
+          type: "form",
+          title: "Add a custom app",
+          fields: [{ label: "MCP server URL", value: CONNECTOR_URL, mono: true }],
+          submit: "Next",
+        },
+      },
+      {
+        title: "Click Next and finish",
+        body: "Click Next and follow the on-screen steps. Agora then appears under Custom apps.",
+        mock: { type: "status", title: "Custom apps", item: CONNECTOR_NAME, label: "Connected" },
+      },
+    ],
+    verify: {
+      prompt: VERIFY_PROMPT,
+      expect: "Gemini uses Agora and answers with exact prices and a link to each shop.",
+    },
+  },
+  {
+    id: "codex",
+    name: "Codex",
+    surface: "CLI, IDE extension & app",
+    status: "available",
+    requirements: "Codex CLI, IDE extension or desktop app. All three share one config file.",
+    docsUrl: "https://developers.openai.com/codex/mcp",
+    support: { works: "yes", productCards: "no" },
+    monogram: "Cx",
+    steps: [
+      {
+        title: "Add Agora to config.toml",
+        body: "Open ~/.codex/config.toml and add this block. The CLI, IDE extension and desktop app all read it.",
+        copy: { label: "Config", value: CODEX_TOML },
+        mock: { type: "code", filename: "~/.codex/config.toml", code: CODEX_TOML },
+      },
+      {
+        title: "Or add it in the app",
+        body: "In the desktop app or IDE extension: Settings → MCP servers → Add server. Choose Streamable HTTP, paste the URL and restart.",
+        copy: { label: "Connector URL", value: CONNECTOR_URL },
+        mock: {
+          type: "form",
+          title: "Add server",
+          fields: [
+            { label: "Name", value: "agora", mono: true },
+            { label: "Type", value: "Streamable HTTP" },
+            { label: "URL", value: CONNECTOR_URL, mono: true },
+          ],
+        },
+      },
+      {
+        title: "Check it's connected",
+        body: "Start codex and type /mcp, or run codex mcp list. Agora should be in the list.",
+        copy: { label: "Command", value: "codex mcp list" },
+        mock: {
+          type: "terminal",
+          title: "Terminal",
+          lines: [
+            { kind: "cmd", text: "codex mcp list" },
+            { kind: "out", text: `agora   ${CONNECTOR_URL}` },
+          ],
+        },
+      },
+    ],
+    verify: {
+      prompt: `Use the agora MCP server to find three products under $50 that are in stock right now.`,
+      expect: "Codex calls Agora's search and lists products with exact prices and links (text only).",
+    },
+  },
+  {
+    id: "claude-code",
+    name: "Claude Code",
+    surface: "Terminal & IDE",
+    status: "available",
+    requirements: "Any Claude Code install.",
+    docsUrl: "https://code.claude.com/docs/en/mcp",
+    support: { works: "yes", productCards: "no" },
+    monogram: "CC",
+    steps: [
+      {
+        title: "Add the server",
+        body: "Run this in your terminal. It adds Agora as a remote HTTP server.",
+        copy: { label: "Command", value: CLAUDE_CODE_ADD },
+        mock: {
+          type: "terminal",
+          title: "Terminal",
+          lines: [
+            { kind: "cmd", text: CLAUDE_CODE_ADD },
+            { kind: "out", text: "Added HTTP MCP server agora" },
+          ],
+        },
+      },
+      {
+        title: "Check the connection",
+        body: "Run claude mcp list. Agora should show ✔ Connected.",
+        copy: { label: "Command", value: "claude mcp list" },
+        mock: {
+          type: "terminal",
+          title: "Terminal",
+          lines: [
+            { kind: "cmd", text: "claude mcp list" },
+            { kind: "out", text: `agora: ${CONNECTOR_URL} (HTTP) - ✔ Connected` },
+          ],
+        },
+      },
+      {
+        title: "Ask in a session",
+        body: "Start claude and ask for a product. Type /mcp at any time to see Agora's status.",
+        mock: { type: "composer", typed: VERIFY_PROMPT },
+      },
+    ],
+    verify: {
+      prompt: VERIFY_PROMPT,
+      expect: "Claude Code calls Agora's tools and lists products with exact prices and shop links (text only).",
+    },
+  },
+  {
+    id: "cursor",
+    name: "Cursor",
+    surface: "Editor & CLI",
+    status: "available",
+    requirements: "Cursor editor or CLI.",
+    docsUrl: "https://cursor.com/docs/context/mcp",
+    support: { works: "yes", productCards: "yes" },
+    monogram: "Cu",
+    steps: [
+      {
+        title: "Add Agora to mcp.json",
+        body: "Create or open ~/.cursor/mcp.json (every project) or .cursor/mcp.json (one project), and add Agora.",
+        copy: { label: "mcp.json", value: CURSOR_JSON },
+        mock: { type: "code", filename: "~/.cursor/mcp.json", code: CURSOR_JSON },
+      },
+      {
+        title: "Make sure it's on",
+        body: "Open Customize in the sidebar and check that Agora is enabled.",
+        mock: { type: "toggle", title: "MCP servers", items: [CONNECTOR_NAME], on: CONNECTOR_NAME },
+      },
+      {
+        title: "Ask in chat",
+        body: "Ask for a product. Cursor asks before it runs an MCP tool, so approve Agora when prompted.",
+        mock: { type: "composer", typed: VERIFY_PROMPT },
+      },
+    ],
+    verify: {
+      prompt: VERIFY_PROMPT,
+      expect: "Cursor asks to run Agora's tool, then shows products with exact prices and shop links.",
+    },
+  },
+];
