@@ -1,6 +1,6 @@
 {
   "merchant_id": "parnasi",
-  "imported_at": "2026-11-28T18:28:35.923Z",
+  "imported_at": "2026-11-28T18:52:16.308Z",
   "stats": {
     "discovered": 3000,
     "imported": 3000,
@@ -1572,7 +1572,7 @@
       "merchant_id": "parnasi",
       "source_id": "9785171701178",
       "url": "https://parnasi.ge/product/%d0%be%d1%82-%d1%80%d1%83%d1%81%d0%b8-%d0%b4%d0%be-%d1%80%d0%be%d1%81%d1%81%d0%b8%d0%b8-%d0%b7%d0%b0%d0%bc%d0%b5%d0%bd%d0%b0-%d0%bd%d0%b0%d0%b7%d0%b2%d0%b0%d0%bd%d0%b8%d1%8f/",
-      "title": "От Руси до России (замена названия)",
+      "title": "От Руси до России",
       "category": [
         "history",
         "books",
@@ -80607,7 +80607,7 @@
       "merchant_id": "parnasi",
       "source_id": "9785171514693",
       "url": "https://parnasi.ge/product/%d1%82%d0%b0%d0%ba-%d0%b4%d0%b5%d1%80%d0%b6%d0%b0%d1%82%d1%8c-%d0%b4%d0%b6%d0%b8%d0%b2%d1%81-%d0%b7%d0%b0%d0%bc%d0%b5%d0%bd%d0%b0-%d1%80%d0%b0%d1%81%d1%81%d0%ba%d0%b0%d0%b7%d0%b0/",
-      "title": "Так держать, Дживс! (замена рассказа)",
+      "title": "Так держать, Дживс!",
       "category": [
         "fiction",
         "books",
@@ -82515,7 +82515,7 @@
       "merchant_id": "parnasi",
       "source_id": "9785171218607",
       "url": "https://parnasi.ge/product/%d0%ba%d1%80%d0%be%d0%b2%d1%8c-%d1%8d%d0%bb%d1%8c%d1%84%d0%be%d0%b2-%d0%b7%d0%b0%d0%bc%d0%b5%d0%bd%d0%b0-%d0%ba%d0%b0%d1%80%d1%82%d0%b8%d0%bd%d0%ba%d0%b8/",
-      "title": "Кровь эльфов (замена картинки)",
+      "title": "Кровь эльфов",
       "category": [
         "fiction",
         "books",
@@ -83849,7 +83849,7 @@
       "merchant_id": "parnasi",
       "source_id": "9785171145316",
       "url": "https://parnasi.ge/product/%d1%85%d0%be%d0%b1%d0%b1%d0%b8%d1%82-%d0%b7%d0%b0%d0%bc%d0%b5%d0%bd%d0%b0-%d0%ba%d0%b0%d1%80%d1%82%d0%b8%d0%bd%d0%ba%d0%b8/",
-      "title": "Хоббит (замена картинки)",
+      "title": "Хоббит",
       "category": [
         "fiction",
         "fantasy",
@@ -95605,7 +95605,7 @@
       "merchant_id": "parnasi",
       "source_id": "9785171559212",
       "url": "https://parnasi.ge/product/%d0%be-%d0%b4%d0%b8%d0%b2%d0%bd%d1%8b%d0%b9-%d0%bd%d0%be%d0%b2%d1%8b%d0%b9-%d0%bc%d0%b8%d1%80-%d0%b7%d0%b0%d0%bc%d0%b5%d0%bd%d0%b0-%d0%ba%d0%b0%d1%80%d1%82%d0%b8%d0%bd%d0%ba%d0%b8/",
-      "title": "О дивный новый мир (замена картинки)",
+      "title": "О дивный новый мир",
       "category": [
         "fiction",
         "books",
@@ -95636,7 +95636,7 @@
       "merchant_id": "parnasi",
       "source_id": "9785171477158",
       "url": "https://parnasi.ge/product/%d0%b8%d0%b4%d0%b8%d0%be%d1%82-%d0%b7%d0%b0%d0%bc%d0%b5%d0%bd%d0%b0-%d0%ba%d0%b0%d1%80%d1%82%d0%b8%d0%bd%d0%ba%d0%b8/",
-      "title": "Идиот (замена картинки)",
+      "title": "Идиот",
       "category": [
         "fiction",
         "books",
@@ -96354,7 +96354,7 @@
       "merchant_id": "parnasi",
       "source_id": "9785171391294",
       "url": "https://parnasi.ge/product/%d0%b1%d1%80%d0%b0%d1%82%d1%8c%d1%8f-%d0%ba%d0%b0%d1%80%d0%b0%d0%bc%d0%b0%d0%b7%d0%be%d0%b2%d1%8b-3/",
-      "title": "Братья Карамазовы (замена картинки)",
+      "title": "Братья Карамазовы",
       "category": [
         "fiction",
         "books",

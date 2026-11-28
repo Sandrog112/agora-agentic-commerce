@@ -29,7 +29,8 @@
     "title": [
       "jsonld.name",
       "og:title"
-    ]
+    ],
+    "title_strip": "\\s*\\(замена [^)]*\\)"
   },
   "attributes": {
     "ავტორი": "author",
@@ -147,5 +148,5 @@
       "other"
     ]
   },
-  "notes": "WooCommerce (Woodmart theme) with JSON-LD on product pages (price, stock, ISBN as SKU) and a details table (author, translator, publisher, language, year, cover, pages, ISBN). Product URLs /product/<Georgian slug>/ carry no category, so genres come from the product block's own classes (product_cat-<slug>); Georgian-named categories appear as their term id (product_cat-21428 = albums). 15 product sitemaps, newest last, read last-first."
+  "notes": "WooCommerce (Woodmart theme) with JSON-LD on product pages (price, stock, ISBN as SKU) and a details table (author, translator, publisher, language, year, cover, pages, ISBN). Product URLs /product/<Georgian slug>/ carry no category, so genres come from the product block's own classes (product_cat-<slug>); Georgian-named categories appear as their term id (product_cat-21428 = albums). 15 product sitemaps, newest last, read last-first. Some titles carry the shop's own edit notes, \"(замена картинки)\" (picture replaced), \"(замена названия)\" or \"(замена рассказа)\"; fields.title_strip removes them. Other brackets are edition details (новый перевод, покет, новая обложка) and stay."
 }
