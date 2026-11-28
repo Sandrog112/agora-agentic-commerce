@@ -48,6 +48,10 @@ export interface Merchant {
   };
   contact?: { phone?: string; address?: string[] };
   policies?: Record<string, string>; // url per policy
+  hours?: string;             // opening or delivery hours, as the shop states them
+  socials?: Record<string, string>;  // instagram, facebook, tiktok, whatsapp… links found on the shop's own site
+  order_channels?: { kind: "website" | "whatsapp" | "phone" | "instagram"; address: string; note?: string }[];
+  notes?: string;             // anything else read from the shop's pages (offers, quirks)
 }
 
 export interface CatalogFile {

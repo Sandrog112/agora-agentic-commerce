@@ -9,7 +9,7 @@ import type { Importer } from "./types.ts";
 import { DATA } from "../lib/paths.ts";
 import type { Product } from "../catalog/schema.ts";
 import { fetchPage } from "../lib/http.ts";
-import { jsonLdProducts, firstOffer, inStockFrom, toPrice, metaContent, textLines, labelValuePairs, stripTags, canonicalUrl } from "../lib/extract.ts";
+import { jsonLdProducts, firstOffer, inStockFrom, toPrice, metaContent, textLines, labelValuePairs, stripTags, canonicalUrl, unescapeHtml } from "../lib/extract.ts";
 
 export interface Recipe {
   merchant_id: string;
@@ -22,7 +22,7 @@ export interface Recipe {
     drop_prefix_pages?: boolean;         // drop URLs that are a prefix of another URL (category pages)
     url_query?: string;                  // added to each product URL when fetching, e.g. "sl=en"
   };
-  fields?: { title?: ("og:title" | "jsonld.name" | "h1")[] };
+  fields?: { title?: ("og:title" | "jsonld.name" | "h1")[]; title_strip?: string }; // title_strip: regex removed from titles, e.g. " - Shop Name$"
   attributes?: Record<string, string>;   // label on the page → our key, e.g. { "Vintage Year": "vintage" }
   category?: {
     base?: string[];                     // e.g. ["wine"]
@@ -84,6 +84,15 @@ export function categoryFor(recipe: Recipe, url: string): string[] {
   return [...out];
 }
 
+// Shops often put HTML entities (sometimes escaped twice, "&amp;amp;") and their own name
+// ("Bouquet #38 - Monta&Go") into the product name. Keep only the product's own name.
+export function cleanTitle(raw: string, siteName?: string): string {
+  const title = unescapeHtml(unescapeHtml(raw)).replace(/\s+/g, " ").trim();
+  if (!siteName) return title;
+  const site = unescapeHtml(unescapeHtml(siteName)).trim().replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  return title.replace(new RegExp(`\\s*[-–—|:]\\s*${site}\\s*$`, "i"), "").trim() || title;
+}
+
 function withQuery(url: string, q?: string) {
   if (!q) return url;
   const u = new URL(url);
@@ -141,7 +150,8 @@ export function recipeImporter(recipe: Recipe): Importer {
       const sources: Record<string, string | undefined> = {
         "og:title": og && og !== siteName ? og : undefined, "jsonld.name": ld.name ? String(ld.name) : undefined, h1: h1 ? stripTags(h1) : undefined,
       };
-      const title = (recipe.fields?.title ?? ["jsonld.name", "og:title", "h1"]).map(k => sources[k]).find(Boolean) ?? String(ld.name);
+      let title = cleanTitle((recipe.fields?.title ?? ["jsonld.name", "og:title", "h1"]).map(k => sources[k]).find(Boolean) ?? String(ld.name), siteName);
+      if (recipe.fields?.title_strip) title = title.replace(new RegExp(recipe.fields.title_strip, "i"), "").trim() || title;
 
       const attributes: Record<string, string> = {};
       const pairs = labelValuePairs(html);

@@ -50,4 +50,10 @@ node src/importer/run.ts example
 
 Use `run.ts` for the import, not `start_import` through `mcp-call.ts`: that script stops the server when the call returns, which would stop a background import too.
 
+Then rebuild the merchant profiles for the dashboard (and `GET /merchants`):
+
+```bash
+node scripts/profiles.ts
+```
+
 Always write what you learned into `docs/merchants/<id>.md`.

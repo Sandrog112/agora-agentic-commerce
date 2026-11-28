@@ -48,7 +48,8 @@ export function shopSpec(scope?: string): ServerSpec {
       languages +
       "Research with search_catalog, get_product and get_merchant (delivery and rules); these return text only. " +
       "When you've chosen, call show_products ONCE with your 3–5 best picks, best first: the buyer sees them as product cards with photos. Keep your text before that call short. " +
-      "After the cards, write a real recommendation, like a knowledgeable shop assistant: compare the picks using their details (taste, aroma, colour, how it's made, vintage, region, alcohol, price, the shop's description), say who each suits, name your top pick and why, and end with the delivery cost and how to buy. " +
+      "After the cards, write a real recommendation, like a knowledgeable shop assistant: compare the picks using their details (wine: taste, aroma, colour, how it's made, vintage, region, alcohol; flowers: which flowers and colours, size, how it's presented; always price and the shop's description), say who each suits, name your top pick and why, and end with the delivery cost and how to buy. " +
+      "For flowers and gifts, timing matters: check get_merchant for each florist's delivery areas, prices, time windows and same-day cutoff before recommending, and say whether it can arrive when the buyer needs it. " +
       "create_checkout prepares an order and hands the buyer to the shop's own checkout. Nothing is charged by these tools.",
     tools,
     resources: [productView()],

@@ -50,11 +50,11 @@ function summary(p: Product) {
 
 export const TOOLS = {
   search_catalog: {
-    description: "Search products from Georgian shops' own websites (wine, books, more over time). Returns text for you to compare; to show the buyer cards, call show_products with your final picks. Prices are what the shop's site showed at the time in `fetched_at`. Write the query in the shop's catalog language (see the server instructions or get_merchant's catalog_language), not necessarily the buyer's language.",
+    description: "Search products from Georgian shops' own websites (wine, books, flowers and gifts, more over time). Returns text for you to compare; to show the buyer cards, call show_products with your final picks. Prices are what the shop's site showed at the time in `fetched_at`. Write the query in the shop's catalog language (see the server instructions or get_merchant's catalog_language), not necessarily the buyer's language.",
     inputSchema: { type: "object", properties: {
-      query: { type: "string", description: "free text, e.g. 'saperavi qvevri', 'children science', an ISBN" },
+      query: { type: "string", description: "free text, e.g. 'saperavi qvevri', 'children science', 'red roses', 'ვარდები' (roses, for a Georgian catalog), an ISBN" },
       merchant_id: { type: "string", description: "limit to one shop, e.g. 8000vintages, biblusi" },
-      category: { type: "string", description: "e.g. wine, red, white, dry, semi-sweet, sparkling, qvevri, amber, books" },
+      category: { type: "string", description: "e.g. wine, red, white, dry, semi-sweet, sparkling, qvevri, amber, books, flowers" },
       attributes: { type: "object", description: "filters on product attributes, e.g. {\"grape\": \"saperavi\", \"region\": \"kakheti\", \"vintage\": \"<=2020\"}. Text matches if it contains the value; numbers accept <, <=, >, >=. Call get_merchant to see a shop's attribute keys." },
       min_price: { type: "number" }, max_price: { type: "number", description: "in the product's currency (usually GEL)" },
       in_stock_only: { type: "boolean", description: "default true" },
@@ -90,7 +90,7 @@ export const TOOLS = {
   },
 
   show_products: {
-    description: "Show the buyer your 3–5 best picks as product cards (photo, price, stock, link to the shop). Call it ONCE, when you've chosen, best first; not for intermediate searches. It returns each pick's full details (taste, aroma, colour, how it's made, description…) so that, below the cards, you can write your recommendation: compare the picks, say who each suits, and explain your top pick.",
+    description: "Show the buyer your 3–5 best picks as product cards (photo, price, stock, link to the shop). Call it ONCE, when you've chosen, best first; not for intermediate searches. It returns each pick's full details (for wine: taste, aroma, how it's made; for flowers: the description and title; for every product: price, stock, description…) so that, below the cards, you can write your recommendation: compare the picks, say who each suits, and explain your top pick.",
     inputSchema: { type: "object", required: ["ids"], properties: {
       ids: { type: "array", items: { type: "string" }, minItems: 1, maxItems: 5, description: "product ids from search_catalog, best first (3–5)" },
       heading: { type: "string", description: "short heading for the cards, e.g. 'Dry qvevri Saperavi under 50 ₾'" } } },
@@ -111,7 +111,7 @@ export const TOOLS = {
           price_read_at: p.source.fetched_at,
         })),
         shops: Object.fromEntries(ctx.merchants.filter(m => shown.has(m.id)).map(m => [m.id, m.name])),
-        next: "The buyer now sees these as cards above your next words. Write your recommendation below them: compare the picks using the details here (taste, aroma, colour, how it's made, vintage, region, alcohol, price, description), say who each one suits, name your top pick and why, and finish with the delivery cost and how to buy. Don't just repeat what the cards already show.",
+        next: "The buyer now sees these as cards above your next words. Write your recommendation below them: compare the picks using the details here (wine: taste, aroma, colour, how it's made, vintage, region, alcohol; flowers: which flowers and colours, size, how it's presented; always price and description), say who each one suits, name your top pick and why, and finish with the delivery cost and how to buy. Don't just repeat what the cards already show.",
       };
     },
   },

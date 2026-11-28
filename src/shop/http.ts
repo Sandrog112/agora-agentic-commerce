@@ -6,6 +6,7 @@
 //   POST /mcp              all merchants
 //   POST /m/<merchant>/mcp one merchant
 //   GET  /health           status + catalog sizes
+//   GET  /merchants        merchant profiles (data/profiles.json), /merchants/<id> for one
 //   GET  /                 what this is and how to connect
 //
 // Read-only: buyers' tools only. The admin tools are not served here.
@@ -14,6 +15,7 @@ import { createServer, type IncomingMessage, type ServerResponse } from "node:ht
 import { createHandler } from "../mcp/rpc.ts";
 import { shopSpec } from "./spec.ts";
 import { loadMerchants, loadCatalog } from "../catalog/store.ts";
+import { loadProfiles } from "../catalog/profiles.ts";
 
 const PORT = Number(process.env.PORT || 8787);
 const MAX_BODY = 1_000_000;
@@ -71,6 +73,16 @@ const server = createServer(async (req, res) => {
     const out = (await Promise.all(msgs.map(handle))).filter(r => r !== null);
     if (!out.length) return send(res, 202);
     return send(res, 200, Array.isArray(parsed) ? out : out[0]);
+  }
+
+  // Merchant profiles for the onboarding dashboard: what each shop sells, how it was read,
+  // catalog size and stock, price range, delivery, order channels, sample products.
+  const pm = url.pathname.match(/^\/merchants(?:\/([a-z0-9-]+))?\/?$/);
+  if (req.method === "GET" && pm) {
+    const profiles = loadProfiles();
+    if (!pm[1]) return send(res, 200, { merchants: profiles });
+    const one = profiles.find(x => x.id === pm[1]);
+    return one ? send(res, 200, one) : send(res, 404, { error: `Unknown merchant ${pm[1]}` });
   }
 
   if (req.method === "GET" && url.pathname === "/health") {

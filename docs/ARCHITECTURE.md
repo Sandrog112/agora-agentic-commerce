@@ -104,7 +104,8 @@ All paths are resolved from the project root (`src/lib/paths.ts`), because some 
 `schema.ts` is the contract.
 
 - **Product:** `id` (`<merchant>:<sku>`), `title`, `brand`, `category`, `price`, `in_stock`, `images`, `attributes`, `description`, `url`, `source {method, fetched_at}`.
-- **Merchant:** delivery rules, payment, age restriction, checkout hand-off, contact, policies.
+- **Merchant:** delivery rules, payment, age restriction, checkout hand-off, contact, policies, hours, socials (links found on the shop's own site) and order channels (website, WhatsApp, phone, Instagram DM).
+- **Merchant profile** (`profiles.ts`): one record per merchant for the onboarding dashboard. It holds what the shop sells, how it was read (platform, read method, pages read), robots.txt status, catalog size, stock, price range, categories, delivery, order channels, logo and six sample products with photos. `node scripts/profiles.ts` builds `data/profiles.json`; run it after every import.
 
 JSON files for now. `store.ts` can be swapped for SQLite later without touching anything else.
 
@@ -134,6 +135,7 @@ Both point at one view, `ui://georgian-shops/products-<hash>` (`src/shop/view.ts
 
 - `POST /mcp`: all shops;
 - `POST /m/<id>/mcp`: one shop;
+- `GET /merchants`: all merchant profiles (`data/profiles.json`), `GET /merchants/<id>` for one, for the onboarding dashboard;
 - `GET /health` and `GET /`.
 
 It's deployed to Google Cloud Run from this repo's `Dockerfile`. See `docs/HOSTING.md`.

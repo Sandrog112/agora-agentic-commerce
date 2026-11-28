@@ -109,5 +109,422 @@
       "about": "https://biblusi.ge/about"
     },
     "catalog_language": "Georgian (some English titles)"
+  },
+  {
+    "id": "flowerstore",
+    "name": "FlowerStore.ge",
+    "website": "https://flowerstore.ge",
+    "sells": "Flower shop in Tbilisi and Batumi, open 24/7: rose and mixed bouquets, chocolate-covered strawberries, combo sets with gifts and sweets, and a live showcase of ready bouquets.",
+    "city": "Tbilisi (35 Pekini St.) and Batumi (59 Rustaveli Ave.)",
+    "languages": [
+      "Russian",
+      "Georgian",
+      "English"
+    ],
+    "catalog_language": "English",
+    "hours": "24/7 (both stores)",
+    "delivery": [
+      {
+        "area": "Tbilisi",
+        "price_gel": null,
+        "eta": "40–90 minutes, 24/7",
+        "note": "By district (typical, up to): Saburtalo 10 ₾ (20), Vake 15 (25), Vera 15 (25), Mtatsminda 15 (30), Tskneti 15, Didube, Isani, Chugureti, Old Tbilisi, Krtsanisi, Ortachala 20 (25), Didi Dighomi 25 (30), Gldani 25 (35), Samgori 25 (30), Avlabari 25, Nadzaladevi 25, suburbs 30 (60), Mukhiani 35. The operator confirms the exact amount and time on WhatsApp."
+      },
+      {
+        "area": "Batumi",
+        "price_gel": 10,
+        "eta": "from 30 minutes, 24/7",
+        "note": "From 10 GEL across the city."
+      },
+      {
+        "area": "Other cities (Kutaisi, Gori, Telavi, Mtskheta)",
+        "price_gel": null,
+        "eta": "on request",
+        "note": "Price and time agreed on WhatsApp."
+      }
+    ],
+    "payment": [
+      "Card or bank transfer (the delivery page lists the options; to confirm the full list)",
+      "After ordering, the operator confirms delivery details and payment on WhatsApp"
+    ],
+    "checkout": {
+      "kind": "product_page",
+      "note": "Order on the site; the operator then confirms details and payment on WhatsApp."
+    },
+    "contact": {
+      "phone": "+995 500 33 70 30 (Tbilisi), +995 500 88 55 30 (Batumi)",
+      "address": [
+        "35 Pekini St., Tbilisi",
+        "59 Rustaveli Ave., Batumi"
+      ]
+    },
+    "policies": {
+      "delivery": "https://flowerstore.ge/en/delivery.html",
+      "contacts": "https://flowerstore.ge/en/contacts.html",
+      "terms": "https://flowerstore.ge/en/terms.html"
+    },
+    "socials": {
+      "instagram": "https://instagram.com/flowerstore.ge",
+      "facebook": "https://www.facebook.com/people/FlowerStorege/61556740481824",
+      "whatsapp": "https://wa.me/995500337030",
+      "whatsapp_2": "https://wa.me/995500885530"
+    },
+    "order_channels": [
+      {
+        "kind": "website",
+        "address": "https://flowerstore.ge"
+      },
+      {
+        "kind": "whatsapp",
+        "address": "https://wa.me/995500337030"
+      },
+      {
+        "kind": "whatsapp",
+        "address": "https://wa.me/995500885530"
+      },
+      {
+        "kind": "phone",
+        "address": "+995 500 33 70 30 (Tbilisi), +995 500 88 55 30 (Batumi)"
+      },
+      {
+        "kind": "instagram",
+        "address": "https://instagram.com/flowerstore.ge",
+        "note": "DM"
+      }
+    ]
+  },
+  {
+    "id": "amelie",
+    "name": "Amelie",
+    "name_ka": "ამელი",
+    "website": "https://amelie.ge",
+    "sells": "Flower studio in Vake, Tbilisi: hand-tied bouquets made to order (roses, peonies in season, seasonal mixes, baskets and boxes, gifts with flowers), most in three sizes S, M and L. Also a floristry school and event decoration.",
+    "city": "Tbilisi (studio at 68 Z. Paliashvili St., Vake)",
+    "languages": [
+      "Georgian",
+      "English"
+    ],
+    "catalog_language": "English",
+    "hours": "Studio daily 09:00–22:00; online orders any time",
+    "delivery": [
+      {
+        "area": "Tbilisi, all districts",
+        "price_gel": 15,
+        "eta": "Same day, in a chosen window: 09:00–14:00, 14:00–20:00 or 18:00–00:00",
+        "note": "Same-day orders until 20:00. Can be planned up to 14 days ahead."
+      },
+      {
+        "area": "Tbilisi, express",
+        "price_gel": 50,
+        "eta": "90 minutes",
+        "note": "Express orders taken 09:00–20:45."
+      },
+      {
+        "area": "Tbilisi, exact time",
+        "price_gel": 35,
+        "eta": "At a chosen time between 09:00 and 21:00",
+        "note": "For today, at least 90 minutes after ordering."
+      },
+      {
+        "area": "Tbilisi outskirts and other cities",
+        "price_gel": null,
+        "eta": "to confirm",
+        "note": "From 50 GEL; the price shows at checkout."
+      },
+      {
+        "area": "Pickup at the studio",
+        "price_gel": 0,
+        "eta": "—",
+        "note": "Free."
+      }
+    ],
+    "payment": [
+      "Card, Apple Pay or Google Pay on the site"
+    ],
+    "checkout": {
+      "kind": "product_page",
+      "note": "Order online: choose the bouquet, write the card text, choose the delivery time and pay. A photo of the finished bouquet appears on the order page before the courier leaves; the courier calls the recipient first."
+    },
+    "contact": {
+      "address": [
+        "68 Z. Paliashvili St., Vake, Tbilisi"
+      ]
+    },
+    "policies": {
+      "delivery": "https://amelie.ge/flower-delivery-tbilisi",
+      "delivery_late": "https://amelie.ge/flower-delivery-24-7",
+      "terms": "https://amelie.ge/terms",
+      "refund": "https://amelie.ge/refund",
+      "about": "https://amelie.ge/about"
+    },
+    "notes": "Cashback of 1–8% of each delivered order. The site offers a first-order code (AMELIE10, −10%).",
+    "socials": {
+      "instagram": "https://instagram.com/amelieflowersshop",
+      "facebook": "https://www.facebook.com/www.amelie.ge",
+      "whatsapp": "https://wa.me/995592064064"
+    },
+    "order_channels": [
+      {
+        "kind": "website",
+        "address": "https://amelie.ge"
+      },
+      {
+        "kind": "whatsapp",
+        "address": "https://wa.me/995592064064"
+      },
+      {
+        "kind": "instagram",
+        "address": "https://instagram.com/amelieflowersshop",
+        "note": "DM"
+      }
+    ]
+  },
+  {
+    "id": "montago",
+    "name": "Monta&Go",
+    "website": "https://montago.ge",
+    "sells": "Florist in Tbilisi: rose bouquets and colourful mixed bouquets. Also wedding and event decoration and a floristry academy.",
+    "city": "Tbilisi (Vazha-Pshavela Ave 20); delivers in Tbilisi and Kutaisi",
+    "languages": [
+      "Georgian"
+    ],
+    "catalog_language": "Georgian",
+    "hours": "Delivery daily 10:00–01:00",
+    "delivery": [
+      {
+        "area": "Tbilisi and Kutaisi",
+        "price_gel": null,
+        "eta": "Daily 10:00–01:00; best ordered 2–3 hours ahead",
+        "note": "10, 15 or 20 GEL depending on location. Give the recipient's phone number; if nobody is in, the bouquet is left with family, a neighbour or a colleague."
+      }
+    ],
+    "payment": [
+      "Online on the shop's checkout (to confirm the methods)"
+    ],
+    "checkout": {
+      "kind": "product_page"
+    },
+    "contact": {
+      "phone": "+995 551 06 33 22",
+      "address": [
+        "Vazha-Pshavela Ave 20, Tbilisi"
+      ]
+    },
+    "policies": {
+      "delivery": "https://montago.ge/delivery/",
+      "rules": "https://montago.ge/rules/",
+      "contact": "https://montago.ge/contact/"
+    },
+    "socials": {},
+    "order_channels": [
+      {
+        "kind": "website",
+        "address": "https://montago.ge"
+      },
+      {
+        "kind": "phone",
+        "address": "+995 551 06 33 22"
+      }
+    ]
+  },
+  {
+    "id": "songflowers",
+    "name": "Songflowers",
+    "website": "https://songflowers.ge",
+    "sells": "Flower shop in Tbilisi: roses, author bouquets, lilies, chrysanthemums, tulips, gypsophila, gerberas, exotic flowers, flowers in boxes and baskets, bridal bouquets, peonies and hydrangeas in season, soft toys and helium balloons.",
+    "city": "Tbilisi (shops in Dighomi, Gldani and Zghvis Ubani)",
+    "languages": [
+      "Georgian"
+    ],
+    "catalog_language": "Georgian",
+    "hours": "Dighomi and Gldani shops 24 hours; Zghvis Ubani 08:00–23:00",
+    "delivery": [
+      {
+        "area": "Georgia (whole country)",
+        "price_gel": 10,
+        "eta": "Same day if ordered before 14:00; otherwise the next day or a chosen day",
+        "note": "The delivery page also says the fee depends on the products ordered."
+      }
+    ],
+    "payment": [
+      "Online on the shop's checkout (to confirm the methods)"
+    ],
+    "checkout": {
+      "kind": "product_page"
+    },
+    "contact": {
+      "phone": "+995 511 23 88 88",
+      "address": [
+        "57 Rostevani St., Dighomi, Tbilisi (24 hours)",
+        "5 Ramaz Shengelia St., Gldani, Tbilisi (24 hours)",
+        "139 Nikoloz Khudadov St., Zghvis Ubani, Tbilisi (08:00–23:00)"
+      ]
+    },
+    "policies": {
+      "delivery": "https://songflowers.ge/miwodebis-pirobebi/",
+      "returns": "https://songflowers.ge/dabrunebis-politika/",
+      "contact": "https://songflowers.ge/contact-us/"
+    },
+    "socials": {
+      "facebook": "https://www.facebook.com/profile.php",
+      "instagram": "https://www.instagram.com/songflowers.ge",
+      "tiktok": "https://www.tiktok.com/@songflowers.ge"
+    },
+    "order_channels": [
+      {
+        "kind": "website",
+        "address": "https://songflowers.ge"
+      },
+      {
+        "kind": "phone",
+        "address": "+995 511 23 88 88"
+      },
+      {
+        "kind": "instagram",
+        "address": "https://www.instagram.com/songflowers.ge",
+        "note": "DM"
+      }
+    ],
+    "notes": "About one in three product pages carry no product data, so they are not imported yet (they need the page-reading step)."
+  },
+  {
+    "id": "camellia",
+    "name": "Camellia",
+    "website": "https://camellia.ge",
+    "sells": "Flower salon in Tbilisi: bouquets, roses, tulips, chrysanthemums, orchids, mixed bouquets and funeral wreaths.",
+    "city": "Tbilisi (Vazha-Pshavela 1)",
+    "languages": [
+      "Georgian",
+      "English"
+    ],
+    "catalog_language": "English",
+    "hours": "Salon and delivery 24/7",
+    "delivery": [
+      {
+        "area": "Tbilisi and all of Georgia",
+        "price_gel": null,
+        "eta": "24/7",
+        "note": "The salon's own courier delivers; price not stated on the delivery page (to confirm)."
+      }
+    ],
+    "payment": [
+      "Online on the shop's checkout; prices can be shown in GEL, USD or EUR (methods to confirm)"
+    ],
+    "checkout": {
+      "kind": "product_page",
+      "note": "Give the recipient's address, the time and the card text when ordering."
+    },
+    "contact": {
+      "phone": "+995 571 93 11 88",
+      "address": [
+        "Vazha-Pshavela 1, Tbilisi 0160"
+      ]
+    },
+    "policies": {
+      "delivery": "https://camellia.ge/მიწოდება-და-დაბრუნება/",
+      "terms": "https://camellia.ge/წესები-და-პირობები/",
+      "contact": "https://camellia.ge/კონტაქტი/"
+    },
+    "socials": {
+      "facebook": "https://www.facebook.com/Camellia.ge",
+      "instagram": "https://www.instagram.com/camellia_flowers_art_salon"
+    },
+    "order_channels": [
+      {
+        "kind": "website",
+        "address": "https://camellia.ge"
+      },
+      {
+        "kind": "phone",
+        "address": "+995 571 93 11 88"
+      },
+      {
+        "kind": "instagram",
+        "address": "https://www.instagram.com/camellia_flowers_art_salon",
+        "note": "DM"
+      }
+    ]
+  },
+  {
+    "id": "lilat",
+    "name": "Lilat Flowers",
+    "website": "https://lilatflowers.ge",
+    "sells": "Flower shop chain in Tbilisi: bouquets, rose bouquets, 101 roses, bouquets in boxes, vases, greeting cards, wedding bouquets, gift sets, teddy bears, tulips, peonies and helium balloons; build-your-own bouquet.",
+    "city": "Tbilisi (branches incl. East Point, Tvalchrelidze St. 2, and City Mall Gldani, Vekua St. 1)",
+    "languages": [
+      "Georgian",
+      "English",
+      "Russian"
+    ],
+    "catalog_language": "Georgian",
+    "hours": "Branches daily 10:00–22:00",
+    "delivery": [
+      {
+        "area": "Tbilisi (all districts)",
+        "price_gel": 15,
+        "eta": "from 60 minutes after the order is confirmed",
+        "note": "60 minutes is possible, not guaranteed. Advance orders for an available date and time."
+      },
+      {
+        "area": "Tbilisi outskirts",
+        "price_gel": 40,
+        "eta": "confirmed at checkout"
+      },
+      {
+        "area": "Rustavi",
+        "price_gel": 35,
+        "eta": "confirmed at checkout"
+      },
+      {
+        "area": "Mtskheta",
+        "price_gel": 50,
+        "eta": "confirmed at checkout"
+      }
+    ],
+    "payment": [
+      "The methods shown on the website at checkout (to confirm)"
+    ],
+    "checkout": {
+      "kind": "product_page",
+      "note": "Choose the date and time, add a card or comment, pay on the site. Orders from abroad are possible."
+    },
+    "contact": {
+      "phone": "+995 599 10 80 71",
+      "address": [
+        "East Point, Tvalchrelidze St. 2, Tbilisi",
+        "City Mall Gldani, Vekua St. 1, Tbilisi"
+      ]
+    },
+    "policies": {
+      "delivery": "https://www.lilatflowers.ge/delivery-and-payment/",
+      "contact": "https://www.lilatflowers.ge/contact-us-2/",
+      "branches": "https://www.lilatflowers.ge/branches/",
+      "faq": "https://www.lilatflowers.ge/faq/"
+    },
+    "socials": {
+      "instagram": "https://www.instagram.com/lilatflowers.ge",
+      "tiktok": "https://www.tiktok.com/@lilatflowershop",
+      "whatsapp": "https://wa.me/995599108071",
+      "facebook": "https://www.facebook.com/lilatflowershop"
+    },
+    "order_channels": [
+      {
+        "kind": "website",
+        "address": "https://lilatflowers.ge"
+      },
+      {
+        "kind": "whatsapp",
+        "address": "https://wa.me/995599108071"
+      },
+      {
+        "kind": "phone",
+        "address": "+995 599 10 80 71"
+      },
+      {
+        "kind": "instagram",
+        "address": "https://www.instagram.com/lilatflowers.ge",
+        "note": "DM"
+      }
+    ]
   }
 ]
