@@ -196,7 +196,7 @@
       "this_shop": "/m/8000vintages/mcp",
       "all_shops": "/mcp"
     },
-    "profile_built_at": "2026-11-28T15:29:26.053Z"
+    "profile_built_at": "2026-11-28T16:04:47.456Z"
   },
   {
     "id": "biblusi",
@@ -353,7 +353,7 @@
       "this_shop": "/m/biblusi/mcp",
       "all_shops": "/mcp"
     },
-    "profile_built_at": "2026-11-28T15:29:27.176Z"
+    "profile_built_at": "2026-11-28T16:04:48.550Z"
   },
   {
     "id": "flowerstore",
@@ -529,7 +529,7 @@
       "this_shop": "/m/flowerstore/mcp",
       "all_shops": "/mcp"
     },
-    "profile_built_at": "2026-11-28T15:29:27.668Z"
+    "profile_built_at": "2026-11-28T16:04:48.742Z"
   },
   {
     "id": "amelie",
@@ -702,7 +702,7 @@
       "this_shop": "/m/amelie/mcp",
       "all_shops": "/mcp"
     },
-    "profile_built_at": "2026-11-28T15:29:27.824Z"
+    "profile_built_at": "2026-11-28T16:04:48.796Z"
   },
   {
     "id": "montago",
@@ -838,7 +838,7 @@
       "this_shop": "/m/montago/mcp",
       "all_shops": "/mcp"
     },
-    "profile_built_at": "2026-11-28T15:29:28.515Z"
+    "profile_built_at": "2026-11-28T16:04:49.451Z"
   },
   {
     "id": "songflowers",
@@ -986,7 +986,7 @@
       "this_shop": "/m/songflowers/mcp",
       "all_shops": "/mcp"
     },
-    "profile_built_at": "2026-11-28T15:29:31.095Z"
+    "profile_built_at": "2026-11-28T16:04:51.692Z"
   },
   {
     "id": "camellia",
@@ -1132,7 +1132,7 @@
       "this_shop": "/m/camellia/mcp",
       "all_shops": "/mcp"
     },
-    "profile_built_at": "2026-11-28T15:29:31.501Z"
+    "profile_built_at": "2026-11-28T16:04:52.068Z"
   },
   {
     "id": "lilat",
@@ -1301,7 +1301,7 @@
       "this_shop": "/m/lilat/mcp",
       "all_shops": "/mcp"
     },
-    "profile_built_at": "2026-11-28T15:29:31.928Z"
+    "profile_built_at": "2026-11-28T16:04:52.433Z"
   },
   {
     "id": "orbeliani",
@@ -1471,7 +1471,7 @@
       "this_shop": "/m/orbeliani/mcp",
       "all_shops": "/mcp"
     },
-    "profile_built_at": "2026-11-28T15:29:32.178Z"
+    "profile_built_at": "2026-11-28T16:04:52.576Z"
   },
   {
     "id": "wineland",
@@ -1645,7 +1645,7 @@
       "this_shop": "/m/wineland/mcp",
       "all_shops": "/mcp"
     },
-    "profile_built_at": "2026-11-28T15:29:32.565Z"
+    "profile_built_at": "2026-11-28T16:04:52.840Z"
   },
   {
     "id": "winedelivery",
@@ -1812,7 +1812,7 @@
       "this_shop": "/m/winedelivery/mcp",
       "all_shops": "/mcp"
     },
-    "profile_built_at": "2026-11-28T15:29:32.911Z"
+    "profile_built_at": "2026-11-28T16:04:53.152Z"
   },
   {
     "id": "alcozon",
@@ -2002,7 +2002,7 @@
       "this_shop": "/m/alcozon/mcp",
       "all_shops": "/mcp"
     },
-    "profile_built_at": "2026-11-28T15:29:33.725Z"
+    "profile_built_at": "2026-11-28T16:04:53.634Z"
   },
   {
     "id": "leonidas",
@@ -2149,7 +2149,7 @@
       "this_shop": "/m/leonidas/mcp",
       "all_shops": "/mcp"
     },
-    "profile_built_at": "2026-11-28T15:29:34.049Z"
+    "profile_built_at": "2026-11-28T16:04:53.841Z"
   },
   {
     "id": "chocola",
@@ -2290,7 +2290,7 @@
       "this_shop": "/m/chocola/mcp",
       "all_shops": "/mcp"
     },
-    "profile_built_at": "2026-11-28T15:29:34.528Z"
+    "profile_built_at": "2026-11-28T16:04:54.203Z"
   },
   {
     "id": "sulakauri",
@@ -2456,6 +2456,377 @@
       "this_shop": "/m/sulakauri/mcp",
       "all_shops": "/mcp"
     },
-    "profile_built_at": "2026-11-28T15:29:34.954Z"
+    "profile_built_at": "2026-11-28T16:04:54.469Z"
+  },
+  {
+    "id": "parnasi",
+    "name": "Parnasi",
+    "name_ka": "პარნასი",
+    "website": "https://parnasi.ge",
+    "logo": "https://parnasi.ge/wp-content/uploads/2024/12/Coveri.jpg",
+    "sells": "Tbilisi bookstore (since 2002): about 15,000 books from many Georgian publishers, plus Russian- and English-language books; fiction, children's and young adult, history, philosophy, art and albums, science, second-hand books, puzzles and gifts.",
+    "city": "Tbilisi (Ilia Chavchavadze Ave 22)",
+    "hours": "Mon–Sat 11:00–20:00, Sun 11:00–19:00",
+    "languages": [
+      "Georgian"
+    ],
+    "catalog_language": "Georgian (also Russian and English titles)",
+    "status": "live",
+    "source": {
+      "kind": "website",
+      "read_method": "product markup (schema.org JSON-LD)",
+      "platform": "WooCommerce",
+      "pages_read": "/product/[/]+/?$",
+      "sitemaps": [
+        "https://parnasi.ge/product-sitemap15.xml",
+        "https://parnasi.ge/product-sitemap14.xml",
+        "https://parnasi.ge/product-sitemap13.xml",
+        "https://parnasi.ge/product-sitemap12.xml",
+        "https://parnasi.ge/product-sitemap11.xml",
+        "https://parnasi.ge/product-sitemap10.xml",
+        "https://parnasi.ge/product-sitemap9.xml",
+        "https://parnasi.ge/product-sitemap8.xml",
+        "https://parnasi.ge/product-sitemap7.xml",
+        "https://parnasi.ge/product-sitemap6.xml",
+        "https://parnasi.ge/product-sitemap5.xml",
+        "https://parnasi.ge/product-sitemap4.xml",
+        "https://parnasi.ge/product-sitemap3.xml",
+        "https://parnasi.ge/product-sitemap2.xml",
+        "https://parnasi.ge/product-sitemap.xml"
+      ],
+      "product_pages_found": 200
+    },
+    "permission": {
+      "robots_allows_us": true,
+      "crawlers_blocked": []
+    },
+    "catalog": {
+      "products": 200,
+      "in_stock": 124,
+      "out_of_stock": 76,
+      "stock_unknown": 0,
+      "with_photos": 200,
+      "price": {
+        "min": 5,
+        "median": 28,
+        "max": 170,
+        "currency": "GEL"
+      },
+      "categories": {
+        "books": 196,
+        "paperback": 106,
+        "fiction": 105,
+        "english": 99,
+        "russian": 67,
+        "georgian": 29,
+        "psychology": 27,
+        "hardcover": 18,
+        "poetry": 15,
+        "detective": 14,
+        "history": 14,
+        "fantasy": 10,
+        "philosophy": 8,
+        "science": 6,
+        "children": 6,
+        "albums": 6,
+        "children's fiction": 5,
+        "politics": 4,
+        "humanities": 3,
+        "second-hand": 2,
+        "cooking": 2,
+        "religion": 2,
+        "esoteric": 2,
+        "biography": 1,
+        "social sciences": 1,
+        "painting": 1,
+        "gifts": 1,
+        "art": 1,
+        "about georgia": 1,
+        "other": 1,
+        "natural sciences": 1,
+        "nonfiction": 1,
+        "new": 1,
+        "sports": 1
+      },
+      "imported_at": "2026-11-28T16:01:45.822Z",
+      "discovered": 200,
+      "skipped": 0,
+      "errors": 0
+    },
+    "highlights": [
+      {
+        "id": "parnasi:9789941886379",
+        "title": "უარყოფილი მეცნიერებების კვლევა",
+        "price": 18,
+        "currency": "GEL",
+        "image": "https://parnasi.ge/wp-content/uploads/2026/06/უარყოფილი-მეცნიერებების-კვლევა.webp",
+        "url": "https://parnasi.ge/product/%e1%83%a3%e1%83%90%e1%83%a0%e1%83%a7%e1%83%9d%e1%83%a4%e1%83%98%e1%83%9a%e1%83%98-%e1%83%9b%e1%83%94%e1%83%aa%e1%83%9c%e1%83%98%e1%83%94%e1%83%a0%e1%83%94%e1%83%91%e1%83%94%e1%83%91%e1%83%98%e1%83%a1/"
+      },
+      {
+        "id": "parnasi:9789941319471",
+        "title": "ქალაქი, რომელიც ეშმაკმა წაიღო",
+        "price": 24.95,
+        "currency": "GEL",
+        "image": "https://parnasi.ge/wp-content/uploads/2026/06/დავიდ-ტოსკანა-–-ქალაქი-რომელიც-ეშმაკმა-წაიღო.jpg",
+        "url": "https://parnasi.ge/product/%e1%83%a5%e1%83%90%e1%83%9a%e1%83%90%e1%83%a5%e1%83%98-%e1%83%a0%e1%83%9d%e1%83%9b%e1%83%94%e1%83%9a%e1%83%98%e1%83%aa-%e1%83%94%e1%83%a8%e1%83%9b%e1%83%90%e1%83%99%e1%83%9b%e1%83%90-%e1%83%ac/"
+      },
+      {
+        "id": "parnasi:9780241585368",
+        "title": "Eight Dates- To keep your relationship happy, thriving & lasting",
+        "price": 26,
+        "currency": "GEL",
+        "image": "https://parnasi.ge/wp-content/uploads/2026/07/Eight-Dates-To-keep-your-relationship-happy-thriving-lasting.jpeg",
+        "url": "https://parnasi.ge/product/eight-dates-to-keep-your-relationship-happy-thriving-lasting/"
+      },
+      {
+        "id": "parnasi:9780349113463",
+        "title": "Tipping Point: How Little Things Can Make a Big Difference",
+        "price": 28,
+        "currency": "GEL",
+        "image": "https://parnasi.ge/wp-content/uploads/2026/07/The-Tipping-Point-Malcolm-Gladwell.jpg",
+        "url": "https://parnasi.ge/product/tipping-point-how-little-things-can-make-a-big-difference/"
+      },
+      {
+        "id": "parnasi:9785171107529",
+        "title": "Стеклянный лес",
+        "price": 35,
+        "currency": "GEL",
+        "image": "https://parnasi.ge/wp-content/uploads/2026/05/download.jpg",
+        "url": "https://parnasi.ge/product/%d1%81%d1%82%d0%b5%d0%ba%d0%bb%d1%8f%d0%bd%d0%bd%d1%8b%d0%b9-%d0%bb%d0%b5%d1%81/"
+      },
+      {
+        "id": "parnasi:9781917349819",
+        "title": "Frankenstein",
+        "price": 56,
+        "currency": "GEL",
+        "image": "https://parnasi.ge/wp-content/uploads/2026/07/Mary-Shelly-Frankenstein.webp",
+        "url": "https://parnasi.ge/product/frankenstein-2/"
+      }
+    ],
+    "delivery": [
+      {
+        "area": "Tbilisi",
+        "price_gel": null,
+        "eta": "1–2 working days",
+        "note": "Delivered by QuickShipper partner couriers; the buyer picks the service at checkout: express (same day or within 24 hours) or next day (1–2 working days). The courier's fee depends on the address, service and parcel weight and is shown at checkout. The site's banner offers free delivery in 3–5 days on orders over 30 GEL and also over 50 GEL (both are shown; to confirm)."
+      },
+      {
+        "area": "Regions of Georgia",
+        "price_gel": null,
+        "eta": "2–5 working days",
+        "note": "Intercity delivery by QuickShipper partner couriers; fee set by the courier at checkout (address, weight)."
+      }
+    ],
+    "payment": [
+      "Bank card (Visa, MasterCard) on the shop's own checkout"
+    ],
+    "order_channels": [
+      {
+        "kind": "website",
+        "address": "https://parnasi.ge"
+      },
+      {
+        "kind": "phone",
+        "address": "+995 32 2 25 02 55"
+      },
+      {
+        "kind": "instagram",
+        "address": "https://www.instagram.com/parnassusbookstore",
+        "note": "DM"
+      }
+    ],
+    "contact": {
+      "phone": "+995 32 2 25 02 55",
+      "address": [
+        "Ilia Chavchavadze Ave 22, Tbilisi 0179 (info@parnasi.ge)"
+      ]
+    },
+    "socials": {
+      "facebook": "https://www.facebook.com/Parnassus.books",
+      "instagram": "https://www.instagram.com/parnassusbookstore"
+    },
+    "policies": {
+      "delivery": "https://parnasi.ge/delivery-policy/",
+      "terms": "https://parnasi.ge/terms-and-conditions/",
+      "contact": "https://parnasi.ge/contact-us/",
+      "about": "https://parnasi.ge/about-us/"
+    },
+    "mcp": {
+      "this_shop": "/m/parnasi/mcp",
+      "all_shops": "/mcp"
+    },
+    "profile_built_at": "2026-11-28T16:04:54.780Z"
+  },
+  {
+    "id": "palitral",
+    "name": "Palitra L",
+    "name_ka": "პალიტრა L",
+    "website": "https://palitral.ge",
+    "logo": "https://i.imgur.com/ljiSrwD.png",
+    "sells": "Georgian publisher's own shop (Palitra L): its books in Georgian (fiction, children's books, business, classics, English-language readers), plus puzzles, diaries and accessories; some titles also as e-books or audiobooks.",
+    "city": "Tbilisi (Iosebidze St. 49)",
+    "languages": [
+      "Georgian"
+    ],
+    "catalog_language": "Georgian",
+    "status": "importing",
+    "source": {
+      "kind": "website",
+      "read_method": "the product pages, read with patterns in the recipe (the site has no product markup)",
+      "platform": "Nuxt app",
+      "pages_read": "/product/d+",
+      "sitemaps": [],
+      "product_pages_found": 2600
+    },
+    "permission": {
+      "robots_allows_us": true,
+      "crawlers_blocked": []
+    },
+    "catalog": {
+      "products": 507,
+      "in_stock": 429,
+      "out_of_stock": 78,
+      "stock_unknown": 0,
+      "with_photos": 507,
+      "price": {
+        "min": 1,
+        "median": 12,
+        "max": 231,
+        "currency": "GEL"
+      },
+      "categories": {
+        "georgian": 467,
+        "books": 449,
+        "paperback": 218,
+        "hardcover": 190,
+        "children": 177,
+        "fiction": 153,
+        "detective": 28,
+        "accessories": 25,
+        "teen": 18,
+        "stationery": 14,
+        "history": 12,
+        "business": 11,
+        "poetry": 10,
+        "puzzles": 9,
+        "english": 9,
+        "games": 5,
+        "fantasy": 4,
+        "classics": 4,
+        "psychology": 2,
+        "english language": 2,
+        "cooking": 1,
+        "science": 1,
+        "comics": 1
+      },
+      "imported_at": "2026-11-28T16:04:37.383Z",
+      "discovered": 2600,
+      "skipped": 143,
+      "errors": 0
+    },
+    "highlights": [
+      {
+        "id": "palitral:5961",
+        "title": "საშობაო სიმღერა",
+        "price": 6,
+        "currency": "GEL",
+        "image": "https://api.palitral.ge/storage/upload/image-png/2024-12-49/moswavlis_archevani_-_charlz_dikensi_-_sashobao_simgera-1_63816680033125f0eb6ee44790a47c1c.png",
+        "url": "https://palitral.ge/product/5961"
+      },
+      {
+        "id": "palitral:6501",
+        "title": "ლამბალო და ყაშა",
+        "price": 10,
+        "currency": "GEL",
+        "image": "https://api.palitral.ge/storage/upload/image-jpeg/2026-11-46/lambalo-da-yaSa_b1034a4443d024dc1dd3020ac1524db6.jpg",
+        "url": "https://palitral.ge/product/6501"
+      },
+      {
+        "id": "palitral:6197",
+        "title": "საიდუმლოებით მოცული გოგონები",
+        "price": 10,
+        "currency": "GEL",
+        "image": "https://api.palitral.ge/storage/upload/image-jpeg/2025-10-41/%E1%83%A1%E1%83%90%E1%83%98%E1%83%93%E1%83%A3%E1%83%9B%E1%83%9A%E1%83%9D%E1%83%94%E1%83%91%E1%83%98%E1%83%97_%E1%83%9B%E1%83%9D%E1%83%AA%E1%83%A3%E1%83%9A%E1%83%98_%E1%83%92%E1%83%9D%E1%83%92%E1%83%9D%E1%83%9C%E1%83%94%E1%83%91%E1%83%98_d69364c546bbb086b8239315d8f51aa4.jpg",
+        "url": "https://palitral.ge/product/6197"
+      },
+      {
+        "id": "palitral:6379",
+        "title": "კუპატა და მძინარა ზებრა - მაგარყდიანი",
+        "price": 12,
+        "currency": "GEL",
+        "image": "https://api.palitral.ge/storage/upload/image-jpeg/2026-07-28/%E1%83%A1%E1%83%A3%E1%83%A0%E1%83%90%E1%83%97%E1%83%98_809e42ae70aeab50f5fd9b3a51349bb9.jpg",
+        "url": "https://palitral.ge/product/6379"
+      },
+      {
+        "id": "palitral:6265",
+        "title": "გამიცანი და იმოგზაურე ჩემთან ერთად - საქართველო",
+        "price": 14.96,
+        "currency": "GEL",
+        "image": "https://api.palitral.ge/storage/upload/image-png/2025-12-52/saqarTvelo-pop-up-cover-1_b4822c9c4c95a645e66efe86f1e2a7b0.png",
+        "url": "https://palitral.ge/product/6265"
+      },
+      {
+        "id": "palitral:6414",
+        "title": "ოდისეა",
+        "price": 20,
+        "currency": "GEL",
+        "image": "https://api.palitral.ge/storage/upload/image-jpeg/2026-07-30/929ea2a2-97ab-4b2e-9845-8755286a68f6_978671b89813c971dbe32917a972174a.jpeg",
+        "url": "https://palitral.ge/product/6414"
+      }
+    ],
+    "delivery": [
+      {
+        "area": "Tbilisi",
+        "price_gel": 5,
+        "free_over_gel": 50,
+        "eta": "3–4 working days",
+        "note": "Terms: 5 GEL, at most 4 working days (the FAQ says 3). Free courier delivery on orders of 50 GEL or more (product pages)."
+      },
+      {
+        "area": "Regions of Georgia",
+        "price_gel": 8,
+        "free_over_gel": 50,
+        "eta": "6–7 working days",
+        "note": "Terms: 8 GEL, at most 7 working days from the order (the FAQ says 6). Free courier delivery on orders of 50 GEL or more (product pages)."
+      }
+    ],
+    "payment": [
+      "Bank card from any Georgian bank on the shop's own checkout",
+      "Site balance (top it up first)",
+      "Online installments, for orders of at least 100 GEL",
+      "Bank loyalty points (Plus, MR)"
+    ],
+    "order_channels": [
+      {
+        "kind": "website",
+        "address": "https://palitral.ge"
+      },
+      {
+        "kind": "phone",
+        "address": "+995 32 2 38 38 71"
+      }
+    ],
+    "contact": {
+      "phone": "+995 32 2 38 38 71",
+      "address": [
+        "Iosebidze St. 49, 0160 Tbilisi"
+      ]
+    },
+    "socials": {
+      "facebook": "https://www.facebook.com/Palitra.L.Publishing",
+      "instagram": "https://www.instagram.com/palitral.publishing",
+      "tiktok": "https://www.tiktok.com/@palitralpublishing"
+    },
+    "policies": {
+      "faq": "https://palitral.ge/faq",
+      "terms": "https://palitral.ge/terms",
+      "about": "https://palitral.ge/about"
+    },
+    "notes": "Returns within 14 calendar days through the return form in the buyer's order history. A second phone: +995 32 2 47 00 45.",
+    "mcp": {
+      "this_shop": "/m/palitral/mcp",
+      "all_shops": "/mcp"
+    },
+    "profile_built_at": "2026-11-28T16:04:54.891Z"
   }
 ]

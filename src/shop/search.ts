@@ -33,12 +33,18 @@ const KA: Record<string, string> = {
   "მ": "m", "ნ": "n", "ო": "o", "პ": "p", "ჟ": "zh", "რ": "r", "ს": "s", "ტ": "t", "უ": "u", "ფ": "p", "ქ": "k",
   "ღ": "gh", "ყ": "q", "შ": "sh", "ჩ": "ch", "ც": "ts", "ძ": "dz", "წ": "ts", "ჭ": "ch", "ხ": "kh", "ჯ": "j", "ჰ": "h",
 };
+// Russian letters too (some shops sell Russian books): "Стейнбек" = Steinbeck, "Достоевский" = Dostoevsky.
+const RU: Record<string, string> = {
+  "а": "a", "б": "b", "в": "v", "г": "g", "д": "d", "е": "e", "ё": "e", "ж": "zh", "з": "z", "и": "i", "й": "i", "к": "k", "л": "l",
+  "м": "m", "н": "n", "о": "o", "п": "p", "р": "r", "с": "s", "т": "t", "у": "u", "ф": "f", "х": "kh", "ц": "ts", "ч": "ch",
+  "ш": "sh", "щ": "shch", "ъ": "", "ы": "y", "ь": "", "э": "e", "ю": "yu", "я": "ya",
+};
 const KA_RE = /[Ⴀ-ჿᲐ-Ჿⴀ-⴯]/;
 const MARKS = /\p{M}+/gu;
 
 export function fold(s: string): string {
   let t = String(s ?? "").toLowerCase();
-  if (/[^\x00-\x7f]/.test(t)) t = t.normalize("NFKD").replace(MARKS, "").replace(/[ა-ჿ]/g, c => KA[c] ?? c);
+  if (/[^\x00-\x7f]/.test(t)) t = t.normalize("NFKD").replace(MARKS, "").replace(/[ა-ჿ]/g, c => KA[c] ?? c).replace(/[а-я]/g, c => RU[c] ?? c);
   return t.replace(/[^\p{L}\p{N}]+/gu, " ")
     .replace(/ph/g, "p").replace(/th/g, "t").replace(/f/g, "p").replace(/q/g, "k").replace(/y/g, "i").replace(/c(?!h)/g, "k")
     .replace(/([a-z])\1+/g, "$1").trim();
@@ -86,13 +92,13 @@ const BUILT_IN = [
   "wine|wines|ღვინო|ღვინ", "red|წითელი|წითლ", "white|თეთრი", "dry|მშრალი",
   "semi dry|semidry|ნახევრადმშრალი", "semi sweet|semisweet|ნახევრადტკბილი", "sweet|ტკბილი",
   "sparkling|ცქრიალა|შუშხუნა", "amber|ქარვისფერი|ქარვის",
-  "book|books|წიგნი", "children|kids|kid|child|childrens|საბავშვო|ბავშვი",
+  "book|books|წიგნი|книга|книги", "children|kids|kid|child|childrens|საბავშვო|ბავშვი",
   "history|historical|ისტორია|ისტორიული", "science|scientific|მეცნიერება|მეცნიერ|სამეცნიერო",
   "novel|novels|რომანი", "poetry|poems|poem|პოეზია|ლექსებ", "fairy|fairytale|fairytales|ზღაპარი|ზღაპ",
   "cooking|cookbook|recipes|კულინარია|რეცეპტები", "detective|დეტექტივი", "fantasy|ფენტეზი",
   "biography|memoir|ბიოგრაფია|მემუარები", "psychology|ფსიქოლოგია", "philosophy|ფილოსოფია", "business|ბიზნესი",
   "art|arts|ხელოვნება", "dictionary|ლექსიკონი", "encyclopedia|ენციკლოპედია", "comics|comic|კომიქსი",
-  "textbook|სახელმძღვანელო", "hardcover|hardback|hard cover", "paperback|softcover|soft cover", "english|ინგლისური", "georgian|ქართული", "russian|რუსული",
+  "textbook|სახელმძღვანელო", "hardcover|hardback|hard cover", "paperback|softcover|soft cover", "english|ინგლისური", "georgian|ქართული", "russian|რუსული|русский|русском|русская|русские",
   "toy|toys|სათამაშო", "game|games|თამაში", "puzzle|puzzles|jigsaw|ფაზლი|პაზლი|თავსატეხი", "doll|dolls|თოჯინა",
   "constructor|lego|კონსტრუქტორი|ასაწყობი", "plush|soft toy|რბილი სათამაშო", "dinosaur|dinosaurs|დინოზავრი", "space|cosmos|კოსმოსი",
   "animals|animal|ცხოველები|ცხოველი", "car|cars|მანქანა|ავტომობილი", "ball|ბურთი", "drawing|colouring|coloring|ხატვა",

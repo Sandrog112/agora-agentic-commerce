@@ -60,11 +60,13 @@ Demo: *"Cheapest MacBook Air in Tbilisi, in stock today"*, compared across Elit,
 | Merchant | Source | Address | Read | Notes |
 |---|---|---|---|---|
 | **Biblusi** | Website | biblusi.ge | **Live** (markup) | 5,000 of ~21,400 items imported (books, LEGO and toys, stationery) |
-| **Sulakauri Publishing** | Website | sulakauri.ge | **Live** (page patterns) | All 1,786 books and stationery; author, translator, series, ISBN, pages, cover. Delivery 3 ₾ |
-| **Palitra L** | Website | palitral.ge | **Page** | Prices on pages; sitemap lists only 38 URLs, so walk the listings |
+| **Sulakauri Publishing** | Website | sulakauri.ge | **Live** (page patterns) | All 1,786 books and stationery; author, translator, series, ISBN, pages, cover. Delivery 3 ₾. Live checks from the hosted server get 403 (Cloudflare blocks cloud servers) |
+| **Palitra L** | Website | palitral.ge | **Live** (page patterns, product numbers) | Publisher's shop; 507 products so far; listings load by script, so the recipe walks product numbers. Delivery 5 ₾ Tbilisi, 8 ₾ regions, free over 50 ₾ |
+| **Parnasi** | Website | parnasi.ge | **Live** (markup; test batch) | Bookstore with ~14,800 products (Georgian, Russian, English); 200 imported to test live checks from the cloud (behind Cloudflare) |
 | **Pepela** (Biblusi's toy chain) | Website | pepela.ge | **Browser** | Cart buttons, but prices load by script |
 | **SuperStore** | Website | superstore.ge | **Markup** ✓ | Department store; filter to toys |
 | **Intelekti** | Website | intelekti.ge | **Ask** | Publisher's shop; product data readable, but blocks GPTBot |
+| Diogene | Website | diogene.ge | **Ask** | Publisher's shop (~1,600 pages, no markup); robots.txt blocks AI crawlers and says ai-train=no |
 | Itaka Books | Instagram | @itakabooks | **IG** | Georgian, English and Russian books; sends videos to remote buyers |
 | EARI | Instagram | @eari_booksofspring | **IG** | Literary bookshop, home delivery |
 | Book Corner | Instagram | @book_corner_tbilisi | **IG** | Second-hand books |

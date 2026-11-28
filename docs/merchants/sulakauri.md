@@ -20,6 +20,7 @@ Onboarded on 28 Nov 2026. Recipe: `data/recipes/sulakauri.json` (page patterns).
   - photo from `og:image`.
 - **Categories** come from the product block's `product_cat-<slug>` classes, mapped to English words in the recipe (e.g. `thargmnili-proza` → translated, `sabavshvo-mxatvruli-tsignebi` → children's fiction, `sakantselario` → stationery). Related items on the same page carry their own classes, so every pattern is anchored to the main product block. Cover type gives `hardcover` / `paperback`.
 - **Catalog language:** Georgian.
+- **Live checks from the hosted server don't work:** sulakauri.ge answers 403 to requests from Cloud Run (a datacenter address), while the same requests from a home connection get 200 (28 Nov 2026). So on the hosted MCP, `check_availability` and `create_checkout` report Sulakauri items as `not_checked` ("the shop answered 403") and use the imported price. We don't work around it (no disguised requests); the fix is to ask Sulakauri to allow our crawler, or run imports and live checks from an allowed address.
 
 ## Imported (28 Nov 2026)
 

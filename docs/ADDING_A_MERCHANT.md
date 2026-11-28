@@ -22,7 +22,7 @@ The server's instructions walk the assistant through:
 | What you see | What to do |
 |---|---|
 | `analyze_site` says 0 product pages have JSON-LD | Shopify shop: use the feed (below). Otherwise add `page` patterns to the recipe: regexes on the HTML for price, stock, SKU and attributes. Use `read_page` with `html_around` (e.g. the price as shown) to see the raw HTML, and anchor each pattern to the product's own block (related items share the markup). See `data/recipes/sulakauri.json` and `docs/ARCHITECTURE.md`. |
-| No sitemap, or a broken one | Use `discovery.listing` in the recipe: a listing URL with `{page}` and a regex for product links (see `data/recipes/biblusi.json`). |
+| No sitemap, or a broken one | Use `discovery.listing` in the recipe: a listing URL with `{page}` and a regex for product links (see `data/recipes/biblusi.json`). If the listings load products by script but product pages open by number, use `discovery.ids` (see `data/recipes/palitral.json`). Don't call the shop's app API without permission. |
 | Many 404s in `test_recipe` | Normal for stale sitemaps (8000 Vintages: about a quarter). They're skipped. |
 | Stock looks wrong | Check that stock comes from JSON-LD. Page text often includes other products. |
 | Attributes missing | Look at `label_value_pairs` in `analyze_site`'s samples; the label in the recipe must match exactly. |

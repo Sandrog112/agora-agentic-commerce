@@ -24,13 +24,17 @@ export interface Recipe {
     drop_prefix_pages?: boolean;         // drop URLs that are a prefix of another URL (category pages)
     url_query?: string;                  // added to each product URL when fetching, e.g. "sl=en"
     feed?: { kind: "shopify"; url?: string }; // read the shop's product feed instead of its pages (see shopify.ts)
+    // For sites whose product list only loads by script (no sitemap, no links in the HTML) but whose product
+    // pages open by number: walk the numbers from `from` to `to` (newest first when from > to). Missing numbers are skipped.
+    ids?: { url_template: string; from: number; to: number }; // e.g. { url_template: "https://palitral.ge/product/{id}", from: 6600, to: 1 }
   };
   fields?: { title?: ("og:title" | "jsonld.name" | "h1")[]; title_strip?: string }; // title_strip: regex removed from titles, e.g. " - Shop Name$"
   // For sites without product markup (no JSON-LD): regexes on the page's HTML, the first capture group is the value.
-  // Used only when a page has no JSON-LD product. Missing title/image/description fall back to og: tags.
+  // Used when a page has no JSON-LD product (then `price` is needed). Missing title/image/description fall back to og: tags.
+  // `categories` also applies to pages WITH JSON-LD (e.g. WooCommerce's product_cat-<slug> classes).
   page?: {
     title?: string;
-    price: string;                       // the current price, e.g. "<p class=\"price\">(?:<ins>)?.*?<bdi>([\\d.,]+)"; "8,90" → 8.90
+    price?: string;                      // the current price, e.g. "<p class=\"price\">(?:<ins>)?.*?<bdi>([\\d.,]+)"; "8,90" → 8.90
     regular_price?: string;              // the price before a sale (kept as attributes.regular_price when higher)
     in_stock?: string;                   // matches → in stock
     out_of_stock?: string;               // matches → out of stock (checked first)
@@ -69,9 +73,9 @@ export function loadRecipe(id: string): Recipe | null {
 export function saveRecipe(r: Recipe) {
   if (!r.merchant_id || !/^[a-z0-9-]+$/.test(r.merchant_id)) throw new Error("merchant_id must be lowercase letters, digits, dashes");
   if (!/^https?:\/\//.test(r.website)) throw new Error("website must be an absolute URL");
-  if (!r.discovery?.sitemaps?.length && !r.discovery?.listing && !r.discovery?.feed) throw new Error("discovery needs sitemaps, listing or feed");
+  if (!r.discovery?.sitemaps?.length && !r.discovery?.listing && !r.discovery?.feed && !r.discovery?.ids) throw new Error("discovery needs sitemaps, listing, ids or feed");
+  if (r.discovery.ids && !r.discovery.ids.url_template.includes("{id}")) throw new Error("discovery.ids.url_template needs {id}");
   const pg = r.page;
-  if (pg && !pg.price) throw new Error("page needs a price pattern");
   const pageRx = pg ? [pg.title, pg.price, pg.regular_price, pg.in_stock, pg.out_of_stock, pg.sku, pg.image, pg.description, pg.categories, ...Object.values(pg.attributes ?? {})] : [];
   for (const rx of [...(r.discovery.include ?? []), ...(r.discovery.exclude ?? []), ...(r.category?.by_attribute ?? []).map(b => b.match ?? ""), ...(r.category?.by_title ?? []).map(b => b.match), ...pageRx.map(x => x ?? "")]) new RegExp(rx); // throws on a bad regex
   r.website = new URL(r.website).origin;
@@ -156,9 +160,15 @@ export function recipeImporter(recipe: Recipe): Importer {
     return (!inc.length || inc.some(r => r.test(path))) && !exc.some(r => r.test(path));
   };
 
+  // Category slugs from the recipe's page.categories pattern (captured text split on spaces and commas).
+  const pageSlugs = (html: string) => recipe.page?.categories
+    ? [...html.matchAll(new RegExp(recipe.page.categories, "g"))].map(m => m[1] ?? m[0]).flatMap(s => s.split(/[\s,]+/)).filter(Boolean)
+    : [];
+
   // Pages without product markup: read each field with the recipe's page patterns.
   function fromPage(url: string, html: string, fetchedAt: string): Product | null {
     const p = recipe.page!;
+    if (!p.price) return null;
     const first = (rx?: string) => { if (!rx) return undefined; const m = html.match(new RegExp(rx)); return m ? (m[1] ?? m[0]) : undefined; };
     const all = (rx: string) => [...html.matchAll(new RegExp(rx, "g"))].map(m => m[1] ?? m[0]);
     const price = pagePrice(first(p.price));
@@ -181,7 +191,7 @@ export function recipeImporter(recipe: Recipe): Importer {
     if (was !== null && was > price) attributes.regular_price = was.toFixed(2);
 
     const page = (canonicalUrl(html) || url).split(/[?#]/)[0];
-    const category = new Set(categoryFor(recipe, page, p.categories ? all(p.categories).flatMap(s => s.split(/[\s,]+/)).filter(Boolean) : []));
+    const category = new Set(categoryFor(recipe, page, pageSlugs(html)));
     categoryRules(recipe, attributes, title).forEach(w => category.add(w));
     if (!category.size) (recipe.category?.fallback ?? []).forEach(w => category.add(w));
     const sku = first(p.sku) ?? createHash("sha1").update(page).digest("hex").slice(0, 12);
@@ -220,6 +230,10 @@ export function recipeImporter(recipe: Recipe): Importer {
           urls = [...new Set(urls)];
           if (urls.length === before) break;
         }
+      }
+      if (d.ids) {
+        const { from, to, url_template } = d.ids, step = from > to ? -1 : 1;
+        for (let id = from; step < 0 ? id >= to : id <= to; id += step) { urls.push(url_template.replace("{id}", String(id))); if (urls.length >= limit * 2) break; }
       }
       urls = [...new Set(urls.map(u => { const x = new URL(u); x.search = ""; x.hash = ""; return x.toString(); }))]
         .filter(u => u.startsWith(recipe.website) && wanted(u));
@@ -261,7 +275,7 @@ export function recipeImporter(recipe: Recipe): Importer {
       }
 
       const page = String(offer.url || canonicalUrl(html) || url.split("?")[0]);
-      const category = new Set(categoryFor(recipe, page));
+      const category = new Set(categoryFor(recipe, page, pageSlugs(html)));
       categoryRules(recipe, attributes, title).forEach(w => category.add(w));
       if (!category.size) (recipe.category?.fallback ?? []).forEach(w => category.add(w));
       const sku = String(ld.sku ?? ld.productID ?? ld.mpn ?? createHash("sha1").update(page).digest("hex").slice(0, 12));

@@ -1007,5 +1007,129 @@
       }
     ],
     "notes": "Returns within 14 days of delivery. Loyalty points: 1 point per 1 GEL spent, 20 points = 1 GEL off. New Year schedule (FAQ): Tbilisi orders placed by 29 Dec arrive on 30 Dec; regional orders placed by 26 Dec arrive by 31 Dec; deliveries resume after 8 Jan."
+  },
+  {
+    "id": "parnasi",
+    "name": "Parnasi",
+    "name_ka": "პარნასი",
+    "website": "https://parnasi.ge",
+    "sells": "Tbilisi bookstore (since 2002): about 15,000 books from many Georgian publishers, plus Russian- and English-language books; fiction, children's and young adult, history, philosophy, art and albums, science, second-hand books, puzzles and gifts.",
+    "city": "Tbilisi (Ilia Chavchavadze Ave 22)",
+    "languages": [
+      "Georgian"
+    ],
+    "catalog_language": "Georgian (also Russian and English titles)",
+    "delivery": [
+      {
+        "area": "Tbilisi",
+        "price_gel": null,
+        "eta": "1–2 working days",
+        "note": "Delivered by QuickShipper partner couriers; the buyer picks the service at checkout: express (same day or within 24 hours) or next day (1–2 working days). The courier's fee depends on the address, service and parcel weight and is shown at checkout. The site's banner offers free delivery in 3–5 days on orders over 30 GEL and also over 50 GEL (both are shown; to confirm)."
+      },
+      {
+        "area": "Regions of Georgia",
+        "price_gel": null,
+        "eta": "2–5 working days",
+        "note": "Intercity delivery by QuickShipper partner couriers; fee set by the courier at checkout (address, weight)."
+      }
+    ],
+    "payment": [
+      "Bank card (Visa, MasterCard) on the shop's own checkout"
+    ],
+    "checkout": {
+      "kind": "product_page",
+      "cart_url": "https://parnasi.ge/cart/"
+    },
+    "contact": {
+      "phone": "+995 32 2 25 02 55",
+      "address": [
+        "Ilia Chavchavadze Ave 22, Tbilisi 0179 (info@parnasi.ge)"
+      ]
+    },
+    "hours": "Mon–Sat 11:00–20:00, Sun 11:00–19:00",
+    "policies": {
+      "delivery": "https://parnasi.ge/delivery-policy/",
+      "terms": "https://parnasi.ge/terms-and-conditions/",
+      "contact": "https://parnasi.ge/contact-us/",
+      "about": "https://parnasi.ge/about-us/"
+    },
+    "socials": {
+      "facebook": "https://www.facebook.com/Parnassus.books",
+      "instagram": "https://www.instagram.com/parnassusbookstore"
+    },
+    "order_channels": [
+      {
+        "kind": "website",
+        "address": "https://parnasi.ge"
+      },
+      {
+        "kind": "phone",
+        "address": "+995 32 2 25 02 55"
+      },
+      {
+        "kind": "instagram",
+        "address": "https://www.instagram.com/parnassusbookstore",
+        "note": "DM"
+      }
+    ]
+  },
+  {
+    "id": "palitral",
+    "name": "Palitra L",
+    "name_ka": "პალიტრა L",
+    "website": "https://palitral.ge",
+    "sells": "Georgian publisher's own shop (Palitra L): its books in Georgian (fiction, children's books, business, classics, English-language readers), plus puzzles, diaries and accessories; some titles also as e-books or audiobooks.",
+    "city": "Tbilisi (Iosebidze St. 49)",
+    "languages": [
+      "Georgian"
+    ],
+    "catalog_language": "Georgian",
+    "delivery": [
+      {
+        "area": "Tbilisi",
+        "price_gel": 5,
+        "free_over_gel": 50,
+        "eta": "3–4 working days",
+        "note": "Terms: 5 GEL, at most 4 working days (the FAQ says 3). Free courier delivery on orders of 50 GEL or more (product pages)."
+      },
+      {
+        "area": "Regions of Georgia",
+        "price_gel": 8,
+        "free_over_gel": 50,
+        "eta": "6–7 working days",
+        "note": "Terms: 8 GEL, at most 7 working days from the order (the FAQ says 6). Free courier delivery on orders of 50 GEL or more (product pages)."
+      }
+    ],
+    "payment": [
+      "Bank card from any Georgian bank on the shop's own checkout",
+      "Site balance (top it up first)",
+      "Online installments, for orders of at least 100 GEL",
+      "Bank loyalty points (Plus, MR)"
+    ],
+    "checkout": {
+      "kind": "product_page"
+    },
+    "contact": {
+      "phone": "+995 32 2 38 38 71",
+      "address": [
+        "Iosebidze St. 49, 0160 Tbilisi"
+      ]
+    },
+    "policies": {
+      "faq": "https://palitral.ge/faq",
+      "terms": "https://palitral.ge/terms",
+      "about": "https://palitral.ge/about"
+    },
+    "order_channels": [
+      {
+        "kind": "website",
+        "address": "https://palitral.ge"
+      },
+      {
+        "kind": "phone",
+        "address": "+995 32 2 38 38 71"
+      }
+    ],
+    "notes": "Returns within 14 calendar days through the return form in the buyer's order history. A second phone: +995 32 2 47 00 45."
   }
 ]

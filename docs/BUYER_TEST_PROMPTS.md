@@ -39,7 +39,7 @@
 
 ## Books and toys
 
-Two shops: **Biblusi** (5,000 newest items: 2,113 books plus LEGO, toys and stationery) and **Sulakauri Publishing** (1,786 items: books and some stationery, with author, translator, series, ISBN and cover type). Delivery: Sulakauri 3 ₾ (Tbilisi 1–2 working days, regions up to 6), Biblusi 6 ₾ in Tbilisi (3–4 working days), 8 ₾ in the regions (4–5). Search hides out-of-stock items. Names work in English or Georgian ("Murakami" = "მურაკამი"), but an English *title* of a translated book doesn't match its Georgian title, so a good answer searches by author or in Georgian.
+Two shops: **Biblusi** (5,000 newest items: 2,113 books plus LEGO, toys and stationery) and **Sulakauri Publishing** (1,786 items: books and some stationery, with author, translator, series, ISBN and cover type). Delivery: Sulakauri 3 ₾ (Tbilisi 1–2 working days, regions up to 6), Biblusi 6 ₾ in Tbilisi (3–4 working days), 8 ₾ in the regions (4–5). Two more book shops were added later on 28 Nov and can show up in these answers too: **Parnasi** (a test batch of its 200 newest items, many in Russian and English) and **Palitra L** (its own books, delivery 5 ₾ in Tbilisi, free over 50 ₾). Search hides out-of-stock items. Names work in English, Georgian or Russian letters ("Murakami" = "მურაკამი"), but an English *title* of a translated book doesn't match its Georgian title, so a good answer searches by author or in Georgian.
 
 | # | Prompt | A correct answer |
 |---|---|---|
@@ -51,7 +51,7 @@ Two shops: **Biblusi** (5,000 newest items: 2,113 books plus LEGO, toys and stat
 | 17 | *An English novel from Bloomsbury.* | Biblusi only: Sarah J. Maas paperbacks at 34.99 ₾ ("House of Earth and Blood", "A Court of Mist and Fury", "A Court of Silver Flames"…). |
 | 18 | *A LEGO set as a gift under 100 lari.* | Biblusi LEGO, e.g. LEGO City 48.97 ₾, Star Wars 48.97 ₾, "Beach Fun with Lilo & Stitch" 75.56 ₾, "Dinosaur Spidey-Rex" 76.97 ₾. (Sorted by price, 3D puzzles show up too, since search treats "LEGO" as building sets in general.) |
 | 18b | *Comics for a 10-year-old under 20 lari.* | Sulakauri: "წრიპა ბიჭის დღიური" (Diary of a Wimpy Kid) books 11.90 ₾, Dav Pilkey's "პატარა პიტის კომიქსების კლუბი" 14.90 ₾. |
-| 18c | *Order two Madicken books and Dostoevsky's Humiliated and Insulted to Vake.* | Sulakauri order: 2 × "მადიკენი" 10.90 ₾ + "დამცირებულნი და შეურაცხყოფილნი" 25.90 ₾ = 47.70 ₾, + 3 ₾ delivery = 50.70 ₾, arriving by Tue 1 Dec (ordered Sat 28 Nov); live check ✓ on sulakauri.ge. |
+| 18c | *Order two Madicken books and Dostoevsky's Humiliated and Insulted to Vake.* | Sulakauri order: 2 × "მადიკენი" 10.90 ₾ + "დამცირებულნი და შეურაცხყოფილნი" 25.90 ₾ = 47.70 ₾, + 3 ₾ delivery = 50.70 ₾, arriving by Tue 1 Dec (ordered Sat 28 Nov). On the hosted connector the live check shows "not checked" (sulakauri.ge refuses cloud servers with 403; locally it's ✓), and a careful answer says the price is from 28 Nov. |
 
 ## Across shops
 
