@@ -61,8 +61,8 @@ Demo: *"Cheapest MacBook Air in Tbilisi, in stock today"*, compared across Elit,
 |---|---|---|---|---|
 | **Biblusi** | Website | biblusi.ge | **Live** (markup) | 5,000 of ~21,400 items imported (books, LEGO and toys, stationery) |
 | **Sulakauri Publishing** | Website | sulakauri.ge | **Live** (page patterns) | All 1,786 books and stationery; author, translator, series, ISBN, pages, cover. Delivery 3 ₾. Live checks from the hosted server get 403 (Cloudflare blocks cloud servers) |
-| **Palitra L** | Website | palitral.ge | **Live** (page patterns, product numbers) | Publisher's shop; 507 products so far; listings load by script, so the recipe walks product numbers. Delivery 5 ₾ Tbilisi, 8 ₾ regions, free over 50 ₾ |
-| **Parnasi** | Website | parnasi.ge | **Live** (markup; test batch) | Bookstore with ~14,800 products (Georgian, Russian, English); 200 imported to test live checks from the cloud (behind Cloudflare) |
+| **Palitra L** | Website | palitral.ge | **Live** (page patterns, product numbers) | Publisher's shop; 1,821 products (its newest 2,600 product numbers); listings load by script, so the recipe walks product numbers. Delivery 5 ₾ Tbilisi, 8 ₾ regions, free over 50 ₾ |
+| **Parnasi** | Website | parnasi.ge | **Live** (markup) | Bookstore with ~14,800 products (Georgian, Russian, English); the newest 3,000 imported (half Russian, a third English). Behind Cloudflare, but live checks work from the cloud |
 | **Pepela** (Biblusi's toy chain) | Website | pepela.ge | **Browser** | Cart buttons, but prices load by script |
 | **SuperStore** | Website | superstore.ge | **Markup** ✓ | Department store; filter to toys |
 | **Intelekti** | Website | intelekti.ge | **Ask** | Publisher's shop; product data readable, but blocks GPTBot |

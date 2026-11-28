@@ -12,12 +12,14 @@ Onboarded on 28 Nov 2026. Recipe: `data/recipes/parnasi.json`. Profile: `GET /me
 - **Categories:** the URL carries none. Genres come from the product block's own classes (`product_cat-<slug>`, read with `page.categories`), mapped to English words (`mxatvruli-literatura` → fiction, `sabavshvo-literatura` → children, `istoria` → history…). Georgian-named categories appear as a term id (`product_cat-21428` = albums). Language and cover give `georgian` / `russian` / `english` and `hardcover` / `paperback`.
 - **Catalog language:** mixed. Georgian, plus many Russian and English titles. Russian authors are in Cyrillic ("Стейнбек Дж."); search transliterates Cyrillic.
 
-## Imported (28 Nov 2026): test batch
+## Imported (28 Nov 2026): newest 3,000
 
-- **200 newest products** (a test of live checks from the hosted server, because the site is behind Cloudflare like Sulakauri): 124 in stock, 200 with a photo; 5–170 GEL, median 28.
-- **Field coverage:** author 98%, publisher 98%, language 100%, ISBN 100%, cover 63%, year 54%, translator 9%.
-- **Categories:** books 196, paperback 106, fiction 105, english 99, russian 67, georgian 29, psychology 27, hardcover 18, poetry 15, detective 14, history 14, fantasy 10, philosophy 8, science 6.
-- Pages are slow (about 3 s each), so the full catalog is about 4 hours or more at our polite rate.
+- **3,000 newest products** (of about 14,800, from the last sitemaps): 2,114 in stock, all with a photo; 4–310 GEL, median 30.
+- **Languages** (the details table): Russian 1,495, English 987, Georgian 349, a few French, Spanish, German and others; 118 don't say. So the newest stock is mostly imported Russian and English books.
+- **Field coverage:** author 90%, publisher 96%, language 96%, ISBN 99%, year 73%, cover 43%, pages 21%, translator 8%.
+- **Categories:** books 2,924, fiction 1,495, russian 1,495, english 987, paperback 914, georgian 352, hardcover 343, children 263, psychology 256, fantasy 186, detective 184, albums 169, philosophy 140, children's fiction 123, history 119, gifts 77. 57 have only `other`.
+- Live checks work from the hosted server, although the site is behind Cloudflare (unlike Sulakauri, it doesn't refuse it). A 200-item test batch was checked first.
+- New pages are slow (about 2–3 s each), so the 3,000 took about 2 hours at our polite rate; the other ~11,800 would take roughly 8 hours more.
 
 ## Delivery, payment, contact (from the shop's delivery policy, terms and contact pages)
 

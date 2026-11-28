@@ -39,7 +39,7 @@
 
 ## Books and toys
 
-Two shops: **Biblusi** (5,000 newest items: 2,113 books plus LEGO, toys and stationery) and **Sulakauri Publishing** (1,786 items: books and some stationery, with author, translator, series, ISBN and cover type). Delivery: Sulakauri 3 ₾ (Tbilisi 1–2 working days, regions up to 6), Biblusi 6 ₾ in Tbilisi (3–4 working days), 8 ₾ in the regions (4–5). Two more book shops were added later on 28 Nov and can show up in these answers too: **Parnasi** (a test batch of its 200 newest items, many in Russian and English) and **Palitra L** (its own books, delivery 5 ₾ in Tbilisi, free over 50 ₾). Search hides out-of-stock items. Names work in English, Georgian or Russian letters ("Murakami" = "მურაკამი"), but an English *title* of a translated book doesn't match its Georgian title, so a good answer searches by author or in Georgian.
+Two shops: **Biblusi** (5,000 newest items: 2,113 books plus LEGO, toys and stationery) and **Sulakauri Publishing** (1,786 items: books and some stationery, with author, translator, series, ISBN and cover type). Delivery: Sulakauri 3 ₾ (Tbilisi 1–2 working days, regions up to 6), Biblusi 6 ₾ in Tbilisi (3–4 working days), 8 ₾ in the regions (4–5). Two more book shops were added later on 28 Nov and can show up in these answers too: **Parnasi** (its 3,000 newest items: about half in Russian, a third in English) and **Palitra L** (1,821 of its own books and puzzles, delivery 5 ₾ in Tbilisi, free over 50 ₾). Search hides out-of-stock items. Names work in English, Georgian or Russian letters ("Murakami" = "მურაკამი"), but an English *title* of a translated book doesn't match its Georgian title, so a good answer searches by author or in Georgian.
 
 | # | Prompt | A correct answer |
 |---|---|---|

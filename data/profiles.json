@@ -196,7 +196,7 @@
       "this_shop": "/m/8000vintages/mcp",
       "all_shops": "/mcp"
     },
-    "profile_built_at": "2026-11-28T16:04:47.456Z"
+    "profile_built_at": "2026-11-28T18:30:34.692Z"
   },
   {
     "id": "biblusi",
@@ -353,7 +353,7 @@
       "this_shop": "/m/biblusi/mcp",
       "all_shops": "/mcp"
     },
-    "profile_built_at": "2026-11-28T16:04:48.550Z"
+    "profile_built_at": "2026-11-28T18:30:35.766Z"
   },
   {
     "id": "flowerstore",
@@ -529,7 +529,7 @@
       "this_shop": "/m/flowerstore/mcp",
       "all_shops": "/mcp"
     },
-    "profile_built_at": "2026-11-28T16:04:48.742Z"
+    "profile_built_at": "2026-11-28T18:30:35.987Z"
   },
   {
     "id": "amelie",
@@ -702,7 +702,7 @@
       "this_shop": "/m/amelie/mcp",
       "all_shops": "/mcp"
     },
-    "profile_built_at": "2026-11-28T16:04:48.796Z"
+    "profile_built_at": "2026-11-28T18:30:36.048Z"
   },
   {
     "id": "montago",
@@ -838,7 +838,7 @@
       "this_shop": "/m/montago/mcp",
       "all_shops": "/mcp"
     },
-    "profile_built_at": "2026-11-28T16:04:49.451Z"
+    "profile_built_at": "2026-11-28T18:30:36.467Z"
   },
   {
     "id": "songflowers",
@@ -986,7 +986,7 @@
       "this_shop": "/m/songflowers/mcp",
       "all_shops": "/mcp"
     },
-    "profile_built_at": "2026-11-28T16:04:51.692Z"
+    "profile_built_at": "2026-11-28T18:30:38.817Z"
   },
   {
     "id": "camellia",
@@ -1132,7 +1132,7 @@
       "this_shop": "/m/camellia/mcp",
       "all_shops": "/mcp"
     },
-    "profile_built_at": "2026-11-28T16:04:52.068Z"
+    "profile_built_at": "2026-11-28T18:30:39.067Z"
   },
   {
     "id": "lilat",
@@ -1301,7 +1301,7 @@
       "this_shop": "/m/lilat/mcp",
       "all_shops": "/mcp"
     },
-    "profile_built_at": "2026-11-28T16:04:52.433Z"
+    "profile_built_at": "2026-11-28T18:30:39.342Z"
   },
   {
     "id": "orbeliani",
@@ -1471,7 +1471,7 @@
       "this_shop": "/m/orbeliani/mcp",
       "all_shops": "/mcp"
     },
-    "profile_built_at": "2026-11-28T16:04:52.576Z"
+    "profile_built_at": "2026-11-28T18:30:39.392Z"
   },
   {
     "id": "wineland",
@@ -1645,7 +1645,7 @@
       "this_shop": "/m/wineland/mcp",
       "all_shops": "/mcp"
     },
-    "profile_built_at": "2026-11-28T16:04:52.840Z"
+    "profile_built_at": "2026-11-28T18:30:39.665Z"
   },
   {
     "id": "winedelivery",
@@ -1812,7 +1812,7 @@
       "this_shop": "/m/winedelivery/mcp",
       "all_shops": "/mcp"
     },
-    "profile_built_at": "2026-11-28T16:04:53.152Z"
+    "profile_built_at": "2026-11-28T18:30:39.813Z"
   },
   {
     "id": "alcozon",
@@ -2002,7 +2002,7 @@
       "this_shop": "/m/alcozon/mcp",
       "all_shops": "/mcp"
     },
-    "profile_built_at": "2026-11-28T16:04:53.634Z"
+    "profile_built_at": "2026-11-28T18:30:40.454Z"
   },
   {
     "id": "leonidas",
@@ -2149,7 +2149,7 @@
       "this_shop": "/m/leonidas/mcp",
       "all_shops": "/mcp"
     },
-    "profile_built_at": "2026-11-28T16:04:53.841Z"
+    "profile_built_at": "2026-11-28T18:30:40.673Z"
   },
   {
     "id": "chocola",
@@ -2290,7 +2290,7 @@
       "this_shop": "/m/chocola/mcp",
       "all_shops": "/mcp"
     },
-    "profile_built_at": "2026-11-28T16:04:54.203Z"
+    "profile_built_at": "2026-11-28T18:30:40.857Z"
   },
   {
     "id": "sulakauri",
@@ -2456,7 +2456,7 @@
       "this_shop": "/m/sulakauri/mcp",
       "all_shops": "/mcp"
     },
-    "profile_built_at": "2026-11-28T16:04:54.469Z"
+    "profile_built_at": "2026-11-28T18:30:41.165Z"
   },
   {
     "id": "parnasi",
@@ -2494,113 +2494,127 @@
         "https://parnasi.ge/product-sitemap2.xml",
         "https://parnasi.ge/product-sitemap.xml"
       ],
-      "product_pages_found": 200
+      "product_pages_found": 3000
     },
     "permission": {
       "robots_allows_us": true,
       "crawlers_blocked": []
     },
     "catalog": {
-      "products": 200,
-      "in_stock": 124,
-      "out_of_stock": 76,
+      "products": 3000,
+      "in_stock": 2114,
+      "out_of_stock": 886,
       "stock_unknown": 0,
-      "with_photos": 200,
+      "with_photos": 3000,
       "price": {
-        "min": 5,
-        "median": 28,
-        "max": 170,
+        "min": 4,
+        "median": 30,
+        "max": 310,
         "currency": "GEL"
       },
       "categories": {
-        "books": 196,
-        "paperback": 106,
-        "fiction": 105,
-        "english": 99,
-        "russian": 67,
-        "georgian": 29,
-        "psychology": 27,
-        "hardcover": 18,
-        "poetry": 15,
-        "detective": 14,
-        "history": 14,
-        "fantasy": 10,
-        "philosophy": 8,
-        "science": 6,
-        "children": 6,
-        "albums": 6,
-        "children's fiction": 5,
-        "politics": 4,
-        "humanities": 3,
+        "books": 2924,
+        "fiction": 1495,
+        "russian": 1495,
+        "english": 987,
+        "paperback": 914,
+        "georgian": 352,
+        "hardcover": 343,
+        "children": 263,
+        "psychology": 256,
+        "fantasy": 186,
+        "detective": 184,
+        "albums": 169,
+        "philosophy": 140,
+        "children's fiction": 123,
+        "history": 119,
+        "gifts": 77,
+        "other": 70,
+        "nonfiction": 66,
+        "poetry": 64,
+        "art": 62,
+        "painting": 52,
+        "science": 49,
+        "biography": 46,
+        "economics": 46,
+        "humanities": 41,
+        "esoteric": 39,
+        "sports": 34,
+        "about georgia": 33,
+        "natural sciences": 32,
+        "new": 32,
+        "teen": 32,
+        "film": 31,
+        "politics": 29,
+        "architecture": 24,
+        "cooking": 20,
+        "photography": 19,
+        "baby": 19,
+        "comics": 13,
+        "religion": 11,
+        "essays": 11,
+        "social sciences": 10,
+        "hobby": 9,
+        "puzzles": 8,
+        "dictionary": 5,
+        "law": 3,
+        "medicine": 3,
         "second-hand": 2,
-        "cooking": 2,
-        "religion": 2,
-        "esoteric": 2,
-        "biography": 1,
-        "social sciences": 1,
-        "painting": 1,
-        "gifts": 1,
-        "art": 1,
-        "about georgia": 1,
-        "other": 1,
-        "natural sciences": 1,
-        "nonfiction": 1,
-        "new": 1,
-        "sports": 1
+        "sociology": 1
       },
-      "imported_at": "2026-11-28T16:01:45.822Z",
-      "discovered": 200,
+      "imported_at": "2026-11-28T18:28:35.923Z",
+      "discovered": 3000,
       "skipped": 0,
       "errors": 0
     },
     "highlights": [
       {
-        "id": "parnasi:9789941886379",
-        "title": "უარყოფილი მეცნიერებების კვლევა",
-        "price": 18,
+        "id": "parnasi:9789941386473",
+        "title": "ყვითელსახა",
+        "price": 18.95,
         "currency": "GEL",
-        "image": "https://parnasi.ge/wp-content/uploads/2026/06/უარყოფილი-მეცნიერებების-კვლევა.webp",
-        "url": "https://parnasi.ge/product/%e1%83%a3%e1%83%90%e1%83%a0%e1%83%a7%e1%83%9d%e1%83%a4%e1%83%98%e1%83%9a%e1%83%98-%e1%83%9b%e1%83%94%e1%83%aa%e1%83%9c%e1%83%98%e1%83%94%e1%83%a0%e1%83%94%e1%83%91%e1%83%94%e1%83%91%e1%83%98%e1%83%a1/"
+        "image": "https://parnasi.ge/wp-content/uploads/2026/05/რ.-ფ.-კუანგი-ყვითელსახა.webp",
+        "url": "https://parnasi.ge/product/%e1%83%a7%e1%83%95%e1%83%98%e1%83%97%e1%83%94%e1%83%9a%e1%83%a1%e1%83%90%e1%83%ae%e1%83%90/"
       },
       {
-        "id": "parnasi:9789941319471",
-        "title": "ქალაქი, რომელიც ეშმაკმა წაიღო",
-        "price": 24.95,
+        "id": "parnasi:9785171726614",
+        "title": "Чемодан",
+        "price": 24,
         "currency": "GEL",
-        "image": "https://parnasi.ge/wp-content/uploads/2026/06/დავიდ-ტოსკანა-–-ქალაქი-რომელიც-ეშმაკმა-წაიღო.jpg",
-        "url": "https://parnasi.ge/product/%e1%83%a5%e1%83%90%e1%83%9a%e1%83%90%e1%83%a5%e1%83%98-%e1%83%a0%e1%83%9d%e1%83%9b%e1%83%94%e1%83%9a%e1%83%98%e1%83%aa-%e1%83%94%e1%83%a8%e1%83%9b%e1%83%90%e1%83%99%e1%83%9b%e1%83%90-%e1%83%ac/"
+        "image": "https://parnasi.ge/wp-content/uploads/2025/12/Чемодан-Довлатов-Сергей.jpg",
+        "url": "https://parnasi.ge/product/%d1%87%d0%b5%d0%bc%d0%be%d0%b4%d0%b0%d0%bd/"
       },
       {
-        "id": "parnasi:9780241585368",
-        "title": "Eight Dates- To keep your relationship happy, thriving & lasting",
-        "price": 26,
-        "currency": "GEL",
-        "image": "https://parnasi.ge/wp-content/uploads/2026/07/Eight-Dates-To-keep-your-relationship-happy-thriving-lasting.jpeg",
-        "url": "https://parnasi.ge/product/eight-dates-to-keep-your-relationship-happy-thriving-lasting/"
-      },
-      {
-        "id": "parnasi:9780349113463",
-        "title": "Tipping Point: How Little Things Can Make a Big Difference",
+        "id": "parnasi:9781789461152",
+        "title": "Talking with Psychopaths: Beyond Evil",
         "price": 28,
         "currency": "GEL",
-        "image": "https://parnasi.ge/wp-content/uploads/2026/07/The-Tipping-Point-Malcolm-Gladwell.jpg",
-        "url": "https://parnasi.ge/product/tipping-point-how-little-things-can-make-a-big-difference/"
+        "image": "https://parnasi.ge/wp-content/uploads/2026/04/Talking-With-Psychopaths-and-Savages.jpg",
+        "url": "https://parnasi.ge/product/talking-with-psychopaths-beyond-evil/"
       },
       {
-        "id": "parnasi:9785171107529",
-        "title": "Стеклянный лес",
-        "price": 35,
+        "id": "parnasi:9785171607623",
+        "title": "Айболит. Сказки. Рис. В. Курчевского",
+        "price": 32,
         "currency": "GEL",
-        "image": "https://parnasi.ge/wp-content/uploads/2026/05/download.jpg",
-        "url": "https://parnasi.ge/product/%d1%81%d1%82%d0%b5%d0%ba%d0%bb%d1%8f%d0%bd%d0%bd%d1%8b%d0%b9-%d0%bb%d0%b5%d1%81/"
+        "image": "https://parnasi.ge/wp-content/uploads/2025/12/Айболит.-Сказки-Чуковский-Корней.jpg",
+        "url": "https://parnasi.ge/product/%d0%b0%d0%b9%d0%b1%d0%be%d0%bb%d0%b8%d1%82-%d1%81%d0%ba%d0%b0%d0%b7%d0%ba%d0%b8-%d1%80%d0%b8%d1%81-%d0%b2-%d0%ba%d1%83%d1%80%d1%87%d0%b5%d0%b2%d1%81%d0%ba%d0%be%d0%b3%d0%be/"
       },
       {
-        "id": "parnasi:9781917349819",
-        "title": "Frankenstein",
-        "price": 56,
+        "id": "parnasi:9785171749224",
+        "title": "Страх и трепет. Токийская невеста",
+        "price": 43,
         "currency": "GEL",
-        "image": "https://parnasi.ge/wp-content/uploads/2026/07/Mary-Shelly-Frankenstein.webp",
-        "url": "https://parnasi.ge/product/frankenstein-2/"
+        "image": "https://parnasi.ge/wp-content/uploads/2025/12/Страх-и-трепет.-Токийская-невеста-А.-Нотомб.webp",
+        "url": "https://parnasi.ge/product/%d1%81%d1%82%d1%80%d0%b0%d1%85-%d0%b8-%d1%82%d1%80%d0%b5%d0%bf%d0%b5%d1%82-%d1%82%d0%be%d0%ba%d0%b8%d0%b9%d1%81%d0%ba%d0%b0%d1%8f-%d0%bd%d0%b5%d0%b2%d0%b5%d1%81%d1%82%d0%b0/"
+      },
+      {
+        "id": "parnasi:9783836562904",
+        "title": "Klimt",
+        "price": 80,
+        "currency": "GEL",
+        "image": "https://parnasi.ge/wp-content/uploads/2026/08/Gustav-Klimt-The-Complete-Paintings-Bibliotheca-Universalis.jpg",
+        "url": "https://parnasi.ge/product/klimt-2/"
       }
     ],
     "delivery": [
@@ -2655,7 +2669,7 @@
       "this_shop": "/m/parnasi/mcp",
       "all_shops": "/mcp"
     },
-    "profile_built_at": "2026-11-28T16:04:54.780Z"
+    "profile_built_at": "2026-11-28T18:30:41.352Z"
   },
   {
     "id": "palitral",
@@ -2669,7 +2683,7 @@
       "Georgian"
     ],
     "catalog_language": "Georgian",
-    "status": "importing",
+    "status": "live",
     "source": {
       "kind": "website",
       "read_method": "the product pages, read with patterns in the recipe (the site has no product markup)",
@@ -2683,95 +2697,95 @@
       "crawlers_blocked": []
     },
     "catalog": {
-      "products": 507,
-      "in_stock": 429,
-      "out_of_stock": 78,
+      "products": 1821,
+      "in_stock": 1126,
+      "out_of_stock": 695,
       "stock_unknown": 0,
-      "with_photos": 507,
+      "with_photos": 1821,
       "price": {
-        "min": 1,
+        "min": 0.1,
         "median": 12,
         "max": 231,
         "currency": "GEL"
       },
       "categories": {
-        "georgian": 467,
-        "books": 449,
-        "paperback": 218,
-        "hardcover": 190,
-        "children": 177,
-        "fiction": 153,
-        "detective": 28,
-        "accessories": 25,
-        "teen": 18,
-        "stationery": 14,
-        "history": 12,
-        "business": 11,
-        "poetry": 10,
-        "puzzles": 9,
-        "english": 9,
-        "games": 5,
-        "fantasy": 4,
-        "classics": 4,
-        "psychology": 2,
-        "english language": 2,
-        "cooking": 1,
-        "science": 1,
-        "comics": 1
+        "books": 1706,
+        "georgian": 1643,
+        "hardcover": 735,
+        "paperback": 678,
+        "children": 559,
+        "fiction": 528,
+        "detective": 81,
+        "teen": 70,
+        "business": 65,
+        "history": 59,
+        "accessories": 36,
+        "classics": 35,
+        "poetry": 32,
+        "puzzles": 30,
+        "english": 30,
+        "games": 19,
+        "english language": 19,
+        "fantasy": 16,
+        "stationery": 15,
+        "cooking": 14,
+        "psychology": 4,
+        "comics": 2,
+        "science": 1
       },
-      "imported_at": "2026-11-28T16:04:37.383Z",
+      "imported_at": "2026-11-28T18:30:27.141Z",
       "discovered": 2600,
-      "skipped": 143,
+      "skipped": 779,
       "errors": 0
     },
     "highlights": [
       {
-        "id": "palitral:5961",
-        "title": "საშობაო სიმღერა",
+        "id": "palitral:6353",
+        "title": "Disney - პრინცესები საშობაო აქტივობები მრავალჯერადი სტიკერებით",
         "price": 6,
         "currency": "GEL",
-        "image": "https://api.palitral.ge/storage/upload/image-png/2024-12-49/moswavlis_archevani_-_charlz_dikensi_-_sashobao_simgera-1_63816680033125f0eb6ee44790a47c1c.png",
-        "url": "https://palitral.ge/product/5961"
+        "image": "https://api.palitral.ge/storage/upload/image-png/2026-03-14/Untitled-1_(3)_655a5e1711697a1ce7a1a5383591d01f.png",
+        "url": "https://palitral.ge/product/6353"
       },
       {
-        "id": "palitral:6501",
-        "title": "ლამბალო და ყაშა",
+        "id": "palitral:5986",
+        "title": "ჭიამაიას სისხლი",
+        "price": 9,
+        "currency": "GEL",
+        "image": "https://api.palitral.ge/storage/upload/image-png/2024-12-51/ikiTxe_qarTuli_XXI_-_Wiamaias_sisxli_0d9a16159f02c50858e0bbdf5528498a.png",
+        "url": "https://palitral.ge/product/5986"
+      },
+      {
+        "id": "palitral:5773",
+        "title": "ეგებ ოდესმე",
         "price": 10,
         "currency": "GEL",
-        "image": "https://api.palitral.ge/storage/upload/image-jpeg/2026-11-46/lambalo-da-yaSa_b1034a4443d024dc1dd3020ac1524db6.jpg",
-        "url": "https://palitral.ge/product/6501"
+        "image": "https://api.palitral.ge/storage/upload/image-png/2024-05-20/1_75d6ba74322dfedac72edf7a4c1cfc1c.png",
+        "url": "https://palitral.ge/product/5773"
       },
       {
-        "id": "palitral:6197",
-        "title": "საიდუმლოებით მოცული გოგონები",
-        "price": 10,
-        "currency": "GEL",
-        "image": "https://api.palitral.ge/storage/upload/image-jpeg/2025-10-41/%E1%83%A1%E1%83%90%E1%83%98%E1%83%93%E1%83%A3%E1%83%9B%E1%83%9A%E1%83%9D%E1%83%94%E1%83%91%E1%83%98%E1%83%97_%E1%83%9B%E1%83%9D%E1%83%AA%E1%83%A3%E1%83%9A%E1%83%98_%E1%83%92%E1%83%9D%E1%83%92%E1%83%9D%E1%83%9C%E1%83%94%E1%83%91%E1%83%98_d69364c546bbb086b8239315d8f51aa4.jpg",
-        "url": "https://palitral.ge/product/6197"
-      },
-      {
-        "id": "palitral:6379",
-        "title": "კუპატა და მძინარა ზებრა - მაგარყდიანი",
+        "id": "palitral:6336",
+        "title": "სანამ ყავა გაცივდება",
         "price": 12,
         "currency": "GEL",
-        "image": "https://api.palitral.ge/storage/upload/image-jpeg/2026-07-28/%E1%83%A1%E1%83%A3%E1%83%A0%E1%83%90%E1%83%97%E1%83%98_809e42ae70aeab50f5fd9b3a51349bb9.jpg",
-        "url": "https://palitral.ge/product/6379"
+        "image": "https://api.palitral.ge/storage/upload/image-jpeg/2026-03-11/sanam-yava-gacivdeba-cover-1_691181160f68ebfadd0fd8ca2ddf5071.jpg",
+        "url": "https://palitral.ge/product/6336"
       },
       {
-        "id": "palitral:6265",
-        "title": "გამიცანი და იმოგზაურე ჩემთან ერთად - საქართველო",
-        "price": 14.96,
+        "id": "palitral:6395",
+        "title": "მდიდარი მამა, ღარიბი მამა",
+        "price": 14,
         "currency": "GEL",
-        "image": "https://api.palitral.ge/storage/upload/image-png/2025-12-52/saqarTvelo-pop-up-cover-1_b4822c9c4c95a645e66efe86f1e2a7b0.png",
-        "url": "https://palitral.ge/product/6265"
+        "image": "https://api.palitral.ge/storage/upload/image-jpeg/2026-06-23/%E1%83%9B%E1%83%93%E1%83%98%E1%83%93%E1%83%90%E1%83%A0%E1%83%98_4a492c30713f40eba2c33412e4ce9868.jpg",
+        "url": "https://palitral.ge/product/6395"
       },
       {
-        "id": "palitral:6414",
-        "title": "ოდისეა",
-        "price": 20,
+        "id": "palitral:5130",
+        "title": "ყველაზე საოცარი სათავგადასავლო ამბები",
+        "price": 18,
         "currency": "GEL",
-        "image": "https://api.palitral.ge/storage/upload/image-jpeg/2026-07-30/929ea2a2-97ab-4b2e-9845-8755286a68f6_978671b89813c971dbe32917a972174a.jpeg",
-        "url": "https://palitral.ge/product/6414"
+        "image": "https://api.palitral.ge/storage/upload/image-png/2022-09-37/%E1%83%A7%E1%83%95%E1%83%94%E1%83%9A%E1%83%90%E1%83%96%E1%83%94_%E1%83%A1%E1%83%90%E1%83%9D%E1%83%AA%E1%83%90%E1%83%A0%E1%83%98_%E1%83%A1%E1%83%90%E1%83%97%E1%83%90%E1%83%95%E1%83%92%E1%83%90%E1%83%93%E1%83%90%E1%83%A1%E1%83%90%E1%83%95%E1%83%9A%E1%83%9D_%E1%83%90%E1%83%9B%E1%83%91%E1%83%94%E1%83%91%E1%83%98_-_%E1%83%96%E1%83%A6%E1%83%90%E1%83%9E%E1%83%A0%E1%83%94%E1%83%91%E1%83%98_1dc850696d84da6c1c77bd6f9348f94e.png",
+        "url": "https://palitral.ge/product/5130"
       }
     ],
     "delivery": [
@@ -2827,6 +2841,6 @@
       "this_shop": "/m/palitral/mcp",
       "all_shops": "/mcp"
     },
-    "profile_built_at": "2026-11-28T16:04:54.891Z"
+    "profile_built_at": "2026-11-28T18:30:41.399Z"
   }
 ]

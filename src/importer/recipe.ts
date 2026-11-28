@@ -172,7 +172,7 @@ export function recipeImporter(recipe: Recipe): Importer {
     const first = (rx?: string) => { if (!rx) return undefined; const m = html.match(new RegExp(rx)); return m ? (m[1] ?? m[0]) : undefined; };
     const all = (rx: string) => [...html.matchAll(new RegExp(rx, "g"))].map(m => m[1] ?? m[0]);
     const price = pagePrice(first(p.price));
-    if (price === null) return null;
+    if (price === null || price <= 0) return null; // "0.00 ₾" is a placeholder, not a price
 
     const siteName = metaContent(html, "og:site_name");
     const og = metaContent(html, "og:title");
@@ -251,7 +251,7 @@ export function recipeImporter(recipe: Recipe): Importer {
       if (!ld) return recipe.page ? fromPage(url, html, fetchedAt) : null;
       const offer = firstOffer(ld);
       const price = toPrice(offer.price ?? offer.lowPrice);
-      if (price === null) return null;
+      if (price === null || price <= 0) return null; // a zero price can't be ordered
 
       const og = metaContent(html, "og:title");
       const siteName = metaContent(html, "og:site_name");
