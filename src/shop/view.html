@@ -129,7 +129,6 @@
   .chosen { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; padding: 8px 12px; border-radius: 10px; background: var(--tint); }
   @media (max-width: 480px) { .form { grid-template-columns: 1fr; } }
   /* Paying from the bank app */
-  .test { display: inline-block; vertical-align: 2px; margin-left: 4px; font-size: 10px; font-weight: 700; letter-spacing: .04em; color: var(--warn); border: 1px solid color-mix(in srgb, var(--warn) 50%, transparent); border-radius: 999px; padding: 1px 7px; }
   .paybox { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; margin-top: 8px; background: var(--tint); }
   .paybox.ok { border-color: color-mix(in srgb, var(--ok) 45%, transparent); background: color-mix(in srgb, var(--ok) 8%, transparent); }
   .paybox.ok b { color: var(--ok); }
@@ -636,7 +635,6 @@
   // The buyer presses "Pay … with your bank app", approves in their bank (a new tab), and this card
   // follows the payment until it's paid, declined or expired.
   const canPay = (c) => !!(c.pay && c.pay.available && can.tools());
-  const testBadge = () => el("span", { className: "test", title: "Payments go through a test bank with made-up accounts: no real money moves", textContent: "TEST MODE" });
   // The bank's reason without its code: "not enough money on the account (AM04)" → "not enough money on the account".
   const plainReason = (po) => String(po.reason || po.status).replace(/\s*\([A-Z]{2}\d{2}\)/, "");
 
@@ -659,7 +657,7 @@
   function waitingBox(po, notOpenedYet) {
     return el("div", { className: "paybox" },
       el("div", {}, el("span", { className: "spin" }), el("b", { textContent: notOpenedYet && !po.opened ? "Approve " + gel(po.amount.amount) + " in your bank" : "Waiting for you to approve " + gel(po.amount.amount) + " in your bank…" })),
-      el("div", { className: "small", style: "margin:4px 0 8px", textContent: (notOpenedYet && !po.opened ? "Opens the payment page in a new tab. " : "The payment page opened in a new tab. ") + "Choose your bank, approve, then come back: this card updates by itself." + (po.sandbox ? " Demo only; no real payment is made." : "") }),
+      el("div", { className: "small", style: "margin:4px 0 8px", textContent: (notOpenedYet && !po.opened ? "Opens the payment page in a new tab. " : "The payment page opened in a new tab. ") + "Choose your bank, approve, then come back: this card updates by itself." }),
       el("button", { className: notOpenedYet && !po.opened ? "btn primary" : "btn", textContent: notOpenedYet && !po.opened ? "Approve in your bank ↗" : "Open the payment page again ↗", onclick: () => { po.opened = true; open(po.approve_url); draw(); } }));
   }
 
@@ -667,8 +665,7 @@
     return el("div", { className: "paybox ok" },
       el("b", { textContent: "✓ Paid " + gel(po.amount.amount) + " to " + po.merchant }),
       el("div", { className: "small", textContent: [po.paid_at ? time(po.paid_at) : "", "order " + po.order_id, po.bank_reference ? "bank reference " + po.bank_reference : ""].filter(Boolean).join(" · ") }),
-      el("div", { className: "small", textContent: po.sandbox ? "Demo complete. No real money was transferred and no order was sent to the shop." : "Payment completed." }),
-      po.shop_account_url ? el("button", { className: "link", style: "margin-top:4px", textContent: "See it arrive in the shop's test account ↗", onclick: () => open(po.shop_account_url) }) : null);
+      po.shop_account_url ? el("button", { className: "link", style: "margin-top:4px", textContent: "See it arrive in the shop's account ↗", onclick: () => open(po.shop_account_url) }) : null);
   }
 
   // The payer's details come from the delivery or pickup step.
@@ -744,7 +741,7 @@
     const sum = (a, b, cls) => el("div", { className: "sum" + (cls ? " " + cls : "") }, el("span", { textContent: a }), el("span", { textContent: b }));
     return [
       el("div", { className: "head" }, el("div", {},
-        el("div", { className: "h-title" }, "Pay from your bank account ", po.sandbox ? testBadge() : null),
+        el("div", { className: "h-title", textContent: "Pay from your bank account" }),
         el("div", { className: "h-sub", textContent: po.merchant + " · order " + po.order_id }))),
       el("div", { className: "shop" },
         ...(po.items || []).map((i) => sum(i.quantity + " × " + i.title, gel(i.line_total))),
@@ -772,11 +769,10 @@
   }
 
   function checkoutView(d, inView) {
-    const sandbox = d.checkouts.some((c) => [c.pay, c.pickup && c.pickup.pay].some((p) => p && p.available && p.sandbox)) && can.tools();
     return [
       inView ? el("button", { className: "link", style: "margin:0 2px 8px", textContent: "← Back to the picks", onclick: back }) : null,
       el("div", { className: "head" }, el("div", {},
-        el("div", { className: "h-title" }, "Checkout ", sandbox ? testBadge() : null),
+        el("div", { className: "h-title", textContent: "Checkout" }),
         el("div", { className: "h-sub", textContent: (d.checked_live ? "Prices and stock checked on the shops' own sites" : "Prices as last read from the shops' sites") + (d.prepared_at ? " at " + time(d.prepared_at) : "") }))),
       d.problems && d.problems.length ? el("div", { className: "problems" }, el("b", { textContent: "Can't be bought right now" }), ...d.problems.map((p) => el("div", { textContent: p.title + ": " + p.reason }))) : null,
       ...d.checkouts.map((c) => shopBlock(c, d)),
