@@ -63,7 +63,7 @@ export const TOOLS = {
   },
 
   show_products: {
-    description: "Show the buyer your 3–5 best picks as product cards (photo, price, stock, link to the shop). Call it ONCE, when you've chosen, best first; not for intermediate searches. It returns each pick's full details (for wine: taste, aroma, how it's made; for flowers: the description and title; for every product: price, stock, description…) so that, below the cards, you can write your recommendation: compare the picks, say who each suits, and explain your top pick.",
+    description: "Show the buyer your 3–5 best picks as product cards (photo, price, stock, basket, link to the shop). Call it ONCE, as the LAST step of your reply, after you've written your whole recommendation (read each pick's details with get_product first): the cards appear below your text. Best first; not for intermediate searches. Write nothing after it.",
     inputSchema: { type: "object", required: ["ids"], properties: {
       ids: { type: "array", items: { type: "string" }, minItems: 1, maxItems: 5, description: "product ids from search_catalog, best first (3–5)" },
       reasons: { type: "array", items: { type: "string" }, maxItems: 5, description: "one short line per id, same order, saying why it's a pick, shown on its card, e.g. 'Best value qvevri', 'Oldest vintage here', 'Peonies, in season'. At most ~40 characters each." },
@@ -94,7 +94,7 @@ export const TOOLS = {
         shops: Object.fromEntries(ctx.merchants.filter(m => shown.has(m.id)).map(m => [m.id, m.name])),
         merchants: Object.fromEntries(ctx.merchants.filter(m => shown.has(m.id)).map(m => [m.id, shopInfo(m)])),
         ...(s ? { search: searchEcho(ctx, s) } : {}),
-        next: "The buyer now sees these as cards above your next words, with 'Add to basket', a compare switch and a checkout in the cards; if they use them, the basket reaches you as context. Write your recommendation below the cards: compare the picks using the details here (wine: taste, aroma, colour, how it's made, vintage, region, alcohol; flowers: which flowers and colours, size, how it's presented; always price and description), say who each one suits, name your top pick and why, and finish with the delivery cost and how to buy. Don't just repeat what the cards already show.",
+        next: "The buyer now sees these cards below your text, with 'Add to basket', a compare switch and a checkout in the cards; if they use them, the basket reaches you as context. Your recommendation is already written above the cards: end your reply here, without repeating it or describing the cards.",
       };
     },
   },
@@ -143,7 +143,7 @@ export const TOOLS = {
   },
 
   create_checkout: {
-    description: "Prepare the order. Returns, per shop: the items with price and stock checked live on the shop's own site, the delivery cost and an arrival estimate for the buyer's city, totals across shops, and how to finish: the shop's own product pages, or a ready-written WhatsApp order for shops that take orders on WhatsApp (the buyer presses send). The buyer sees it as an order summary. Nothing is ordered or charged by this tool.",
+    description: "Prepare the order. Returns, per shop: the items with price and stock checked live on the shop's own site, the delivery cost and an arrival estimate for the buyer's city, totals across shops, and how to finish: the shop's own product pages, or a ready-written WhatsApp order for shops that take orders on WhatsApp (the buyer presses send). The buyer sees it as an order summary below your text: call it last, after a sentence or two on what you're preparing. Nothing is ordered or charged by this tool.",
     inputSchema: { type: "object", required: ["items"], properties: {
       items: { type: "array", items: { type: "object", required: ["id"], properties: { id: { type: "string" }, quantity: { type: "number" } } } },
       delivery_area: { type: "string", description: "city, or Tbilisi district, in English or Georgian: 'Tbilisi', 'Vake, Tbilisi', 'Batumi', 'ქუთაისი'. Ask the buyer if you don't know." },

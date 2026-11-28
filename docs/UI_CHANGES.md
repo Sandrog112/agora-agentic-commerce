@@ -296,3 +296,5 @@ What the merging session changed and checked after this handoff.
 - Late-night estimates where the shop's hours aren't in the delivery rule: Monta&Go at 22:30 says "by 01:30" (it delivers until 01:00); Lilat at 22:30 says "by 23:30" (its delivery hours aren't stated; branches close at 22:00).
 - Typo tolerance can mislead: "wreath" (no hit) matches "wheat" in a bouquet description.
 - The WhatsApp message ends "(sent via Agent-Ready Georgia)"; the product is now called Agora.
+
+- **Text first, cards last** (asked by the user, 28 Nov): the instructions, the `show_products` and `create_checkout` descriptions and their `next` notes now have the assistant research, read each pick with `get_product`, write its whole answer, and call `show_products` (or `create_checkout`) as the last step, so the cards, basket and order summary appear below the text. A chat client draws a tool's view where the call happens; the view itself didn't change.

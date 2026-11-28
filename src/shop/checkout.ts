@@ -261,7 +261,7 @@ export async function buildCheckout(products: Product[], merchants: Merchant[], 
     prepared_at: now.toISOString(),
     request: { delivery_area: a.delivery_area, deliver_at: a.deliver_at, recipient: a.recipient, card_message: a.card_message, note: a.note },
     next: [
-      "The buyer sees this as an order summary. Tell them the total, when it arrives, and how to finish (the shop's own checkout or the WhatsApp message). Nothing has been ordered or charged.",
+      "The buyer now sees this order summary below your text: it shows the totals, arrival, live checks and how to finish (the shop's own checkout or the WhatsApp message). Don't repeat it; end your reply, adding one short line only for what follows here. Nothing has been ordered or charged.",
       changed.length ? `Prices changed on the shop's site since our catalog read them: ${changed.join("; ")}. Say so.` : "",
       problems.length ? "Some items can't be bought now (see problems): offer alternatives with search_catalog." : "",
       checkouts.some(c => (c.delivery.free_delivery_gap_gel ?? Infinity) <= 60) ? "Free delivery is within 60 ₾ for at least one shop (free_delivery_gap_gel): you may suggest one more item to reach it." : "",

@@ -62,7 +62,7 @@ Tick boxes as you go. Each milestone ends with something you can show.
 
 - [x] MCP Apps view (`src/shop/view.ts`): photo cards, product detail, checkout summary; follows the host theme; opens shop links through the host
 - [x] `show_products`: the final 3–5 picks, best first, shown below the research; search and product details stay text only
-- [x] The assistant writes a recommendation after the cards, using each pick's full tasting data
+- [x] The assistant writes its recommendation first (from each pick's full details via get_product), then shows the cards and basket as the last step of the reply
 - [x] Fixed-height photo box (no cropping in Safari); the view reports its own height
 - [x] Content-hashed view address, and older addresses still answered (survives cached connectors)
 

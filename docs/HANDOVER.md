@@ -59,7 +59,7 @@ Paste a Georgian shop's website into Claude, and minutes later any AI assistant 
 | **Health check** | `…run.app/health` → shops and product counts |
 | **Shops** | 8000 Vintages: **1,442 wines**, 972 in stock. Biblusi: **200 items** (76 books, 124 toys and other goods) |
 | **Works in** | Claude web, desktop and mobile (as a custom connector); Claude Code and Claude Desktop locally |
-| **Buyer experience** | Claude researches in text, then shows **3–5 best picks as product cards with photos** and writes a recommendation below them |
+| **Buyer experience** | Claude researches, writes its recommendation, then shows **3–5 best picks as product cards with photos and a basket** below the text |
 | **Onboarding** | Paste a shop's URL into Claude (admin MCP, local only) → analysis → recipe → test → import |
 | **Tested** | Official MCP Inspector (stdio and HTTP), smoke test, live tests in claude.ai, card rendering in a test host in light and dark mode |
 | **Code** | Private GitHub repo `Sandro-Gogaladze/agent-ready-georgia`, Node 24 + TypeScript, **zero dependencies** |
@@ -225,7 +225,7 @@ Only **MORE is LOVE** (Shopify) and **winedelivery.ge** (Wix) publish an agent-r
 | **MCP server, hosted** | Works in any MCP-capable assistant today. Browsing can't search 1,400 wines with exact stock in one call |
 | **Hand the buyer to the shop's checkout** | No license or payment risk, and the shop keeps its customer and margin. Agent payment is the next stage |
 | **Text research, cards only for final picks** | Cards on every search flooded the chat with 20 products and empty boxes. One `show_products` call keeps it to 3–5 cards, then advice |
-| **Claude writes a recommendation after the cards** | Cards alone aren't assistance. The tool returns full tasting data and asks for a comparison |
+| **Claude writes its recommendation first, cards last** | Cards alone aren't assistance, and the buyer should read the advice before the cards and basket. Claude reads each pick's details with get_product, writes the comparison, then calls show_products as the last step (28 Nov; before, the recommendation came after the cards) |
 | **Photos stay with the buyer** | Wine photos are 200–900 KB each, too big to send to Claude (~150k-character result limit). The shop's tasting data is more useful |
 | **Tell Claude each catalog's language** instead of a translation table | Claude adapts by itself if it has the facts. It only searched in Georgian because an early tool description told it to |
 | **Admin tools stay local** | They write data and fetch arbitrary sites; publishing them needs a login first |
