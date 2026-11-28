@@ -8,14 +8,19 @@
 //   GET  /health           status + catalog sizes
 //   GET  /merchants        merchant profiles (data/profiles.json), /merchants/<id> for one
 //   GET  /                 what this is and how to connect
+//   /pay/<order>[/done]    our payment pages: choose a bank, then the bank's approval; where the bank sends the buyer back
+//   /sandbox-bank/…        the test bank for trying payments (only when data/payments.json is in sandbox mode)
 //
-// Read-only: buyers' tools only. The admin tools are not served here.
+// Buyers' tools only. The admin tools are not served here.
 
 import { createServer, type IncomingMessage, type ServerResponse } from "node:http";
 import { createHandler } from "../mcp/rpc.ts";
 import { shopSpec } from "./spec.ts";
 import { loadMerchants, loadCatalog } from "../catalog/store.ts";
 import { loadProfiles } from "../catalog/profiles.ts";
+import { handleBank } from "../pay/bank.ts";
+import { paymentsOn, setPublicBase } from "../pay/config.ts";
+import { handlePay } from "../pay/pages.ts";
 
 const PORT = Number(process.env.PORT || 8787);
 const MAX_BODY = 1_000_000;
@@ -60,6 +65,9 @@ function baseUrl(req: IncomingMessage) {
 const server = createServer(async (req, res) => {
   const url = new URL(req.url || "/", "http://x");
   if (req.method === "OPTIONS") return send(res, 204);
+  // Payment approval links point back at whatever address this server was reached at.
+  setPublicBase(baseUrl(req));
+  if (paymentsOn() && (await handlePay(req, res, url) || await handleBank(req, res, url))) return;
 
   const m = url.pathname.match(/^\/(?:m\/([a-z0-9-]+)\/)?mcp\/?$/);
   if (m) {

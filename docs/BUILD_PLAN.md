@@ -77,6 +77,15 @@ Tick boxes as you go. Each milestone ends with something you can show.
 - [x] Reasons on cards, compare table, suggestion chips that continue the chat, fullscreen browse with filters
 - [x] Photos through a resizer (≈6 KB instead of ≈500 KB), with the original as fallback
 
+## M4.8 — Paying from a bank account (test bank) ✅
+
+- [x] Signed checkout per shop (`pay.token`): the amount comes from what the buyer saw, never from the conversation
+- [x] `start_payment` / `get_payment_status`, with one order per checkout, age and delivery-detail checks
+- [x] Test bank in NextGenPSD2 shape: approval page, test accounts (one with a low balance), test code, expiry, the shop's account and the orders it received
+- [x] Cards: delivery form, "Pay with your bank app", waiting / paid / not paid states, TEST MODE badge
+- [x] The rail: our payment page (`/pay/<order>`: choose a bank), the bank's approval, back to `/pay/<order>/done`; banks behind one interface; NextGenPSD2 client for real banks, tested against the test bank's API
+- [ ] Real provider (Flitt open banking, or our own payment-initiation registration with the NBG), a database for orders, merchant order notifications
+
 ## M5 — Language and smarts
 
 - [ ] Biblusi: `title_en` and English categories, translated at import time and marked `source.method: "inferred"`.

@@ -1,0 +1,11 @@
+{
+  "mode": "sandbox",
+  "about": "Test payments only. Payments go through a built-in test bank ('Sandbox Bank', bank code ZZ, which no real Georgian bank uses) with made-up accounts and balances: no real bank is contacted and no real money moves. A shop without an entry under 'merchants' gets a stable test account derived from its id. Set mode to \"off\" (or PAYMENTS=off) to hide payments.",
+  "bank": { "name": "Sandbox Bank", "code": "ZZ" },
+  "expiry_minutes": 15,
+  "test_buyers": [
+    { "name": "Test buyer Nino", "account": "1000000000000001", "balance_gel": 2500, "note": "enough money for any order" },
+    { "name": "Test buyer Giorgi", "account": "1000000000000002", "balance_gel": 30, "note": "low balance: try a payment that fails" }
+  ],
+  "merchants": {}
+}

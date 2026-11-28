@@ -7,7 +7,11 @@
 
 import { serveStdio } from "../mcp/stdio.ts";
 import { shopSpec } from "./spec.ts";
+import { paymentsOn } from "../pay/config.ts";
+import { startPaymentServer } from "../pay/pages.ts";
 
 const mIdx = process.argv.indexOf("--merchant");
 const scope = mIdx > 0 ? process.argv[mIdx + 1] : process.env.MERCHANT || undefined;
+// Payment pages need a browser address: serve them (and the test bank) on localhost.
+if (paymentsOn()) startPaymentServer(Number(process.env.PAY_PORT || 8790));
 serveStdio(shopSpec(scope));

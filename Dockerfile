@@ -10,7 +10,9 @@ COPY src/mcp ./src/mcp
 COPY src/catalog ./src/catalog
 COPY src/lib ./src/lib
 COPY src/importer ./src/importer
+COPY src/pay ./src/pay
 COPY data/merchants.json ./data/merchants.json
+COPY data/payments.json ./data/payments.json
 COPY data/catalog ./data/catalog
 COPY data/recipes ./data/recipes
 COPY data/profiles.json ./data/profiles.json

@@ -7,8 +7,12 @@ import { ToolError } from "../mcp/rpc.ts";
 import { buildCheckout } from "./checkout.ts";
 import { checkLiveAll } from "./live.ts";
 import { searchProducts } from "./search.ts";
+import { paymentStatus, startPayment } from "../pay/orders.ts";
 
 export interface Ctx { products: Product[]; merchants: Merchant[]; scope?: string }
+
+// How the recommendation should read, repeated in results because clients cache the server instructions.
+const WRITING = "Write it for a non-expert, in the buyer's language: short and plain, about 150–200 words. One sentence answering the request, one bullet per pick (linked name, price, shop, what it's like, who it suits), your top pick and why, then one line on delivery and how to buy. No tables, ids or technical words.";
 
 // What the cards need to know about a shop: its name, free delivery threshold in Tbilisi, 18+.
 function shopInfo(m: Merchant) {
@@ -60,7 +64,7 @@ export const TOOLS = {
         ...(hint ? { hint } : {}),
         // Repeated in every result because clients cache tool descriptions: the buyer should read
         // the answer first and see the cards below it, and a chat draws the cards where they're called.
-        ...(r.total ? { next: "Order of your reply: text first, cards last. Read your 3–5 picks with get_product (and get_merchant for delivery), write your whole recommendation, and only then call show_products as the very last step; write nothing after it." } : {}),
+        ...(r.total ? { next: "Order of your reply: text first, cards last. Read your 3–5 picks with get_product (and get_merchant for delivery), write your whole recommendation, and only then call show_products as the very last step; write nothing after it. " + WRITING } : {}),
       };
     },
   },
@@ -69,8 +73,8 @@ export const TOOLS = {
     description: "Show the buyer your 3–5 best picks as product cards (photo, price, stock, basket, link to the shop). Call it ONCE, as the LAST step of your reply, after you've written your whole recommendation (read each pick's details with get_product first): the cards appear below your text. Best first; not for intermediate searches. Write nothing after it.",
     inputSchema: { type: "object", required: ["ids"], properties: {
       ids: { type: "array", items: { type: "string" }, minItems: 1, maxItems: 5, description: "product ids from search_catalog, best first (3–5)" },
-      reasons: { type: "array", items: { type: "string" }, maxItems: 5, description: "one short line per id, same order, saying why it's a pick, shown on its card, e.g. 'Best value qvevri', 'Oldest vintage here', 'Peonies, in season'. At most ~40 characters each." },
-      heading: { type: "string", description: "short heading for the cards, e.g. 'Dry qvevri Saperavi under 50 ₾'" },
+      reasons: { type: "array", items: { type: "string" }, maxItems: 5, description: "one short line per id, same order, saying why it's a pick, shown on its card, in the buyer's language and plain words, e.g. 'Best value', 'Oldest vintage here', 'Peonies, in season'. At most ~40 characters each." },
+      heading: { type: "string", description: "short heading for the cards, in the buyer's language, e.g. 'Dry red wines under 50 ₾'" },
       layout: { type: "string", enum: ["cards", "compare"], description: "'compare' shows the picks side by side, attribute by attribute (use it when the buyer asks to compare); default 'cards'" },
       search: { type: "object", description: "the search_catalog arguments that found these picks (query, merchant_id, category, min_price, max_price), so the buyer can browse all the matches" } } },
     run(ctx: Ctx, a: any) {
@@ -123,7 +127,7 @@ export const TOOLS = {
       const p = ctx.products.find(x => x.id === a.id);
       if (!p) throw new ToolError("NOT_FOUND", `No product ${a.id}`);
       return { ...p, merchant_name: ctx.merchants.find(m => m.id === p.merchant_id)?.name,
-        next: "When you've read your picks, write your whole recommendation, then call show_products as the very last step (the cards appear below your text)." };
+        next: "When you've read your picks, write your whole recommendation, then call show_products as the very last step (the cards appear below your text). " + WRITING };
     },
   },
 
@@ -159,7 +163,30 @@ export const TOOLS = {
     openWorld: true,
     run: (ctx: Ctx, a: any) => buildCheckout(ctx.products, ctx.merchants, a),
   },
-} satisfies Record<string, { description: string; inputSchema: any; openWorld?: boolean; run: (ctx: Ctx, a: any) => any }>;
+
+  // Paying from the buyer's bank account (open banking). Listed only when payments are on (data/payments.json).
+  start_payment: {
+    description: "Pay one shop from the buyer's bank account (open banking): creates the order and returns approve_url, a payment page where the BUYER chooses their bank (if more than one is connected) and approves the payment there; the money goes straight from their account to the shop's, and the bank sends them back to a 'paid' page. Use the shop's pay.token from create_checkout (pay.available must be true), unchanged. Needs the buyer's name, phone and delivery address for the shop: ask if you don't have them, never invent them. Alcohol shops: only pass age_confirmed true if the buyer said they're 18 or older. The buyer sees the approval button and the payment status in a card below your text. Calling it again with the same token returns the same order. Never ask for card numbers, bank logins or one-time codes.",
+    inputSchema: { type: "object", required: ["checkout_token", "payer"], properties: {
+      checkout_token: { type: "string", description: "pay.token of one shop from create_checkout" },
+      payer: { type: "object", required: ["name", "phone", "address"], description: "who the shop delivers to and calls", properties: { name: { type: "string" }, phone: { type: "string" }, address: { type: "string", description: "delivery address, with city" } } },
+      deliver_at: { type: "string", description: "when, in the buyer's words" },
+      note: { type: "string", description: "anything else for the shop (card text for flowers, etc.)" },
+      age_confirmed: { type: "boolean", description: "alcohol shops: true only if the buyer confirmed they're old enough" } } },
+    openWorld: true,
+    writes: true,
+    run: (ctx: Ctx, a: any) => startPayment(ctx.products, ctx.merchants, a),
+  },
+
+  get_payment_status: {
+    description: "Whether the buyer has approved a payment started with start_payment: awaiting approval, paid (with the bank's reference), or failed/declined/expired and why.",
+    inputSchema: { type: "object", required: ["order_id"], properties: { order_id: { type: "string", description: "from start_payment, e.g. ORD-1A2B3C4D" } } },
+    run: (_ctx: Ctx, a: any) => paymentStatus(a.order_id),
+  },
+} satisfies Record<string, { description: string; inputSchema: any; openWorld?: boolean; writes?: boolean; run: (ctx: Ctx, a: any) => any }>;
+
+/** Tools that exist only when payments are on. */
+export const PAYMENT_TOOLS = new Set(["start_payment", "get_payment_status"]);
 
 // The search a set of picks came from, with how many matches it has, for the cards' "See all".
 function searchEcho(ctx: Ctx, s: any) {

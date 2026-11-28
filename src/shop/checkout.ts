@@ -6,6 +6,9 @@
 import type { DeliveryRule, Merchant, Product } from "../catalog/schema.ts";
 import { ToolError } from "../mcp/rpc.ts";
 import { checkLiveAll, type LiveCheck } from "./live.ts";
+import { merchantAccount, paymentsConfig, paymentsOn } from "../pay/config.ts";
+import { formatIban } from "../pay/iban.ts";
+import { signCheckout } from "../pay/orders.ts";
 
 export interface CheckoutArgs {
   items: { id: string; quantity?: number }[];
@@ -180,6 +183,26 @@ function whatsappDraft(m: Merchant, lines: { title: string; quantity: number; un
   return { url: `https://wa.me/${digits}?text=${encodeURIComponent(text)}`, phone: `+${digits}`, text };
 }
 
+// --- Paying from a bank account (open banking) -------------------------------------------------
+
+// A shop can be paid when the whole amount is known: delivery priced, and above the shop's minimum.
+// The token signs exactly this order; start_payment only accepts it unchanged.
+function payOption(mid: string, m: Merchant | undefined, items: { id: string; quantity: number; unit_price: { amount: number } }[], delivery: DeliveryQuote | null) {
+  if (!m) return { available: false, reason: "Unknown shop" };
+  if (!delivery) return { available: false, reason: "Choose a delivery city first" };
+  if (delivery.cost_gel == null) return { available: false, reason: "The shop confirms the delivery cost first; pay on their site" };
+  if (delivery.below_minimum_gel) return { available: false, reason: `Below the shop's minimum for delivery: add ${delivery.below_minimum_gel.toFixed(2)} ₾ more` };
+  const subtotal = round(items.reduce((s, i) => s + i.unit_price.amount * i.quantity, 0));
+  const total = round(subtotal + delivery.cost_gel);
+  const signed = signCheckout(mid, items.map(i => ({ id: i.id, quantity: i.quantity, unit: i.unit_price.amount })), delivery.cost_gel, total);
+  const payee = merchantAccount(mid, m.name);
+  return {
+    available: true, method: "bank_app", amount: total, currency: "GEL", token: signed.token, expires_at: signed.expires_at,
+    payee: { name: payee.holder, iban: formatIban(payee.iban) },
+    ...(paymentsConfig().mode === "sandbox" ? { sandbox: true } : {}),
+  };
+}
+
 // --- The checkout itself ----------------------------------------------------------------------
 
 export async function buildCheckout(products: Product[], merchants: Merchant[], a: CheckoutArgs) {
@@ -248,6 +271,7 @@ export async function buildCheckout(products: Product[], merchants: Merchant[], 
       continue_urls: items.map(i => i.url),
       ...(m?.checkout?.cart_url ? { cart_url: m.checkout.cart_url } : {}),
       ...(draft ? { whatsapp_order: draft } : {}),
+      ...(paymentsOn() ? { pay: payOption(mid, m, items, delivery) } : {}),
       instructions: draft
         ? `Send the prepared WhatsApp message to ${m?.name} (they confirm and take payment), or open each link and order on the site.`
         : `Open each link, add the item(s) to the cart on ${m?.name ?? mid}'s site and pay there.${m?.checkout?.note ? " " + m.checkout.note : ""}`,
@@ -266,12 +290,13 @@ export async function buildCheckout(products: Product[], merchants: Merchant[], 
     prepared_at: now.toISOString(),
     request: { delivery_area: a.delivery_area, deliver_at: a.deliver_at, recipient: a.recipient, card_message: a.card_message, note: a.note },
     next: [
-      "The buyer now sees this order summary below your text: it shows the totals, arrival, live checks and how to finish (the shop's own checkout or the WhatsApp message). Don't repeat it; end your reply, adding one short line only for what follows here. Nothing has been ordered or charged.",
+      "The buyer now sees this order summary below your text: it shows the totals, arrival, live checks and how to finish (the shop's own checkout or the WhatsApp message). Don't repeat it; end your reply, adding one short, plain line in the buyer's language only for what follows here. Nothing has been ordered or charged.",
       changed.length ? `Prices changed on the shop's site since our catalog read them: ${changed.join("; ")}. Say so.` : "",
       problems.length ? "Some items can't be bought now (see problems): offer alternatives with search_catalog." : "",
       checkouts.some(c => (c.delivery.free_delivery_gap_gel ?? Infinity) <= 60) ? "Free delivery is within 60 ₾ for at least one shop (free_delivery_gap_gel): you may suggest one more item to reach it." : "",
       checkouts.some(c => c.delivery.below_minimum_gel) ? "At least one shop won't deliver an order this small (below_minimum_gel): say so, and suggest adding items or picking up." : "",
       checkouts.some(c => c.age_restricted) ? "Alcohol is 18+: the buyer confirms their age on the shop's site; never buy for a minor." : "",
+      checkouts.some(c => (c as any).pay?.available) ? "Each shop with pay.available can be paid from the buyer's bank app right in the order card" + (paymentsConfig().mode === "sandbox" ? " (TEST MODE: a test bank, no real money)" : "") + ". If the buyer asks you to pay instead, call start_payment per shop with its pay.token and their name, phone and delivery address (ask; never invent them)." : "",
     ].filter(Boolean).join(" "),
   };
 }

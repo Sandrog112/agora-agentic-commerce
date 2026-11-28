@@ -1,7 +1,8 @@
 <!doctype html>
 <!-- Test host for the product view (an MCP App), without a chat client.
-     Plays the host side of the MCP Apps protocol for three scenarios (5 wines with reasons, flowers in the compare layout,
-     a 3-shop checkout), proxies the view's tool calls to a shop server, and logs messages, context updates and links.
+     Plays the host side of the MCP Apps protocol for its scenarios (5 wines with reasons, flowers in the compare layout,
+     a 3-shop checkout with bank payments, and a payment the assistant starts, when the test bank is on), proxies the
+     view's tool calls to a shop server, and logs messages, context updates and links (approval links: open them yourself).
        PORT=8787 node src/shop/http.ts
        cd scripts && python3 -m http.server 8765      then open http://localhost:8765/view-harness.html
      Another server: http://localhost:8765/view-harness.html#https://<host>/mcp -->
@@ -27,6 +28,13 @@ const scenarios = [
   { label: "show_products — flowers, compare layout", tool: "show_products", args: { ids: flowers, heading: "Red roses in Tbilisi", layout: "compare", reasons: ["Classic, arrives in 90 min", "Biggest bouquet", "In a box"] } },
   { label: "create_checkout — wine + book + flowers to Vake", tool: "create_checkout", args: { items: [{ id: wines[0], quantity: 2 }, { id: books[0] }, { id: flowers[0] }], delivery_area: "Vake, Tbilisi", deliver_at: "today 19:00", card_message: "Happy birthday, Nino!" } },
 ];
+// When payments are on (test bank): the assistant starts a bank payment itself.
+const tools = (await rpc("tools/list", {})).tools.map(t => t.name);
+if (tools.includes("start_payment")) {
+  const co = JSON.parse((await rpc("tools/call", { name: "create_checkout", arguments: { items: [{ id: books[0] }], delivery_area: "Tbilisi", verify: false } })).content[0].text);
+  const token = co.checkouts?.[0]?.pay?.token;
+  if (token) scenarios.push({ label: "start_payment — the assistant starts a bank payment (test bank)", tool: "start_payment", args: { checkout_token: token, payer: { name: "Test Buyer", phone: "555000000", address: "Test street 1, Tbilisi" } } });
+}
 for (const s of scenarios) {
   const result = await rpc("tools/call", { name: s.tool, arguments: s.args });
   const wrap = Object.assign(document.createElement("div"), { className: "wrap" });

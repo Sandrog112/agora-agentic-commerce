@@ -4,6 +4,7 @@
 //   node scripts/smoke.ts --live    also re-checks prices on the shops' live pages
 
 import { spawn } from "node:child_process";
+import { buyerAccounts } from "../src/pay/config.ts";
 
 const LIVE = process.argv.includes("--live");
 const srv = spawn(process.execPath, ["src/shop/local.ts"], { stdio: ["pipe", "pipe", "inherit"] });
@@ -68,6 +69,39 @@ if (flower) {
   const fc = await tool("create_checkout", { items: [{ id: flower.id }], delivery_area: "Vake, Tbilisi", recipient: { name: "Test" }, card_message: "Happy birthday", verify: false });
   check(!!fc.checkouts?.[0]?.whatsapp_order?.url?.startsWith("https://wa.me/"), "florist order comes with a WhatsApp draft");
 }
+// Paying from a bank account, through the test bank (only when data/payments.json is in sandbox mode).
+if (tools.includes("start_payment")) {
+  console.log("\npayments (test bank)");
+  const pc = await tool("create_checkout", { items: [{ id: books.results[0].id }], delivery_area: "Tbilisi", verify: false });
+  const pay = pc.checkouts?.[0]?.pay;
+  check(pay?.available === true && typeof pay.token === "string", "checkout offers a signed bank payment");
+  const payer = { name: "Smoke test", phone: "555000000", address: "Vake, Tbilisi" };
+  const missing = await tool("start_payment", { checkout_token: pay.token, payer: { name: "Smoke test" } });
+  check(missing.ERROR?.error === "NEED_DETAILS", "a payment needs name, phone and address");
+  const forged = await tool("start_payment", { checkout_token: pay.token.slice(0, -4) + "AAAA", payer });
+  check(forged.ERROR?.error === "BAD_TOKEN", "a changed checkout is refused");
+  const sp = await tool("start_payment", { checkout_token: pay.token, payer });
+  check(sp.status === "awaiting_approval" && /\/pay\/ORD-[0-9A-F]{8}$/.test(sp.approve_url ?? "") && sp.amount?.amount === pay.amount, "the order waits for approval, for the checkout's total, with a link to our payment page");
+  // Follow the links as a browser would: our payment page → the bank's approval page → back to our "done" page.
+  const toBank = await fetch(sp.approve_url, { redirect: "manual" }).catch(() => null);
+  const bankUrl = toBank?.headers.get("location") ?? "";
+  check(toBank?.status === 302 && /\/sandbox-bank\/pay\//.test(bankUrl), "our payment page sends the buyer to the bank (one bank: no choice needed)");
+  const bankPage = await fetch(bankUrl).then(r => r.text()).catch(() => "");
+  check(bankPage.includes("Approve this payment?") && bankPage.includes(pay.amount.toFixed(2)), "the bank's approval page shows the amount");
+  const approve = await fetch(bankUrl, { method: "POST", body: new URLSearchParams({ action: "approve", account: buyerAccounts()[0].iban, code: "123456" }), redirect: "manual" }).catch(() => null);
+  const back = approve?.headers.get("location") ?? "";
+  check(approve?.status === 303 && back.endsWith(`/pay/${sp.order_id}/done`), "after approving, the bank sends the buyer back to our page");
+  const done = await fetch(back).then(r => r.text()).catch(() => "");
+  const st = await tool("get_payment_status", { order_id: sp.order_id });
+  check(done.includes("✓ Paid") && st.status === "paid" && !!st.bank_reference, "the shop is paid, on the page and for the assistant");
+  // The NextGenPSD2 client real banks will use, against the test bank's JSON API.
+  const { psd2Provider } = await import("../src/pay/psd2.ts");
+  const api = psd2Provider({ id: "api", kind: "psd2", name: "Test bank API", base_url: new URL(bankUrl).origin + "/sandbox-bank" });
+  const started = await api.initiate({ amount: 12.5, creditorIban: buyerAccounts()[1].iban, creditorName: "Test", reference: "smoke", endToEndId: "smoke", redirectUri: new URL(bankUrl).origin + "/pay/ORD-00000000/done", nokRedirectUri: new URL(bankUrl).origin + "/pay/ORD-00000000/done" }).catch((e: any) => ({ error: e.message }));
+  const apiStatus = "paymentId" in started ? await api.status(started.paymentId) : null;
+  check("scaRedirect" in started && apiStatus?.transactionStatus === "RCVD", "the NextGenPSD2 client starts a payment and reads its status");
+}
+
 if (LIVE) {
   const av = await tool("check_availability", { ids: ids.slice(0, 2) });
   check(av.checks?.every((c: any) => c.status !== "not_checked"), "live check reads the shop's pages");

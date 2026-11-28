@@ -21,6 +21,7 @@ The split: **judgment once per shop, code for the volume.** The onboarding assis
 | Folder | Part | Runs where |
 |---|---|---|
 | `src/shop/` | Shop MCP: the buyer tools (`tools.ts`), search (`search.ts`), checkout (`checkout.ts`), live page checks (`live.ts`), the card view (`view.ts` + `view.html`), one shop or all (`spec.ts`), served locally (`local.ts`) or over HTTP (`http.ts`) | Public: Cloud Run (Dockerfile) |
+| `src/pay/` | Paying from the buyer's bank account (open banking): orders and signed checkouts (`orders.ts`), our payment pages (`pages.ts`), the banks (`banks.ts`) and the NextGenPSD2 client for real ones (`psd2.ts`), the test bank (`bank.ts`, its look in `bank-pages.ts`), settings (`config.ts`), storage (`store.ts`), IBANs (`iban.ts`). See `docs/PAYMENTS.md` | Public, with the shop MCP |
 | `src/admin/` | Admin MCP: onboarding tools (`server.ts`) and site analysis (`analyze.ts`) | Private: operator's machine |
 | `src/importer/` | Recipe-driven importer (`recipe.ts`), background jobs (`jobs.ts`), terminal runner (`run.ts`) | Private |
 | `src/catalog/` | The catalog format (`schema.ts`) and file storage (`store.ts`) | Both |
@@ -126,9 +127,11 @@ JSON files for now. `store.ts` can be swapped for SQLite later without touching 
 | `check_availability` | Re-reads products' pages on the shop's own site now and compares price and stock with the catalog |
 | `get_product` | Every field of one product |
 | `get_merchant` | Delivery, payment, age rules, policies, plus catalog size, top categories and the attribute keys you can filter on |
-| `create_checkout` | Merges repeated items, re-checks every item's price and stock on the shop's live page, groups by shop, quotes delivery for the buyer's city or Tbilisi district (in English or Georgian: free-delivery thresholds, per-bottle tiers, countrywide rules), estimates arrival in Tbilisi time from the shop's terms and cutoffs, totals across shops, and returns `status: requires_escalation`, `continue_urls` (the shop's product pages, where the buyer pays) and, for shops that take orders on WhatsApp, a ready-written order (`whatsapp_order`) the buyer sends themselves |
+| `create_checkout` | Merges repeated items, re-checks every item's price and stock on the shop's live page, groups by shop, quotes delivery for the buyer's city or Tbilisi district (in English or Georgian: free-delivery thresholds, per-bottle tiers, countrywide rules), estimates arrival in Tbilisi time from the shop's terms and cutoffs, totals across shops, and returns `status: requires_escalation`, `continue_urls` (the shop's product pages, where the buyer pays) and, for shops that take orders on WhatsApp, a ready-written order (`whatsapp_order`) the buyer sends themselves. When payments are on, each shop also gets `pay`: a signed token for exactly that order, or why it can't be paid yet |
+| `start_payment` | Only when payments are on. Turns one shop's `pay.token` plus the buyer's name, phone and address into an order; returns `approve_url`, our payment page, where the buyer chooses their bank (when more than one is connected) and approves the payment to the shop's account. Refuses a changed or expired token, missing details, and alcohol without `age_confirmed`. The same token returns the same order |
+| `get_payment_status` | Only when payments are on. Awaiting approval, paid (bank reference), or failed / declined / expired and why |
 
-Names follow the UCP shopping vocabulary. Every tool is marked read-only; `create_checkout` and `check_availability` are also marked open-world, because they read the shop's live pages (through the polite fetcher, cached for five minutes). Each merchant records its `catalog_language` (the language of the imported titles). The server instructions list it per shop, so the assistant searches in the catalog's language rather than the buyer's, and an empty search returns a `hint` saying which language to use. Both transports pass the official MCP Inspector.
+Names follow the UCP shopping vocabulary. Every tool except `start_payment` is marked read-only (so clients ask before starting a payment); `create_checkout` and `check_availability` are also marked open-world, because they read the shop's live pages (through the polite fetcher, cached for five minutes). Each merchant records its `catalog_language` (the language of the imported titles). The server instructions list it per shop, so the assistant searches in the catalog's language rather than the buyer's, and an empty search returns a `hint` saying which language to use. Both transports pass the official MCP Inspector.
 
 ### Product cards in the chat (MCP Apps)
 
@@ -146,6 +149,8 @@ The cards are interactive, using what the host allows (the view checks the host'
 
 Photos come through a resizer (wsrv.nl: about 6 KB instead of 500 KB), falling back to the shop's original if it fails.
 
+**Paying from the bank app** (when payments are on; today a test bank, see `docs/PAYMENTS.md`). The order summary gets a "Delivery details" form (name, phone, address) and, per shop, "Pay N ₾ with your bank app": the view calls `start_payment`, opens our payment page (`/pay/<order>`: choose a bank, then that bank's approval page, then back to `/pay/<order>/done`), then follows `get_payment_status` every 2.5 s (and at once when the buyer comes back to the tab) until the card shows "✓ Paid … to <shop>" with the bank reference, or "Not paid" and why, with "Try again". Paid shops' items leave the basket, and the assistant is told through `ui/update-model-context`. When the assistant calls `start_payment` itself, the card shows just that payment with "Approve in your bank ↗". A "TEST MODE" badge marks every payment while the test bank is on.
+
 Both point at one view, `ui://georgian-shops/products-<hash>` (`src/shop/view.ts` serves `src/shop/view.html`; the hash covers the HTML and the CSP's allowed sites, so a design change or a new shop's image host gives a new address and clients never reuse a stale cached copy), and return `structuredContent`. The view loads the official MCP Apps client (`@modelcontextprotocol/ext-apps`, pinned) from unpkg. Its CSP allows only that host, the photo resizer and the shops' image hosts, worked out from the catalog. The photo box has a fixed height so whole bottles and covers fit in every browser. The view follows the host's theme and fonts, opens links through the host (`ui/open-link`), and reports its height after each render. Assistants without MCP Apps support get the same data as text.
 
 ## 7. Hosting
@@ -155,7 +160,8 @@ Both point at one view, `ui://georgian-shops/products-<hash>` (`src/shop/view.ts
 - `POST /mcp`: all shops;
 - `POST /m/<id>/mcp`: one shop;
 - `GET /merchants`: all merchant profiles (`data/profiles.json`), `GET /merchants/<id>` for one, for the onboarding dashboard;
-- `GET /health` and `GET /`.
+- `GET /health` and `GET /`;
+- `/pay/<order>` and `/pay/<order>/done`: our payment pages; `/sandbox-bank/…`: the test bank's pages and JSON API. Only when `data/payments.json` is in sandbox mode. Locally, `local.ts` serves them on `localhost:8790` (`PAY_PORT`; the next free port if it's taken).
 
 It's deployed to Google Cloud Run from this repo's `Dockerfile`. See `docs/HOSTING.md`.
 
@@ -163,6 +169,6 @@ It's deployed to Google Cloud Run from this repo's `Dockerfile`. See `docs/HOSTI
 
 - Public pages only; robots.txt obeyed; slow and cached.
 - No private app APIs without the shop's permission.
-- No payment handling: the buyer pays on the shop's site.
+- We never hold the buyer's money or see card or bank details: the buyer pays on the shop's site, or approves a payment in their own bank that goes straight to the shop's account (today only with the test bank).
 - Alcohol: `age_restricted` carried into checkout.
 - Never invent data: missing fields stay missing.

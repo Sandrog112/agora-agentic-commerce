@@ -41,6 +41,11 @@ npx @modelcontextprotocol/inspector --cli http://localhost:8787/mcp --transport 
 
 **For the demo:** in the service's settings, set **Minimum instances = 1** so the first request isn't a cold start. That costs a few dollars a month; set it back to 0 afterwards.
 
+**For test payments (the test bank, `docs/PAYMENTS.md`):** in Cloud Run → the service → **Edit & deploy new revision**:
+- **Maximum instances = 1** (Containers → Revision scaling): test payments are kept in a file on the instance, and a second instance wouldn't see them;
+- **Variables & secrets → add `PAY_SECRET`** with a long random value (e.g. from `openssl rand -hex 32`), so checkouts and payments stay valid across restarts.
+A new deploy or restart clears test payments; that's expected for the test bank.
+
 The console's wording changes from time to time; the steps stay the same.
 
 ## Other hosts

@@ -18,6 +18,7 @@
   * { box-sizing: border-box; }
   html, body { margin: 0; background: transparent; color: var(--fg); font: 14px/1.4 var(--font-sans, system-ui, -apple-system, "Segoe UI", sans-serif); }
   button, input, select { font: inherit; color: inherit; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   #root { padding: 4px 2px 8px; }
   .full #root { padding: 12px 16px 80px; max-width: 1100px; margin: 0 auto; }
 
@@ -42,10 +43,12 @@
   .reason { color: var(--accent); font-size: 12px; font-weight: 600; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
   .title { font-weight: 600; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
   .meta { color: var(--muted); font-size: 12px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .seller { color: var(--muted); font-size: 12px; }
+  .seller b { color: var(--fg); font-weight: 600; }
   .row { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-top: auto; padding-top: 4px; }
   .price { font-weight: 700; font-size: 15px; white-space: nowrap; }
   .badge { font-size: 11px; padding: 2px 7px; border-radius: 999px; border: 1px solid var(--line); white-space: nowrap; }
-  .badge.in { color: var(--ok); border-color: color-mix(in srgb, var(--ok) 45%, transparent); }
+  .badge.in { color: var(--ok); border-color: transparent; padding-right: 0; }
   .badge.out { color: var(--no); border-color: color-mix(in srgb, var(--no) 45%, transparent); }
   .actions { display: flex; gap: 6px; margin-top: 6px; }
   .btn { padding: 6px 10px; border-radius: 8px; border: 1px solid var(--line); background: transparent; cursor: pointer; font-weight: 600; white-space: nowrap; }
@@ -59,11 +62,15 @@
   .stepper { flex: 1; display: flex; align-items: center; justify-content: space-between; border: 1px solid color-mix(in srgb, var(--accent) 55%, transparent); border-radius: 8px; }
   .stepper button { border: 0; background: transparent; width: 30px; height: 30px; cursor: pointer; font-size: 16px; }
   .stepper span { font-weight: 700; }
-  .link { border: 0; background: transparent; padding: 0; color: var(--accent); cursor: pointer; font-size: 12px; text-align: left; }
+  .link { border: 0; background: transparent; padding: 0; color: var(--accent); cursor: pointer; font-size: 13px; text-align: left; }
   .link:hover { text-decoration: underline; }
-  .links { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 8px; margin-top: 2px; }
-  .links .link { white-space: nowrap; }
+  .link[disabled] { color: var(--muted); cursor: not-allowed; text-decoration: none; }
+  .links { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 8px; margin-top: 4px; }
+  .links .link { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
   .small { font-size: 12px; color: var(--muted); }
+  /* Plain-language "how this works" line, under the cards and at the top of the order. */
+  .info { font-size: 13px; color: var(--muted); padding: 8px 12px; border-radius: 10px; background: var(--tint); margin: 10px 0 0; }
+  .info b { color: var(--fg); font-weight: 600; }
   .empty { color: var(--muted); padding: 8px 2px; }
   .spin { display: inline-block; width: 12px; height: 12px; border: 2px solid var(--line); border-top-color: var(--fg); border-radius: 50%; animation: s 0.8s linear infinite; vertical-align: -2px; margin-right: 6px; }
   @keyframes s { to { transform: rotate(360deg); } }
@@ -109,6 +116,13 @@
   .shop-actions { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
   .problems { border: 1px solid color-mix(in srgb, var(--no) 40%, transparent); color: var(--no); border-radius: 12px; padding: 8px 12px; margin-bottom: 10px; font-size: 13px; }
   .grand { border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; background: var(--tint); margin-bottom: 8px; }
+  /* Paying from the bank app */
+  .test { display: inline-block; vertical-align: 2px; margin-left: 4px; font-size: 10px; font-weight: 700; letter-spacing: .04em; color: var(--warn); border: 1px solid color-mix(in srgb, var(--warn) 50%, transparent); border-radius: 999px; padding: 1px 7px; }
+  .paybox { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; margin-top: 8px; background: var(--tint); }
+  .paybox.ok { border-color: color-mix(in srgb, var(--ok) 45%, transparent); background: color-mix(in srgb, var(--ok) 8%, transparent); }
+  .paybox.ok b { color: var(--ok); }
+  .paybox.no { border-color: color-mix(in srgb, var(--no) 40%, transparent); }
+  .paybox.no b { color: var(--no); }
   details summary { cursor: pointer; font-size: 12px; color: var(--muted); }
   .form { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 8px; }
   .form input { padding: 6px 8px; border-radius: 8px; border: 1px solid var(--line); background: transparent; min-width: 0; }
@@ -134,6 +148,8 @@
   const open = (url) => app.openLink({ url }).catch(() => window.open(url, "_blank", "noopener"));
   const time = (iso) => { try { return new Date(iso).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", hourCycle: "h23" }); } catch { return ""; } };
   const quote = (s) => "“" + s + "”";
+  const host = (url) => { try { return new URL(url).hostname.replace(/^www\./, ""); } catch { return ""; } };
+  const shopName = (r, d) => (d && d.shops && d.shops[r.merchant_id]) || r.merchant_name || r.merchant_id;
   // Smaller photos load much faster than the shops' full-size originals; fall back to the original if the resizer fails.
   const thumb = (src, w) => "https://wsrv.nl/?url=" + encodeURIComponent(src) + "&w=" + w + "&h=" + w + "&fit=inside&we&output=webp&q=82";
   const img = (src, alt, w = 340) => {
@@ -161,7 +177,8 @@
   const ask = (text) => app.sendMessage({ role: "user", content: [{ type: "text", text }] }).catch(() => {});
 
   // ---------- state ----------
-  const S = { view: null, prev: null, layout: "cards", area: "Tbilisi", ageOk: {}, browse: null, busy: "" };
+  // pay: delivery details typed once (kept in memory only), and each shop's payment by merchant id.
+  const S = { view: null, prev: null, layout: "cards", area: "Tbilisi", ageOk: {}, browse: null, busy: "", pay: { details: {}, orders: {}, error: "" } };
   const AREAS = ["Tbilisi", "Batumi", "Kutaisi", "Rustavi", "Gori", "Zugdidi", "Telavi", "Mtskheta", "Other region of Georgia"];
 
   // ---------- basket (kept in this view; shared with the other card views when the browser allows) ----------
@@ -212,24 +229,26 @@
     const hint = near.find((x) => x.gap > 0) || near.find((x) => x.gap <= 0);
     const areaSel = el("select", { title: "Deliver to", onchange: (e) => { S.area = e.target.value; saveBasket(); draw(); } },
       ...AREAS.map((a) => el("option", { value: a, textContent: a, selected: a === S.area })));
+    const shops = Object.values(byShop).map((x) => x.shop);
     return el("div", { className: "bar" },
       el("div", { className: "bar-main" },
-        el("div", {}, el("b", { textContent: "Basket · " + count + " item" + (count === 1 ? "" : "s") }), el("span", { className: "small", textContent: "  " + Object.values(byShop).map((x) => x.shop).join(", ") })),
+        el("div", {}, el("b", { textContent: "Your basket · " + count + " item" + (count === 1 ? "" : "s") }),
+          el("div", { className: "small", textContent: shops.length === 1 ? "from " + shops[0] : "from " + shops.length + " shops: " + shops.join(", ") })),
         el("span", { className: "price", textContent: gel(basketSum()) })),
       hint ? el("div", {},
         el("div", { className: "progress" }, el("span", { style: "width:" + Math.min(100, Math.round((hint.sum / hint.free) * 100)) + "%" })),
         el("div", { className: "small", style: "margin-top:3px", textContent: hint.gap > 0 ? "Add " + gel(hint.gap) + " more at " + hint.shop + " for free delivery in Tbilisi" : "Free delivery in Tbilisi from " + hint.shop })) : null,
       el("div", { className: "bar-actions" },
-        el("span", { className: "small", textContent: "Deliver to" }), areaSel,
+        el("label", { className: "small", style: "display:flex;gap:6px;align-items:center" }, "Deliver to", areaSel),
         el("span", { style: "flex:1" }),
-        el("button", { className: "btn small", textContent: "Clear", onclick: () => { basket.clear(); saveBasket(); draw(); } }),
-        (can.tools() || can.message()) ? el("button", { className: "btn primary", textContent: S.busy === "checkout" ? "Checking…" : "Checkout", disabled: S.busy === "checkout", onclick: checkoutBasket }) : null));
+        el("button", { className: "btn small", textContent: "Empty basket", onclick: () => { basket.clear(); saveBasket(); draw(); } }),
+        (can.tools() || can.message()) ? el("button", { className: "btn primary", title: "See delivery, the total and how to pay. Nothing is charged.", textContent: S.busy === "checkout" ? "Checking prices…" : "Review order →", disabled: S.busy === "checkout", onclick: checkoutBasket }) : null));
   }
 
   async function checkoutBasket() {
     const items = basketList().map((i) => ({ id: i.id, quantity: i.qty }));
     const area = S.area.startsWith("Other region") ? "regions of Georgia" : S.area;
-    if (!can.tools()) return ask("Please prepare checkout for my basket: " + basketList().map((i) => i.qty + " × " + i.title).join(", ") + ". Deliver to " + area + ".");
+    if (!can.tools()) return ask("Please prepare my order for the basket: " + basketList().map((i) => i.qty + " × " + i.title).join(", ") + ". Deliver to " + area + ".");
     S.busy = "checkout"; draw();
     try {
       const d = parse(await app.callServerTool({ name: "create_checkout", arguments: { items, delivery_area: area } }));
@@ -253,8 +272,10 @@
   function go(v) { if (S.view && v.kind !== S.view.kind) S.prev = S.view; S.view = v; draw(); }
   function back() { S.view = S.prev && S.prev !== S.view ? S.prev : S.view; S.prev = null; draw(); }
 
+  // Brand only when the title doesn't already say it ("Ethno" in "Ethno Wine Saperavi…").
   function metaLine(r) {
-    return [r.brand, short(r.details)].filter(Boolean).join(" · ");
+    const brand = r.brand && !String(r.title).toLowerCase().includes(String(r.brand).toLowerCase()) ? r.brand : "";
+    return [brand, short(r.details)].filter(Boolean).join(" · ");
   }
 
   function stepper(r, q, d) {
@@ -264,53 +285,65 @@
       el("button", { textContent: "+", title: "One more", onclick: () => setQty(r, q + 1, d) }));
   }
 
+  // One card: why it's a pick, what it is, who sells it, the price, one button, one link to the shop.
   function card(r, i, d) {
     const inB = basket.get(r.id);
-    const shop = (d.shops && d.shops[r.merchant_id]) || r.merchant_id;
+    const shop = shopName(r, d);
+    const site = host(r.url) || shop;
+    const meta = metaLine(r);
     return el("div", { className: "card" + (inB ? " inb" : "") },
       d.picks && i === 0 && d.results.length > 1 ? el("span", { className: "top", textContent: "Top pick" }) : null,
-      el("div", { className: "pic", title: "Open on " + shop, onclick: () => open(r.url) }, img(r.image, r.title)),
+      el("div", { className: "pic", title: "Open on " + site, onclick: () => open(r.url) }, img(r.image, r.title)),
       el("div", { className: "body" },
         r.reason ? el("div", { className: "reason", textContent: r.reason }) : null,
         el("div", { className: "title", textContent: r.title, title: r.title }),
-        el("div", { className: "meta", textContent: metaLine(r) || shop }),
+        meta ? el("div", { className: "meta", textContent: meta }) : null,
+        el("div", { className: "seller", title: "Sold by " + shop }, "Sold by ", el("b", { textContent: shop })),
         el("div", { className: "row" }, el("span", { className: "price", textContent: money(r.price) }), badge(r.in_stock)),
         el("div", { className: "actions" },
-          r.in_stock === false ? el("span", { className: "small", style: "flex:1", textContent: "Sold out" })
+          r.in_stock === false ? el("span", { className: "small", style: "flex:1", textContent: "Sold out at the shop" })
             : inB ? stepper(r, inB.qty, d)
             : el("button", { className: "btn grow", textContent: "Add to basket", onclick: () => setQty(r, 1, d) })),
         el("div", { className: "links" },
-          el("button", { className: "link", title: "Open on " + shop, textContent: "View in shop ↗", onclick: () => open(r.url) }),
-          can.message() && d.picks ? el("button", { className: "link", textContent: "Why this?", onclick: () => ask("Tell me more about " + quote(r.title) + ": why is it a good pick for me?") }) : null)));
+          el("button", { className: "link", title: "Opens the product page on " + site, textContent: "View in shop ↗", onclick: () => open(r.url) }))));
   }
 
   function chips(d) {
     if (!can.message() || !d.results.length) return null;
     const cats = new Set(d.results.flatMap((r) => r.category || []));
     const first = d.results[0], second = d.results[1];
+    // At most three next steps: fewer choices are easier to pick from.
     const list = [];
-    if (second) list.push(["Compare the top two", "Compare " + quote(first.title) + " and " + quote(second.title) + " for me. Which should I choose?"]);
-    list.push(["Something cheaper", "Show me similar options that cost less."]);
+    if (second) list.push(["Which one should I choose?", "Compare " + quote(first.title) + " and " + quote(second.title) + " for me. Which should I choose?"]);
     if (cats.has("wine")) list.push(["What food goes with these?", "What food goes with these wines?"]);
-    if (cats.has("flowers")) list.push(["Can it arrive today?", "Can the top pick be delivered today? To which areas, by when and for how much?"]);
-    if (cats.has("books")) list.push(["Who is it for?", "Who would enjoy the top pick most, and is it right for my age group?"]);
-    list.push(["More like the top pick", "Show me more like " + quote(first.title) + "."]);
-    return el("div", { className: "chips" }, ...list.map(([t, msg]) => el("button", { className: "chip", textContent: t, onclick: () => ask(msg) })));
+    else if (cats.has("flowers")) list.push(["Can it arrive today?", "Can the top pick be delivered today? To which areas, by when and for how much?"]);
+    else if (cats.has("books")) list.push(["Who is it for?", "Who would enjoy the top pick most, and is it right for my age group?"]);
+    list.push(["Cheaper options", "Show me similar options that cost less."]);
+    if (list.length < 3) list.push(["More like the top pick", "Show me more like " + quote(first.title) + "."]);
+    return el("div", { className: "chips" }, ...list.slice(0, 3).map(([t, msg]) => el("button", { className: "chip", textContent: t, onclick: () => ask(msg) })));
   }
 
   function picksView(d) {
-    const names = [...new Set(d.results.map((r) => (d.shops && d.shops[r.merchant_id]) || r.merchant_id))];
+    const names = [...new Set(d.results.map((r) => shopName(r, d)))];
     const total = d.search && d.search.total;
+    const n = d.results.length;
+    const from = names.length === 1 ? "from " + names[0] : "from " + names.length + " shops";
     const head = el("div", { className: "head" },
       el("div", {},
         el("div", { className: "h-title", textContent: d.heading || (d.picks ? "Top picks" : d.count + " products") }),
-        el("div", { className: "h-sub", textContent: names.join(", ") + (total && total > d.results.length ? " · " + total + " matches in all" : "") })),
+        el("div", { className: "h-sub", title: names.join(", "), textContent: n + (n === 1 ? " pick " : " picks ") + from + (total && total > n ? " · " + total + " matches in all" : "") })),
       el("div", { className: "h-actions" },
         d.results.length > 1 ? el("div", { className: "seg" },
           el("button", { className: S.layout === "cards" ? "on" : "", textContent: "Cards", onclick: () => { S.layout = "cards"; draw(); } }),
           el("button", { className: S.layout === "compare" ? "on" : "", textContent: "Compare", onclick: () => { S.layout = "compare"; draw(); } })) : null,
         can.tools() ? el("button", { className: "btn small", textContent: total && total > d.results.length ? "See all " + total + " →" : "Browse →", onclick: () => openBrowse(d) }) : null));
-    return [head, S.layout === "compare" ? compare(d) : el("div", { className: "row-cards" }, ...d.results.map((r, i) => card(r, i, d))), chips(d)];
+    return [head, S.layout === "compare" ? compare(d) : el("div", { className: "row-cards" }, ...d.results.map((r, i) => card(r, i, d))), chips(d), howItWorks()];
+  }
+
+  // Until something is in the basket, say in one line what the basket is for and that nothing is charged here.
+  function howItWorks() {
+    if (basket.size || !(can.tools() || can.message())) return null;
+    return el("div", { className: "info" }, el("b", { textContent: "Add to basket" }), " to see delivery and the total. Nothing is charged here: you pay on the shop's own website.");
   }
 
   // Side by side, with the rows where the picks differ in bold.
@@ -339,7 +372,8 @@
     if (l.status === "confirmed") return el("div", { className: "live ok", textContent: "✓ In stock at this price on " + l.source + (l.checked_at ? ", checked " + time(l.checked_at) : "") });
     if (l.status === "price_changed") return el("div", { className: "live warn", textContent: "Price now " + gel(i.unit_price.amount) + " on " + l.source + " (was " + gel(l.was) + ")" });
     if (l.status === "out_of_stock") return el("div", { className: "live no", textContent: "Sold out on " + l.source });
-    return el("div", { className: "live small", textContent: "Couldn't check live (" + (l.reason || "no answer") + ")" });
+    // The technical reason stays in the tooltip; the buyer just needs to know the price may be older.
+    return el("div", { className: "live small", title: l.reason || "", textContent: "Couldn't check " + (l.source || "the shop's site") + " just now" + (i.price_read_at ? "; price from " + new Date(i.price_read_at).toLocaleDateString() : "") });
   }
 
   function shopBlock(c, d) {
@@ -348,6 +382,7 @@
     const host = c.website ? c.website.replace(/^https?:..(www.)?/, "") : "";
     const gap = del.free_delivery_gap_gel;
     const openAll = async () => { for (const u of c.continue_urls || c.items.map((i) => i.url)) await open(u); };
+    const n = c.items.length;
     return el("div", { className: "shop" },
       el("div", { className: "shop-head" }, el("div", { className: "title", textContent: c.merchant }), el("span", { className: "small", textContent: host })),
       ...c.items.map((i) => el("div", { className: "line" },
@@ -356,25 +391,153 @@
           el("div", { textContent: i.title }),
           el("div", { className: "small", textContent: i.quantity + " × " + money(i.unit_price) + " = " + gel(i.line_total) }),
           liveLine(i)),
-        el("button", { className: "btn small", textContent: "Open", disabled: gated, onclick: () => open(i.url) }))),
+        // With one item the big button below opens the same page; a second link would only confuse.
+        n > 1 ? el("button", { className: "link", textContent: "Open ↗", disabled: gated, title: gated ? "Confirm your age below first" : "Opens this product on " + (host || c.merchant), onclick: () => open(i.url) }) : null)),
       el("div", { style: "margin-top:6px" },
         el("div", { className: "sum" }, el("span", { textContent: "Items" }), el("span", { textContent: gel(c.subtotal.amount) })),
         el("div", { className: "sum" },
           el("span", {}, "Delivery" + (del.area && del.area !== "not given" ? " · " + del.area : ""), del.arrives ? el("span", { className: "small", textContent: " · arrives " + del.arrives + " (estimate)" }) : null),
-          el("span", { textContent: del.cost_gel === 0 ? "Free" : del.cost_gel == null ? "to confirm" : gel(del.cost_gel) })),
+          el("span", { textContent: del.cost_gel === 0 ? "Free" : del.cost_gel == null ? "Shop will confirm" : gel(del.cost_gel) })),
         del.cost_gel == null && del.cost_note ? el("div", { className: "small", textContent: del.cost_note }) : null,
         del.below_minimum_gel ? el("div", { className: "small", style: "color:var(--warn)", textContent: "Below the shop's minimum for delivery: add " + gel(del.below_minimum_gel) + " more, or pick up" }) : null,
-        gap ? el("div", { style: "margin:4px 0" }, el("div", { className: "progress" }, el("span", { style: "width:" + Math.round((c.subtotal.amount / del.free_over_gel) * 100) + "%" })), el("div", { className: "small", style: "margin-top:3px", textContent: "Add " + gel(gap) + " more for free delivery" })) : null,
+        // One "add more" message at a time: the shop's minimum matters more than free delivery.
+        gap && !del.below_minimum_gel ? el("div", { style: "margin:4px 0" }, el("div", { className: "progress" }, el("span", { style: "width:" + Math.round((c.subtotal.amount / del.free_over_gel) * 100) + "%" })), el("div", { className: "small", style: "margin-top:3px", textContent: "Add " + gel(gap) + " more for free delivery" })) : null,
         el("div", { className: "sum total" }, el("span", { textContent: "Total" + (c.total.delivery_included ? "" : " (without delivery)") }), el("span", { textContent: gel(c.total.amount) }))),
       del.other_options && del.other_options.length ? el("details", {}, el("summary", { textContent: "Other delivery options" }), ...del.other_options.map((o) => el("div", { className: "small", textContent: o }))) : null,
       c.requires_age_confirmation ? el("label", { className: "gate" },
         el("input", { type: "checkbox", checked: !!S.ageOk[c.merchant_id], onchange: (e) => { S.ageOk[c.merchant_id] = e.target.checked; draw(); } }),
         el("span", { textContent: "I'm " + c.age_restricted.min_age + " or older (" + c.merchant + " sells alcohol)" })) : null,
-      el("div", { className: "shop-actions" },
-        el("button", { className: "btn primary", disabled: gated, textContent: c.items.length > 1 ? "Open all " + c.items.length + " on " + c.merchant : "Buy on " + c.merchant, onclick: openAll }),
-        c.whatsapp_order ? el("button", { className: "btn wa", disabled: gated, textContent: "Order on WhatsApp", title: "Opens WhatsApp with the order written out; you press send", onclick: () => open(c.whatsapp_order.url) }) : null),
-      c.whatsapp_order && can.tools() ? detailsForm(c, d) : null,
-      c.whatsapp_order ? el("details", {}, el("summary", { textContent: "Message to " + c.merchant }), el("pre", { className: "small", style: "white-space:pre-wrap;margin:6px 0 0", textContent: c.whatsapp_order.text })) : null);
+      // Paying from the bank app comes first where it's possible; the shop's own site stays as a fallback.
+      canPay(c) ? paySection(c, d, gated, openAll, host) : el("div", { className: "shop-actions" },
+        el("button", { className: "btn primary", disabled: gated, title: "Opens " + (n > 1 ? "each product" : "the product") + " on " + (host || c.merchant) + ", where you add it to the cart and pay",
+          textContent: (n > 1 ? "Open " + n + " items at " : "Buy at ") + c.merchant + " ↗", onclick: openAll }),
+        c.whatsapp_order ? el("button", { className: "btn wa", disabled: gated, textContent: "Order on WhatsApp", title: "Opens WhatsApp with the order written out; you press send", onclick: () => open(c.whatsapp_order.url) }) : null,
+        gated ? el("span", { className: "small", style: "align-self:center", textContent: "Tick the box above to continue" }) : null),
+      !canPay(c) && c.pay && c.pay.reason ? el("div", { className: "small", style: "margin-top:6px", textContent: "Paying from your bank app isn't possible for this shop yet: " + c.pay.reason + "." }) : null,
+      c.whatsapp_order && can.tools() && !canPay(c) ? detailsForm(c, d) : null,
+      c.whatsapp_order && !canPay(c) ? el("details", {}, el("summary", { textContent: "Message to " + c.merchant }), el("pre", { className: "small", style: "white-space:pre-wrap;margin:6px 0 0", textContent: c.whatsapp_order.text })) : null);
+  }
+
+  // ---------- paying from the bank app (open banking) ----------
+  // The buyer fills in delivery details once, presses "Pay … with your bank app", approves in their bank
+  // (a new tab), and this card follows the payment until it's paid, declined or expired.
+  const canPay = (c) => !!(c.pay && c.pay.available && can.tools());
+  const testBadge = () => el("span", { className: "test", title: "Payments go through a test bank with made-up accounts: no real money moves", textContent: "TEST MODE" });
+  const firstMissing = () => ["name", "phone", "address"].find((k) => !String(S.pay.details[k] || "").trim());
+  // The bank's reason without its code: "not enough money on the account (AM04)" → "not enough money on the account".
+  const plainReason = (po) => String(po.reason || po.status).replace(/\s*\([A-Z]{2}\d{2}\)/, "");
+
+  function payerForm(d) {
+    const req = d.request || {}, r = req.recipient || {}, P = S.pay.details;
+    for (const k of ["name", "phone", "address"]) if (!P[k] && r[k]) P[k] = r[k];
+    const f = (k, ph, type, ac, wide) => el("input", { name: "pay-" + k, placeholder: ph, value: P[k] || "", type, autocomplete: ac, className: wide ? "wide" : "", ariaLabel: ph,
+      oninput: (e) => { P[k] = e.target.value; if (S.pay.error) { S.pay.error = ""; const m = root.querySelector(".pay-error"); if (m) m.remove(); } } });
+    return el("div", { className: "shop" },
+      el("div", { className: "title", textContent: "Delivery details" }),
+      el("div", { className: "small", textContent: "The shop needs these to deliver your order." }),
+      el("div", { className: "form" },
+        f("name", "Your name", "text", "name"), f("phone", "Phone", "tel", "tel"),
+        f("address", "Delivery address" + (req.delivery_area ? " (" + req.delivery_area + ")" : ""), "text", "street-address", true)),
+      S.pay.error ? el("div", { className: "live no pay-error", style: "margin-top:6px", textContent: S.pay.error }) : null);
+  }
+
+  function paySection(c, d, gated, openAll, host) {
+    const po = S.pay.orders[c.merchant_id];
+    if (po && po.status === "paid") return paidBox(po);
+    const busy = S.busy === "pay:" + c.merchant_id;
+    const failed = po && /failed|cancelled|expired/.test(po.status);
+    return el("div", {},
+      po && po.status === "awaiting_approval" ? waitingBox(po) : el("div", { className: "shop-actions" },
+        el("button", { className: "btn primary", disabled: gated || busy, title: "Your bank asks you to approve it; the money goes straight to " + c.merchant,
+          textContent: busy ? "Asking your bank…" : (failed ? "Try again: pay " : "Pay ") + gel(c.pay.amount) + " with your bank app", onclick: () => payShop(c, d) }),
+        gated ? el("span", { className: "small", style: "align-self:center", textContent: "Tick the box above to continue" }) : null),
+      failed ? el("div", { className: "live no", style: "margin-top:6px", textContent: "Not paid: " + plainReason(po) + ". Nothing left your account." }) : null,
+      el("div", { className: "links", style: "justify-content:flex-start;gap:2px 14px" },
+        el("button", { className: "link", disabled: gated, textContent: "Or buy on " + (host || c.merchant) + " instead ↗", onclick: openAll }),
+        c.whatsapp_order ? el("button", { className: "link", disabled: gated, textContent: "Or order on WhatsApp ↗", onclick: () => open(c.whatsapp_order.url) }) : null));
+  }
+
+  function waitingBox(po, notOpenedYet) {
+    return el("div", { className: "paybox" },
+      el("div", {}, el("span", { className: "spin" }), el("b", { textContent: notOpenedYet && !po.opened ? "Approve " + gel(po.amount.amount) + " in your bank" : "Waiting for you to approve " + gel(po.amount.amount) + " in your bank…" })),
+      el("div", { className: "small", style: "margin:4px 0 8px", textContent: (notOpenedYet && !po.opened ? "Opens the payment page in a new tab. " : "The payment page opened in a new tab. ") + "Choose your bank if asked, approve the payment there, then come back: this card updates by itself." + (po.sandbox ? " Test bank: pick a test account; the one-time code is shown on the page." : "") }),
+      el("button", { className: notOpenedYet && !po.opened ? "btn primary" : "btn", textContent: notOpenedYet && !po.opened ? "Approve in your bank ↗" : "Open the payment page again ↗", onclick: () => { po.opened = true; open(po.approve_url); draw(); } }));
+  }
+
+  function paidBox(po) {
+    return el("div", { className: "paybox ok" },
+      el("b", { textContent: "✓ Paid " + gel(po.amount.amount) + " to " + po.merchant }),
+      el("div", { className: "small", textContent: [po.paid_at ? time(po.paid_at) : "", "order " + po.order_id, po.bank_reference ? "bank reference " + po.bank_reference : ""].filter(Boolean).join(" · ") }),
+      el("div", { className: "small", textContent: "The money is on the shop's account and the shop has your order." }),
+      po.shop_account_url ? el("button", { className: "link", style: "margin-top:4px", textContent: "See it arrive in the shop's test account ↗", onclick: () => open(po.shop_account_url) }) : null);
+  }
+
+  async function payShop(c, d) {
+    const miss = firstMissing();
+    if (miss) {
+      S.pay.error = "Fill in your " + { name: "name", phone: "phone", address: "delivery address" }[miss] + " under “Delivery details” first.";
+      draw(); const i = root.querySelector('input[name="pay-' + miss + '"]'); if (i) i.focus();
+      return;
+    }
+    const req = d.request || {}, P = S.pay.details;
+    S.busy = "pay:" + c.merchant_id; S.pay.error = ""; draw();
+    try {
+      const r = parse(await app.callServerTool({ name: "start_payment", arguments: {
+        checkout_token: c.pay.token, payer: { name: P.name.trim(), phone: P.phone.trim(), address: P.address.trim() },
+        deliver_at: req.deliver_at || undefined, age_confirmed: !!S.ageOk[c.merchant_id],
+        note: [req.card_message ? "Card text: " + req.card_message : "", req.note || ""].filter(Boolean).join(" · ") || undefined } }));
+      S.busy = "";
+      if (!r || r.error) { S.pay.error = (r && r.message) || "Couldn't start the payment."; return draw(); }
+      if (r.status === "awaiting_approval" && r.approve_url) { r.opened = true; open(r.approve_url); }
+      setPay(r);
+    } catch { S.busy = ""; S.pay.error = "Couldn't reach the bank. Try again."; draw(); }
+  }
+
+  // Remember a payment's latest state, follow it while it waits, and tell the assistant when it settles.
+  function setPay(r) {
+    const before = S.pay.orders[r.merchant_id];
+    S.pay.orders[r.merchant_id] = { ...r, opened: r.opened || (before && before.order_id === r.order_id && before.opened) };
+    if (r.status === "awaiting_approval") follow(r.merchant_id);
+    if (before && before.status !== r.status && r.status !== "awaiting_approval") {
+      if (r.status === "paid") { for (const [id, it] of basket) if (it.merchant_id === r.merchant_id) basket.delete(id); saveBasket(); }
+      if (can.context()) app.updateModelContext({ content: [{ type: "text", text: r.status === "paid"
+        ? "Payment update: the buyer paid " + r.merchant + " " + gel(r.amount.amount) + " from their bank (order " + r.order_id + ", bank reference " + r.bank_reference + ")" + (r.sandbox ? ", in the test bank (no real money)" : "") + ". The shop has the order."
+        : "Payment update: the payment to " + r.merchant + " (order " + r.order_id + ") was not completed: " + (r.reason || r.status) + ". Nothing was paid." }] }).catch(() => {});
+    }
+    draw();
+  }
+
+  const follows = {};
+  function follow(mid) {
+    if (follows[mid] || !can.tools()) return;
+    const started = Date.now();
+    const tick = async () => {
+      const po = S.pay.orders[mid];
+      if (!po || po.status !== "awaiting_approval" || Date.now() - started > 20 * 60_000) { clearInterval(follows[mid].timer); delete follows[mid]; return; }
+      try { const r = parse(await app.callServerTool({ name: "get_payment_status", arguments: { order_id: po.order_id } })); if (r && !r.error && r.status !== po.status) setPay(r); } catch {}
+    };
+    follows[mid] = { tick, timer: setInterval(tick, 2500) };
+  }
+  // Coming back from the bank's tab: check at once instead of waiting for the next tick.
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) for (const f of Object.values(follows)) f.tick(); });
+
+  // When the assistant starts or checks a payment itself, the card shows just that payment.
+  function paymentView(r) {
+    const po = S.pay.orders[r.merchant_id] && S.pay.orders[r.merchant_id].order_id === r.order_id ? S.pay.orders[r.merchant_id] : r;
+    const sum = (a, b, cls) => el("div", { className: "sum" + (cls ? " " + cls : "") }, el("span", { textContent: a }), el("span", { textContent: b }));
+    return [
+      el("div", { className: "head" }, el("div", {},
+        el("div", { className: "h-title" }, "Pay from your bank account ", po.sandbox ? testBadge() : null),
+        el("div", { className: "h-sub", textContent: po.merchant + " · order " + po.order_id }))),
+      el("div", { className: "shop" },
+        ...(po.items || []).map((i) => sum(i.quantity + " × " + i.title, gel(i.line_total))),
+        po.delivery_gel ? sum("Delivery", gel(po.delivery_gel)) : null,
+        sum("Total", gel(po.amount.amount), "total"),
+        el("div", { className: "small", style: "margin:4px 0 8px", textContent: "To " + po.payee.name + (po.payee.iban ? " · " + po.payee.iban : "") }),
+        po.status === "awaiting_approval" ? waitingBox(po, true)
+          : po.status === "paid" ? paidBox(po)
+          : el("div", { className: "paybox no" }, el("b", { textContent: "Not paid" }), el("div", { className: "small", textContent: plainReason(po) + ". Nothing left your account." }))),
+    ];
   }
 
   // Delivery details for shops that take orders on WhatsApp: rewrites the message with them.
@@ -404,20 +567,40 @@
     return el("details", { open: !(req.recipient || req.deliver_at) }, el("summary", { textContent: "Add delivery details" }), form);
   }
 
+  // How to finish, in one or two sentences, before the details: this is not a normal one-click checkout.
+  function howToBuy(d) {
+    const cs = d.checkouts || [];
+    const payable = cs.filter(canPay);
+    if (payable.length) {
+      const paid = payable.filter((c) => S.pay.orders[c.merchant_id] && S.pay.orders[c.merchant_id].status === "paid");
+      if (paid.length === payable.length) return el("div", { className: "info", style: "margin:0 0 10px" }, el("b", { textContent: "All paid ✓ " }), (paid.length > 1 ? "Every shop has" : "The shop has") + " your order and delivery details.");
+      return el("div", { className: "info", style: "margin:0 0 10px" }, el("b", { textContent: "Nothing is paid yet. " }),
+        "Fill in your delivery details, then pay " + (payable.length > 1 ? "each shop" : cs[0].merchant) + " from your bank app: you approve it in your bank and the money goes straight to the shop." +
+        (payable.some((c) => c.pay.sandbox) ? " This is a test bank: made-up accounts, no real money." : ""));
+    }
+    const wa = cs.some((c) => c.whatsapp_order);
+    const where = cs.length > 1
+      ? "These come from " + cs.length + " shops, so you pay each shop separately on its own website"
+      : "To buy, press “" + (cs[0] && cs[0].items.length > 1 ? "Open " + cs[0].items.length + " items at " : "Buy at ") + (cs[0] ? cs[0].merchant : "the shop") + "”, add to the cart there and pay on their website";
+    return el("div", { className: "info", style: "margin:0 0 10px" }, el("b", { textContent: "Nothing is bought yet. " }), where + (wa ? ", or send the ready-made WhatsApp message and the shop confirms with you." : "."));
+  }
+
   function checkoutView(d, inView) {
     const t = d.totals;
     return [
-      inView ? el("button", { className: "link", style: "margin:0 2px 8px", textContent: "← Back", onclick: back }) : null,
+      inView ? el("button", { className: "link", style: "margin:0 2px 8px", textContent: "← Back to the picks", onclick: back }) : null,
       el("div", { className: "head" }, el("div", {},
-        el("div", { className: "h-title", textContent: "Your order" }),
-        el("div", { className: "h-sub", textContent: (d.checked_live ? "Prices and stock checked on the shops' own sites" : "Prices as last read from the shops' sites") + (d.prepared_at ? " · " + time(d.prepared_at) : "") }))),
+        el("div", { className: "h-title" }, "Your order ", d.checkouts.some((c) => canPay(c) && c.pay.sandbox) ? testBadge() : null),
+        el("div", { className: "h-sub", textContent: (d.checked_live ? "Prices and stock checked on the shops' own sites" : "Prices as last read from the shops' sites") + (d.prepared_at ? " at " + time(d.prepared_at) : "") }))),
+      howToBuy(d),
+      d.checkouts.some(canPay) ? payerForm(d) : null,
       d.problems && d.problems.length ? el("div", { className: "problems" }, el("b", { textContent: "Can't be bought right now" }), ...d.problems.map((p) => el("div", { textContent: p.title + ": " + p.reason }))) : null,
       ...d.checkouts.map((c) => shopBlock(c, d)),
       t && d.checkouts.length > 1 ? el("div", { className: "grand" },
         el("div", { className: "sum" }, el("span", { textContent: "Items from " + d.checkouts.length + " shops" }), el("span", { textContent: gel(t.items) })),
-        el("div", { className: "sum" }, el("span", { textContent: "Delivery" + (t.delivery_to_confirm ? " (plus " + t.delivery_to_confirm.join(", ") + " to confirm)" : "") }), el("span", { textContent: gel(t.delivery) })),
-        el("div", { className: "sum total" }, el("span", { textContent: "Grand total" }), el("span", { textContent: gel(t.total) }))) : null,
-      el("div", { className: "small", textContent: "Nothing is ordered or charged here: you finish and pay on each shop's own site" + (d.checkouts.some((c) => c.whatsapp_order) ? ", or by sending the WhatsApp message." : ".") }),
+        el("div", { className: "sum" }, el("span", { textContent: "Delivery" + (t.delivery_to_confirm ? " (" + t.delivery_to_confirm.join(", ") + " will confirm theirs)" : "") }), el("span", { textContent: gel(t.delivery) })),
+        el("div", { className: "sum total" }, el("span", { textContent: "Total for all shops" }), el("span", { textContent: gel(t.total) })),
+        el("div", { className: "small", textContent: "Paid separately to each shop." })) : null,
     ];
   }
 
@@ -496,6 +679,7 @@
     else if (v.kind === "checkout") parts = checkoutView(v.data, v.inView);
     else if (v.kind === "browse") parts = browseView();
     else if (v.kind === "product") parts = productView(v.data);
+    else if (v.kind === "payment") parts = paymentView(v.data);
     else parts = [];
     parts.push(flashMsg ? el("div", { className: "small", style: "margin:8px 2px;color:var(--accent)", textContent: flashMsg }) : null, v && (v.kind === "picks" || v.kind === "browse" || v.kind === "product") ? basketBar() : null);
     root.replaceChildren(...parts.filter(Boolean));
@@ -506,6 +690,7 @@
     const d = parse(result);
     if (!d) return go({ kind: "message", text: "Nothing to show." });
     if (d.error) return go({ kind: "message", text: d.message || "Something went wrong." });
+    if (d.payment && d.order_id) { S.prev = null; S.view = { kind: "payment", data: d }; return setPay(d); }
     if (Array.isArray(d.checkouts)) { S.prev = null; return go({ kind: "checkout", data: d }); }
     if (Array.isArray(d.results)) {
       if (!d.results.length) return go({ kind: "message", text: "No matching products." });
@@ -537,7 +722,7 @@
   };
   app.ontoolinput = (params) => {
     const a = (params && params.arguments) || {};
-    go({ kind: "message", spin: true, text: a.items ? "Checking prices and stock on the shops' own sites…" : "Getting your picks ready…" });
+    go({ kind: "message", spin: true, text: a.checkout_token ? "Asking your bank to start the payment…" : a.order_id ? "Checking the payment…" : a.items ? "Checking prices and stock on the shops' own sites…" : "Getting your picks ready…" });
   };
   app.ontoolresult = showResult;
   app.onhostcontextchanged = applyTheme;

@@ -300,3 +300,39 @@ What the merging session changed and checked after this handoff.
 - **Text first, cards last** (asked by the user, 28 Nov): the instructions, the `show_products` and `create_checkout` descriptions and their `next` notes now have the assistant research, read each pick with `get_product`, write its whole answer, and call `show_products` (or `create_checkout`) as the last step, so the cards, basket and order summary appear below the text. A chat client draws a tool's view where the call happens; the view itself didn't change.
 
 - **Wine shops and the Shopify feed** (28 Nov): Wine Store Orbeliani, Wineland and WineDelivery.ge imported through product markup; Alcozon (841 products) through its Shopify feed (`src/importer/shopify.ts`), with live checks on `/products/<handle>.js`. JSON-LD images given as `ImageObject.contentUrl` (Wix) are now read, with `og:image` as fallback. `DeliveryRule.min_order_gel` added (Alcozon: 50 ₾); checkout reports `below_minimum_gel`, the summary shows it in amber, and the assistant is told to mention it.
+
+---
+
+## 12. Easier for buyers (28 Nov, late)
+
+Goal: a buyer who has never seen this should understand the cards and the order at a glance, and the assistant's answer should be short and plain.
+
+**Cards** (`view.html`)
+- Every card says **"Sold by <shop>"**. With picks from 5 shops, the buyer couldn't tell who sells what before.
+- One link per card, "View in shop ↗". "Why this?" is gone: the reason line on the card and the assistant's text already say why.
+- The brand is left out of the detail line when the title already contains it.
+- "In stock" is plain green text; "Out of stock" keeps its badge.
+- Header: "5 picks from 5 shops · 365 matches in all" instead of a list of five shop names.
+- At most 3 suggestion chips ("Which one should I choose?", one per category, "Cheaper options").
+- While the basket is empty, one line under the cards explains it: "Add to basket to see delivery and the total. Nothing is charged here: you pay on the shop's own website."
+- Basket bar: "Your basket · N items / from <shop>", "Empty basket", and **"Review order →"** instead of "Checkout" (which sounded like paying).
+- Keyboard focus is visible (`:focus-visible`).
+
+**Order summary**
+- A "Nothing is bought yet." line at the **top** says how to finish: press "Buy at <shop>" and pay there, or, for several shops, "you pay each shop separately". The old small print at the bottom is gone.
+- One buy button per shop: "Buy at <shop> ↗" / "Open N items at <shop> ↗". The per-item "Open" only shows when a shop has 2+ items.
+- A disabled buy button says why: "Tick the box above to continue" (18+).
+- Failed live checks no longer show technical reasons ("the shop answered 503"); the buyer sees "Couldn't check <site> just now; price from <date>" (the reason stays in the tooltip).
+- Below the shop's minimum, only that message shows (not also the free-delivery bar).
+- "to confirm" → "Shop will confirm"; "Grand total" → "Total for all shops" + "Paid separately to each shop."
+
+**What the assistant is told** (`spec.ts`, `tools.ts`, `checkout.ts`)
+- Write in the buyer's language (Georgian buyers get Georgian script), card reasons and heading too.
+- Plain words for a non-expert; explain a term once (qvevri).
+- About 150–200 words, fixed shape: one sentence answer → one bullet per pick (linked name, price, shop, what it's like, who it suits) → top pick and why → one line on delivery and how to buy.
+- No tables or headings, ids, tool names or words like catalog/database/MCP; don't narrate the searches.
+- Ask one short question only if it really can't choose.
+- The same short rule is repeated in `search_catalog.next` and `get_product.next` (`WRITING` in `tools.ts`), because clients cache the server instructions.
+- Tool titles the buyer sees while the assistant works: "Show product cards", "Read product details", "Read delivery and shop rules", "Check price and stock on the shop's site", "Prepare your order".
+
+Checked: `node scripts/smoke.ts` passes; clicked through in `scripts/view-harness.html` (cards, add to basket, Review order, 18+ gate, 3-shop order, compare) at desktop and 375 px. Not yet tried in a real chat client.
