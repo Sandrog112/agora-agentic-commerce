@@ -242,7 +242,7 @@
         el("label", { className: "small", style: "display:flex;gap:6px;align-items:center" }, "Deliver to", areaSel),
         el("span", { style: "flex:1" }),
         el("button", { className: "btn small", textContent: "Empty basket", onclick: () => { basket.clear(); saveBasket(); draw(); } }),
-        (can.tools() || can.message()) ? el("button", { className: "btn primary", title: "See delivery, the total and how to pay. Nothing is charged.", textContent: S.busy === "checkout" ? "Checking prices…" : "Review order →", disabled: S.busy === "checkout", onclick: checkoutBasket }) : null));
+        (can.tools() || can.message()) ? el("button", { className: "btn primary", title: "Review delivery and continue to payment", textContent: S.busy === "checkout" ? "Checking prices…" : "Continue to payment →", disabled: S.busy === "checkout", onclick: checkoutBasket }) : null));
   }
 
   async function checkoutBasket() {
@@ -457,7 +457,7 @@
   function waitingBox(po, notOpenedYet) {
     return el("div", { className: "paybox" },
       el("div", {}, el("span", { className: "spin" }), el("b", { textContent: notOpenedYet && !po.opened ? "Approve " + gel(po.amount.amount) + " in your bank" : "Waiting for you to approve " + gel(po.amount.amount) + " in your bank…" })),
-      el("div", { className: "small", style: "margin:4px 0 8px", textContent: (notOpenedYet && !po.opened ? "Opens the payment page in a new tab. " : "The payment page opened in a new tab. ") + "Choose your bank if asked, approve the payment there, then come back: this card updates by itself." + (po.sandbox ? " Test bank: pick a test account; the one-time code is shown on the page." : "") }),
+      el("div", { className: "small", style: "margin:4px 0 8px", textContent: (notOpenedYet && !po.opened ? "Opens the payment page in a new tab. " : "The payment page opened in a new tab. ") + "Choose your bank, approve, then come back: this card updates by itself." + (po.sandbox ? " Demo only; no real payment is made." : "") }),
       el("button", { className: notOpenedYet && !po.opened ? "btn primary" : "btn", textContent: notOpenedYet && !po.opened ? "Approve in your bank ↗" : "Open the payment page again ↗", onclick: () => { po.opened = true; open(po.approve_url); draw(); } }));
   }
 
@@ -465,7 +465,7 @@
     return el("div", { className: "paybox ok" },
       el("b", { textContent: "✓ Paid " + gel(po.amount.amount) + " to " + po.merchant }),
       el("div", { className: "small", textContent: [po.paid_at ? time(po.paid_at) : "", "order " + po.order_id, po.bank_reference ? "bank reference " + po.bank_reference : ""].filter(Boolean).join(" · ") }),
-      el("div", { className: "small", textContent: "The money is on the shop's account and the shop has your order." }),
+      el("div", { className: "small", textContent: po.sandbox ? "Demo complete. No real money was transferred and no order was sent to the shop." : "Payment completed." }),
       po.shop_account_url ? el("button", { className: "link", style: "margin-top:4px", textContent: "See it arrive in the shop's test account ↗", onclick: () => open(po.shop_account_url) }) : null);
   }
 
@@ -498,7 +498,7 @@
     if (before && before.status !== r.status && r.status !== "awaiting_approval") {
       if (r.status === "paid") { for (const [id, it] of basket) if (it.merchant_id === r.merchant_id) basket.delete(id); saveBasket(); }
       if (can.context()) app.updateModelContext({ content: [{ type: "text", text: r.status === "paid"
-        ? "Payment update: the buyer paid " + r.merchant + " " + gel(r.amount.amount) + " from their bank (order " + r.order_id + ", bank reference " + r.bank_reference + ")" + (r.sandbox ? ", in the test bank (no real money)" : "") + ". The shop has the order."
+        ? (r.sandbox ? "Demo payment completed for " : "Payment completed for ") + r.merchant + " " + gel(r.amount.amount) + " (order " + r.order_id + ")." + (r.sandbox ? " No real money moved and no order was sent to the shop." : "")
         : "Payment update: the payment to " + r.merchant + " (order " + r.order_id + ") was not completed: " + (r.reason || r.status) + ". Nothing was paid." }] }).catch(() => {});
     }
     draw();
@@ -570,10 +570,10 @@
     const payable = cs.filter(canPay);
     if (payable.length) {
       const paid = payable.filter((c) => S.pay.orders[c.merchant_id] && S.pay.orders[c.merchant_id].status === "paid");
-      if (paid.length === payable.length) return el("div", { className: "info", style: "margin:0 0 10px" }, el("b", { textContent: "All paid ✓ " }), (paid.length > 1 ? "Every shop has" : "The shop has") + " your order and delivery details.");
+      if (paid.length === payable.length) return el("div", { className: "info", style: "margin:0 0 10px" }, el("b", { textContent: "Payment complete ✓ " }), paid.some((c) => c.pay.sandbox) ? "Demo only: no real payment or order was sent." : "Your payment is complete.");
       return el("div", { className: "info", style: "margin:0 0 10px" }, el("b", { textContent: "Nothing is paid yet. " }),
-        "Fill in your delivery details, then pay " + (payable.length > 1 ? "each shop" : cs[0].merchant) + " from your bank app: you approve it in your bank and the money goes straight to the shop." +
-        (payable.some((c) => c.pay.sandbox) ? " This is a test bank: made-up accounts, no real money." : ""));
+        "Fill in your delivery details, then pay " + (payable.length > 1 ? "each shop" : cs[0].merchant) + "." +
+        (payable.some((c) => c.pay.sandbox) ? " This is a demo using test accounts; no real payment or order is sent." : " You'll approve the payment in your bank."));
     }
     const wa = cs.some((c) => c.whatsapp_order);
     const where = cs.length > 1

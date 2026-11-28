@@ -1,6 +1,6 @@
 # Payments: paying a shop from the buyer's bank account (open banking)
 
-**Status (28 Nov 2026):** the whole rail works end to end with a **test bank** (made-up accounts, no real money). No real bank or provider is connected yet; a NextGenPSD2 client for real banks is in place and tested against the test bank's API.
+**Status (28 Nov 2026):** the payment flow uses two visual demos, one based on Bank of Georgia and one on TBC. Both use the same built-in **test bank** and made-up accounts; no real bank is contacted, no money moves, and no order is sent to the shop. The NextGenPSD2 client has only been tested against the built-in test bank.
 
 ```
 Order card in the chat: "Pay 75.00 ₾ with your bank app"      (or the assistant calls start_payment)
@@ -9,7 +9,7 @@ Order card in the chat: "Pay 75.00 ₾ with your bank app"      (or the assistan
 /pay/ORD-…            our payment page: choose your bank (skipped while only one is connected)
    │ payment initiation at that bank: "pay 75.00 ₾ to the shop's IBAN", with TPP-Redirect-URI = /pay/ORD-…/done
    ▼
-the bank's page       the buyer approves (account, code / app); money: buyer's account → shop's account
+demo approval page   the buyer approves using a made-up account; the sandbox records a simulated transfer
    │ the bank sends the buyer back
    ▼
 /pay/ORD-…/done       "✓ Paid 75.00 ₾ to Alcozon … go back to the chat"
@@ -17,7 +17,7 @@ the bank's page       the buyer approves (account, code / app); money: buyer's a
 Order card            checks get_payment_status every 2.5 s → "✓ Paid", and the assistant is told
 ```
 
-We never hold the money and never see card numbers, bank logins or codes. Every link the buyer gets is ours (`/pay/…`), so links keep working whichever bank they pick.
+The demo does not request bank credentials. The buyer chooses BOG or TBC on the shared `/pay/…` page; reopening it shows that choice again. Switching demos reuses the same pending sandbox payment, so it cannot create a second approvable payment for the same order.
 
 ---
 
@@ -64,7 +64,7 @@ Interbank payments become instant once Georgia's **instant payment system** runs
 **Rules it enforces:** the amount comes only from the signed token (a changed token is refused); name, phone and address are required (the assistant must ask, never invent); alcohol shops need `age_confirmed`; one order per checkout (a retry returns the same order, a new one only after a failure); orders expire after 15 minutes unapproved; the test bank only redirects back to this server.
 
 ### The test bank
-"Sandbox Bank", bank code **ZZ** (no real Georgian bank uses it). Every page says it's a test bank.
+The BOG and TBC previews both use "Sandbox Bank", bank code **ZZ** (no real Georgian bank uses it). Each screen is labelled as a demo.
 
 | Test account | IBAN | Balance | Use it to |
 |---|---|---|---|
@@ -72,10 +72,10 @@ Interbank payments become instant once Georgia's **instant payment system** runs
 | Test buyer Giorgi | GE90 ZZ10 0000 0000 0000 02 | 30.00 ₾ | see a payment fail (not enough money) |
 | Each shop | derived from its id, e.g. Alcozon GE83 ZZ20 3351 3921 0106 38 | starts at 0 | see the money and the order arrive |
 
-One-time code **123456**. Pages: `/sandbox-bank` (accounts, "Start over"), `/sandbox-bank/pay/<id>` (approve), `/sandbox-bank/accounts/<iban>`. JSON: `POST /sandbox-bank/v1/payments/domestic` (honours `TPP-Redirect-URI`), `GET …/<id>[/status]`.
+Pages: `/sandbox-bank` (accounts, "Start over"), `/pay/<order>` (shared bank selector), `/sandbox-bank/pay/<id>` (demo approval), `/sandbox-bank/accounts/<iban>`. JSON: `POST /sandbox-bank/v1/payments/domestic` (honours `TPP-Redirect-URI`), `GET …/<id>[/status]`.
 
 ### A new look for the bank page
-All the test bank's markup and styles are in `src/pay/bank-pages.ts` (`approvalPage`, `resultPage`, `accountPage`, `homePage`). Replace them with another design; the flow doesn't change. Keep the "TEST BANK" banner and a made-up bank name and logo: a page on a public address that looks like a real bank's approval screen is what a phishing page looks like.
+The bank previews are in `src/pay/demo-pages.ts`, the shared bank chooser is in `src/pay/pages.ts`, and the legacy sandbox account pages remain in `src/pay/bank-pages.ts`. Logo sources: [Bank of Georgia's published brand-identity page](https://app.bravemark.co/malatsidze/bankofgeorgia) and [TBC's developer design guidance](https://developers.tbcbank.ge/docs/tbc-id-design). Keep the demo label and no-credentials rule.
 
 ---
 

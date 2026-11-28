@@ -89,8 +89,8 @@ function view(o: Order) {
     ...(status === "failed" || status === "cancelled" || status === "expired" ? { reason: o.failure_reason ?? (status === "cancelled" ? "declined in the bank" : status === "expired" ? "not approved in time" : "the bank rejected it") } : {}),
     ...(sandbox ? { shop_account_url: `${publicBase()}/sandbox-bank/accounts/${payee.iban}` } : {}),
     next: {
-      awaiting_approval: "The buyer now sees a card with an 'Approve in your bank' button below your text. In one short line, tell them to press it and approve the payment in their bank" + (sandbox ? " (test bank: they pick a test account; the code is shown there)" : "") + ". If your app shows no cards, give them approve_url as a link instead. Then stop: the card turns to 'Paid' by itself; if they ask, call get_payment_status.",
-      paid: "Paid: the money is on the shop's account and the shop has the order. Confirm in one or two short lines (amount, shop, when it arrives); don't repeat the card.",
+      awaiting_approval: "The buyer now sees a card with an 'Approve in your bank' button below your text. In one short line, tell them to press it and approve the payment" + (sandbox ? " in the demo (no real money moves)" : " in their bank") + ". If your app shows no cards, give them approve_url as a link instead. Then stop; if they ask, call get_payment_status.",
+      paid: sandbox ? "Demo payment complete. No real money was transferred and no order was sent to the shop. Tell the buyer clearly." : "Payment complete. Confirm the amount and shop without repeating the card.",
       failed: "The payment didn't go through (see reason); nothing was paid. Say why in one line and offer to try again (start_payment with the same checkout_token, or a new create_checkout).",
       cancelled: "The buyer declined the payment in their bank; nothing was paid. Offer to try again.",
       expired: "Nobody approved the payment in time; nothing was paid. Offer to start it again.",
@@ -158,6 +158,24 @@ export async function beginBankPayment(orderId: string, bankId: string, psuIp?: 
   const bank = bankById(bankId);
   if (!bank) throw new ToolError("NOT_FOUND", "That bank isn't connected.");
   if (o.payment_id && o.bank_id === bank.id && o.sca_redirect && r.bank && orderStatusOf(r.bank) === "awaiting_approval") return { redirect: o.sca_redirect };
+  if (o.payment_id && o.bank_id === bank.id) throw new ToolError("PAYMENT_IN_PROGRESS", "The existing payment status is unavailable. Please try again.");
+  if (o.payment_id && o.bank_id !== bank.id) {
+    const from = paymentsConfig().banks.find(b => b.id === o.bank_id);
+    const to = paymentsConfig().banks.find(b => b.id === bank.id);
+    if (!r.bank || from?.kind !== "sandbox" || to?.kind !== "sandbox") throw new ToolError("PAYMENT_IN_PROGRESS", "A payment may still be pending at the previous bank. Cancel it there before switching banks.");
+    // Both demo choices use one sandbox payment. Switch its presentation, never create a second
+    // payment that could be approved independently.
+    const reused = update(s => {
+      const p = s.payments[o.payment_id!], current = s.orders[o.order_id];
+      if (!p || p.transactionStatus !== "RCVD" || !current || current.status !== "awaiting_approval") return false;
+      p.bankId = bank.id; current.bank_id = bank.id;
+      return true;
+    });
+    if (reused && o.sca_redirect) return { redirect: o.sca_redirect };
+    const latest = await refresh(orderId);
+    if (latest && latest.o.status !== "awaiting_approval") return { done: latest.o };
+    throw new ToolError("PAYMENT_IN_PROGRESS", "The existing payment could not be switched. Please try again.");
+  }
   const payee = merchantAccount(o.merchant_id, o.merchant);
   const back = `${publicBase()}/pay/${o.order_id}/done`;
   const started = await bank.initiate({

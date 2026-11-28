@@ -21,6 +21,7 @@ import { buyerAccounts, paymentsConfig, publicBase } from "./config.ts";
 import { isValidIban, normalIban } from "./iban.ts";
 import { load, update, type Payment, type State } from "./store.ts";
 import { accountPage, approvalPage, homePage, notFoundPage, resultPage, type BankPageContext } from "./bank-pages.ts";
+import { demoApproval } from "./demo-pages.ts";
 
 export const TEST_CODE = "123456";
 const round = (n: number) => Math.round(n * 100) / 100;
@@ -64,13 +65,14 @@ export interface InitiationRequest {
 }
 
 /** Start a payment (NextGenPSD2 payment initiation). Returns where to send the buyer to approve it. */
-export function initiatePayment(r: InitiationRequest) {
+export function initiatePayment(r: InitiationRequest, bankId?: string) {
   const amount = Number(r?.instructedAmount?.amount);
   if (!(amount > 0) || amount > 1_000_000 || r.instructedAmount.currency !== "GEL") throw new BankError(400, "FORMAT_ERROR", "instructedAmount must be a positive amount in GEL");
   if (!isValidIban(r.creditorAccount?.iban ?? "")) throw new BankError(400, "FORMAT_ERROR", "creditorAccount.iban is not a valid IBAN");
   const now = new Date();
   const p: Payment = {
     paymentId: randomUUID(),
+    ...(bankId ? { bankId } : {}),
     transactionStatus: "RCVD",
     instructedAmount: { currency: "GEL", amount: amount.toFixed(2) },
     creditorAccount: { iban: normalIban(r.creditorAccount.iban) },
@@ -106,7 +108,7 @@ export function getPayment(paymentId: string): Payment | null {
 }
 
 /** The buyer's decision on the approval page. */
-export function authorize(paymentId: string, action: "approve" | "decline", debtorIban: string, code: string): Payment {
+export function authorize(paymentId: string, action: "approve" | "decline", debtorIban: string, code: string, terms = false): Payment {
   return update(s => {
     seed(s);
     const p = s.payments[paymentId];
@@ -115,7 +117,8 @@ export function authorize(paymentId: string, action: "approve" | "decline", debt
     if (p.transactionStatus !== "RCVD") return p;
     const now = new Date().toISOString();
     if (action === "decline") { p.transactionStatus = "CANC"; p.reason = "declined in the bank"; p.decided = now; return p; }
-    if (String(code).trim() !== TEST_CODE) throw new BankError(400, "SCA_INVALID", `Wrong one-time code. In this test bank it is always ${TEST_CODE}.`);
+    if (p.bankId === "tbc-demo" && !terms) throw new BankError(400, "CONSENT_INVALID", "Please tick the acknowledgement to continue.");
+    if (p.bankId !== "bog-demo" && p.bankId !== "tbc-demo" && String(code).trim() !== TEST_CODE) throw new BankError(400, "SCA_INVALID", `Wrong one-time code. In this test bank it is always ${TEST_CODE}.`);
     const iban = normalIban(debtorIban || "");
     const from = s.accounts[iban];
     if (!from || from.kind !== "buyer") throw new BankError(400, "FORMAT_ERROR", "Choose one of the test accounts to pay from.");
@@ -171,14 +174,14 @@ export async function handleBank(req: IncomingMessage, res: ServerResponse, url:
       if (req.method === "POST") {
         const f = new URLSearchParams(await readBody(req));
         let done: Payment;
-        try { done = authorize(p.paymentId, f.get("action") === "decline" ? "decline" : "approve", f.get("account") ?? "", f.get("code") ?? ""); }
-        catch (e) { if (e instanceof BankError && e.status === 400) { html(res, 400, approvalPage(ctx(), p, testAccounts(), e.message)); return true; } throw e; }
+        try { done = authorize(p.paymentId, f.get("action") === "decline" ? "decline" : "approve", f.get("account") ?? "", f.get("code") ?? "", f.get("terms") === "on"); }
+        catch (e) { if (e instanceof BankError && e.status === 400) { html(res, 400, p.bankId === "bog-demo" || p.bankId === "tbc-demo" ? demoApproval(p, testAccounts(), "confirm", e.message) : approvalPage(ctx(), p, testAccounts(), e.message)); return true; } throw e; }
         // Back to the payment provider's page, as a real bank does after approval.
         const ok = done.transactionStatus === "ACCC" || done.transactionStatus === "ACSC";
         const back = ok ? done.tppRedirectUri : done.tppNokRedirectUri ?? done.tppRedirectUri;
         redirect(res, back ?? `/sandbox-bank/pay/${p.paymentId}`); return true;
       }
-      if (p.transactionStatus === "RCVD") html(res, 200, approvalPage(ctx(), p, testAccounts()));
+      if (p.transactionStatus === "RCVD") html(res, 200, p.bankId === "bog-demo" || p.bankId === "tbc-demo" ? demoApproval(p, testAccounts(), url.searchParams.get("step")) : approvalPage(ctx(), p, testAccounts()));
       else if (p.tppRedirectUri) redirect(res, (p.transactionStatus === "ACCC" ? p.tppRedirectUri : p.tppNokRedirectUri ?? p.tppRedirectUri)!);
       else html(res, 200, resultPage(ctx(), p));
       return true;

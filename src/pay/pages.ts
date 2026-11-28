@@ -7,6 +7,7 @@
 
 import { createServer, type IncomingMessage, type ServerResponse } from "node:http";
 import { handleBank, html, readBody, redirect } from "./bank.ts";
+import { bankLogo } from "./logos.ts";
 import { esc, tbilisi } from "./bank-pages.ts";
 import { banks } from "./banks.ts";
 import { paymentsConfig, setPublicBase } from "./config.ts";
@@ -40,15 +41,14 @@ ${o.delivery_gel ? `<div class="sum"><span>Delivery</span><span>${gel(o.delivery
 <div class="sum total"><span>Total</span><span>${gel(o.total)}</span></div>`;
 
 function choosePage(o: Order) {
-  return page("Choose your bank", `<div class="card"><div class="brand">Agent-Ready Georgia · order ${esc(o.order_id)}</div>
-<h1>Pay ${gel(o.total)} to ${esc(o.merchant)}</h1>
-<p class="muted">Choose your bank. You'll approve the payment there, and the money goes straight to ${esc(o.merchant)}'s account.</p>
-${summary(o)}
-<form method="post">${banks().map(b => `<button class="bank" name="bank" value="${esc(b.id)}"><span>${esc(b.name)}</span>${b.test ? `<span class="tag">TEST</span>` : "<span>→</span>"}</button>`).join("")}</form>
-<p class="muted" style="margin-top:14px">We never see your bank login or codes: you approve in your bank.</p></div>`);
+  const available = banks(), selected = available.some(b => b.id === o.bank_id) ? o.bank_id : available[0]?.id;
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Choose your bank · Demo</title><style>
+*{box-sizing:border-box}body{margin:0;background:#fff;color:#1c1933;font:14px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}.wrap{max-width:430px;min-height:100dvh;margin:auto;background:#fff}.notice{background:#fff3cd;color:#604400;text-align:center;font-weight:700;font-size:10px;padding:5px}.top{height:95px;background:#180637;color:white;padding:22px 24px;display:flex;align-items:flex-start;gap:10px}.mark{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#fff;color:#180637;font-weight:800}.top strong{padding-top:9px}.sheet{background:#fff;border-radius:28px 28px 0 0;margin-top:-28px;padding:38px 26px 24px;min-height:calc(100dvh - 90px)}.label{text-align:center;color:#777;font-size:12px}.amount{text-align:center;font-size:38px;margin:4px 0 8px}.fee{text-align:center;color:#9488eb;font-size:12px;margin:0}.to{text-align:center;color:#888;font-size:11px;margin:10px 0 60px}.selector{display:flex;align-items:center;gap:10px;border-bottom:1px solid #eee;margin-bottom:14px}.bank-icon{width:27px;height:27px;display:grid;place-items:center;flex:none}.bank-icon span{line-height:0}.bank-icon span[hidden]{display:none}select{font:14px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#222;border:0;background:#fff;flex:1;min-width:0;padding:14px 4px}button{width:100%;border:0;border-radius:9px;background:#7161f5;color:#fff;padding:13px;font:14px system-ui;cursor:pointer}.fine{text-align:center;font-size:11px;color:#999;margin:14px auto;max-width:280px}details{margin-top:45px;color:#999;font-size:11px}.sum{display:flex;justify-content:space-between;gap:10px;padding:4px}.brand-note{text-align:center;font-size:10px;color:#aaa;margin-top:70px}
+</style></head><body><main class="wrap"><div class="notice">DEMO · simulated payment · no real money</div><header class="top"><div class="mark">AR</div><strong>Agent-Ready Georgia</strong></header><section class="sheet"><div class="label">Amount to pay</div><div class="amount">${gel(o.total)}</div><p class="fee">Total payable including fees ${gel(o.total)}</p><p class="to">to ${esc(o.merchant)} · ${esc(o.order_id)}</p><form method="post"><div class="selector"><span class="bank-icon" aria-hidden="true">${available.map(b => `<span data-bank-icon="${esc(b.id)}"${b.id === selected ? "" : " hidden"}>${bankLogo(b.id, 25)}</span>`).join("")}</span><select name="bank" aria-label="Choose your bank">${available.map(b => `<option value="${esc(b.id)}"${b.id === selected ? " selected" : ""}>${esc(b.name)}</option>`).join("")}</select></div><button>Pay</button></form><p class="fine">Demo payment. No real bank connection or money transfer.</p><details><summary>Order details</summary>${summary(o)}</details><div class="brand-note">PAYMENT INITIATION · DEMO</div></section></main><script>const picker=document.querySelector('select[name="bank"]');picker.addEventListener('change',()=>document.querySelectorAll('[data-bank-icon]').forEach(icon=>{icon.hidden=icon.dataset.bankIcon!==picker.value}));</script></body></html>`;
 }
 
 function donePage(o: Order) {
+  if (o.status === "paid" && testMode()) return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Transaction complete · Demo</title><style>body{margin:0;font:14px system-ui;text-align:center;color:#191735}.notice{background:#fff3cd;color:#604400;padding:6px;font-size:10px;font-weight:700}.receipt{max-width:430px;margin:auto;min-height:100dvh}.check{display:grid;place-items:center;width:70px;height:70px;margin:130px auto 30px;border-radius:50%;background:#83c63f;color:white;font-size:42px}h1{font-size:17px}p{color:#999;font-size:12px}</style></head><body><main class="receipt"><div class="notice">DEMO · simulated payment · no real money</div><div class="check">✓</div><h1>Transaction Complete</h1><p>${gel(o.total)} demo payment to ${esc(o.merchant)}</p><p>No money was transferred and no order was sent to the shop.</p><p>You can return to the chat.</p></main></body></html>`;
   const body = o.status === "paid"
     ? `<p class="result ok">✓ Paid ${gel(o.total)}</p><p>to <b>${esc(o.merchant)}</b>${o.paid_from ? ` from ${esc(o.paid_from)}` : ""}. The shop has your order and delivery details.</p>
 <p class="muted">Order ${esc(o.order_id)}${o.bank_reference ? ` · bank reference ${esc(o.bank_reference)}` : ""}${o.paid_at ? ` · ${esc(tbilisi(o.paid_at))}` : ""}</p>
@@ -78,10 +78,9 @@ export async function handlePay(req: IncomingMessage, res: ServerResponse, url: 
     else {
       const r = await refresh(id);
       if (r!.o.status !== "awaiting_approval") { redirect(res, `/pay/${id}/done`, 302); return true; }
-      // Already sent to a bank: back to it (the same payment while it still waits). One bank only: no need to choose.
+      // Show a shared chooser every time when more than one bank is configured.
       const all = banks();
-      if (r!.o.bank_id) bankId = r!.o.bank_id;
-      else if (all.length === 1) bankId = all[0].id;
+      if (all.length === 1) bankId = all[0].id;
       else { html(res, 200, choosePage(r!.o)); return true; }
     }
     const out = await beginBankPayment(id, bankId ?? "", psuIp(req));

@@ -10,6 +10,7 @@ import { CACHE } from "../lib/paths.ts";
 /** A payment as the bank keeps it. Field names follow the NextGenPSD2 (Berlin Group) standard that Georgian banks' open banking APIs are based on. */
 export interface Payment {
   paymentId: string;
+  bankId?: string;                     // demo appearance chosen for this payment
   transactionStatus: "RCVD" | "ACSC" | "ACCC" | "RJCT" | "CANC";
   instructedAmount: { currency: "GEL"; amount: string };
   creditorAccount: { iban: string };

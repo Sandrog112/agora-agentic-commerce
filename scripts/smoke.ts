@@ -82,18 +82,28 @@ if (tools.includes("start_payment")) {
   check(forged.ERROR?.error === "BAD_TOKEN", "a changed checkout is refused");
   const sp = await tool("start_payment", { checkout_token: pay.token, payer });
   check(sp.status === "awaiting_approval" && /\/pay\/ORD-[0-9A-F]{8}$/.test(sp.approve_url ?? "") && sp.amount?.amount === pay.amount, "the order waits for approval, for the checkout's total, with a link to our payment page");
-  // Follow the links as a browser would: our payment page → the bank's approval page → back to our "done" page.
-  const toBank = await fetch(sp.approve_url, { redirect: "manual" }).catch(() => null);
-  const bankUrl = toBank?.headers.get("location") ?? "";
-  check(toBank?.status === 302 && /\/sandbox-bank\/pay\//.test(bankUrl), "our payment page sends the buyer to the bank (one bank: no choice needed)");
-  const bankPage = await fetch(bankUrl).then(r => r.text()).catch(() => "");
-  check(bankPage.includes("Approve this payment?") && bankPage.includes(pay.amount.toFixed(2)), "the bank's approval page shows the amount");
-  const approve = await fetch(bankUrl, { method: "POST", body: new URLSearchParams({ action: "approve", account: buyerAccounts()[0].iban, code: "123456" }), redirect: "manual" }).catch(() => null);
+  // Follow the shared chooser, switch banks, and complete a single simulated payment.
+  const chooser = await fetch(sp.approve_url).then(r => r.text());
+  check(chooser.includes('value="bog-demo"') && chooser.includes('value="tbc-demo"') && chooser.includes(pay.amount.toFixed(2)), "the shared payment page offers both banks and the amount");
+  const toBank = await fetch(sp.approve_url, { method: "POST", body: new URLSearchParams({ bank: "bog-demo" }), redirect: "manual" });
+  const bankUrl = toBank.headers.get("location") ?? "";
+  const consent = await fetch(bankUrl).then(r => r.text());
+  const transfer = await fetch(bankUrl + "?step=confirm").then(r => r.text());
+  check(toBank.status === 303 && consent.includes("Open banking") && transfer.includes("Transfer") && transfer.includes(pay.amount.toFixed(2)), "BOG demo displays consent and transfer details");
+  const reopened = await fetch(sp.approve_url).then(r => r.text());
+  check(reopened.includes('value="bog-demo" selected') && reopened.includes('value="tbc-demo"'), "reopening shows the same bank chooser");
+  const switched = await fetch(sp.approve_url, { method: "POST", body: new URLSearchParams({ bank: "tbc-demo" }), redirect: "manual" });
+  const tbcUrl = switched.headers.get("location") ?? "";
+  const tbcPage = await fetch(tbcUrl).then(r => r.text());
+  check(tbcUrl === bankUrl && tbcPage.includes("From Account") && tbcPage.includes("TBC Bank"), "switching opens TBC while reusing the same payment");
+  const missingTerms = await fetch(tbcUrl, { method: "POST", body: new URLSearchParams({ action: "approve", account: buyerAccounts()[0].iban }), redirect: "manual" });
+  check(missingTerms.status === 400, "TBC demo requires its acknowledgement");
+  const approve = await fetch(tbcUrl, { method: "POST", body: new URLSearchParams({ action: "approve", account: buyerAccounts()[0].iban, terms: "on" }), redirect: "manual" }).catch(() => null);
   const back = approve?.headers.get("location") ?? "";
   check(approve?.status === 303 && back.endsWith(`/pay/${sp.order_id}/done`), "after approving, the bank sends the buyer back to our page");
   const done = await fetch(back).then(r => r.text()).catch(() => "");
   const st = await tool("get_payment_status", { order_id: sp.order_id });
-  check(done.includes("✓ Paid") && st.status === "paid" && !!st.bank_reference, "the shop is paid, on the page and for the assistant");
+  check(done.includes("Transaction Complete") && done.includes("No money was transferred") && st.status === "paid" && !!st.bank_reference, "demo completion is shown on the page and for the assistant");
   // The NextGenPSD2 client real banks will use, against the test bank's JSON API.
   const { psd2Provider } = await import("../src/pay/psd2.ts");
   const api = psd2Provider({ id: "api", kind: "psd2", name: "Test bank API", base_url: new URL(bankUrl).origin + "/sandbox-bank" });

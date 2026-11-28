@@ -46,7 +46,7 @@ function sandboxProvider(c: BankConfig): BankProvider {
         creditorAccount: { iban: a.creditorIban }, creditorName: a.creditorName,
         remittanceInformationUnstructured: a.reference, endToEndIdentification: a.endToEndId,
         tppRedirectUri: a.redirectUri, tppNokRedirectUri: a.nokRedirectUri,
-      });
+      }, c.id);
       return { paymentId: r.paymentId, scaRedirect: r._links.scaRedirect.href };
     },
     async status(id) {
