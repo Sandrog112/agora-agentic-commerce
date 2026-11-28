@@ -58,6 +58,9 @@ export const TOOLS = {
         facets: r.facets,
         ...(r.expanded && Object.keys(r.expanded).length ? { also_matched: r.expanded } : {}),
         ...(hint ? { hint } : {}),
+        // Repeated in every result because clients cache tool descriptions: the buyer should read
+        // the answer first and see the cards below it, and a chat draws the cards where they're called.
+        ...(r.total ? { next: "Order of your reply: text first, cards last. Read your 3–5 picks with get_product (and get_merchant for delivery), write your whole recommendation, and only then call show_products as the very last step; write nothing after it." } : {}),
       };
     },
   },
@@ -119,7 +122,8 @@ export const TOOLS = {
     run(ctx: Ctx, a: any) {
       const p = ctx.products.find(x => x.id === a.id);
       if (!p) throw new ToolError("NOT_FOUND", `No product ${a.id}`);
-      return { ...p, merchant_name: ctx.merchants.find(m => m.id === p.merchant_id)?.name };
+      return { ...p, merchant_name: ctx.merchants.find(m => m.id === p.merchant_id)?.name,
+        next: "When you've read your picks, write your whole recommendation, then call show_products as the very last step (the cards appear below your text)." };
     },
   },
 
