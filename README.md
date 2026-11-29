@@ -13,24 +13,22 @@
   <a href="https://nodejs.org"><img src="https://img.shields.io/badge/Node.js-22.18+-5FA04E?style=flat&logo=nodedotjs&logoColor=white" alt="Node.js 22.18+" /></a>
   <a href="#run-it"><img src="https://img.shields.io/badge/TypeScript-runs_directly-3178C6?style=flat&logo=typescript&logoColor=white" alt="TypeScript, run directly" /></a>
   <a href="https://modelcontextprotocol.io"><img src="https://img.shields.io/badge/MCP-stdio_%7C_HTTP-ECE6DA?style=flat&logo=modelcontextprotocol&logoColor=black" alt="MCP over stdio and HTTP" /></a>
-  <a href="#status"><img src="https://img.shields.io/badge/MCP_Inspector-passing-3DA639?style=flat" alt="MCP Inspector passing" /></a>
-  <a href="#status"><img src="https://img.shields.io/badge/MCP_Apps-product_cards-F2A93B?style=flat" alt="MCP Apps product cards" /></a>
-  <a href="#status"><img src="https://img.shields.io/badge/Payments-open_banking_demo-6B5CE7?style=flat" alt="Payments: open banking demo" /></a>
+  <a href="#run-it"><img src="https://img.shields.io/badge/MCP_Inspector-passing-3DA639?style=flat" alt="MCP Inspector passing" /></a>
+  <a href="#how-it-works"><img src="https://img.shields.io/badge/MCP_Apps-product_cards-F2A93B?style=flat" alt="MCP Apps product cards" /></a>
+  <a href="#how-it-works"><img src="https://img.shields.io/badge/Payments-open_banking_demo-6B5CE7?style=flat" alt="Payments: open banking demo" /></a>
   <br/>
   <a href="#deploy"><img src="https://img.shields.io/badge/Live_on-Google_Cloud_Run-4285F4?style=flat&logo=googlecloud&logoColor=white" alt="Live on Google Cloud Run" /></a>
   <a href="#deploy"><img src="https://img.shields.io/badge/Docker-shop_MCP_only-2496ED?style=flat&logo=docker&logoColor=white" alt="Docker image: shop MCP only" /></a>
   <a href="#the-website"><img src="https://img.shields.io/badge/Website-Next.js_16_%7C_Tailwind_4_%7C_Motion-0B0B0C?style=flat&logo=nextdotjs&logoColor=white" alt="Website: Next.js 16, Tailwind 4, Motion" /></a>
+  <a href="https://luma.com/dgf-8sz3"><img src="https://img.shields.io/badge/Made_for-Hack_Days_Georgia_2026-00008C?style=flat&labelColor=06477F" alt="Made for Hack Days Georgia 2026" /></a>
 </p>
 
 <p align="center">
-  <a href="#merchants-so-far">Merchants</a> ·
   <a href="#how-it-works">How it works</a> ·
   <a href="#the-website">The website</a> ·
   <a href="#repository-layout">Layout</a> ·
   <a href="#run-it">Run it</a> ·
-  <a href="#deploy">Deploy</a> ·
-  <a href="#status">Status</a> ·
-  <a href="#documentation">Docs</a>
+  <a href="#deploy">Deploy</a>
 </p>
 
 <p align="center">
@@ -38,45 +36,6 @@
   <br/>
   <sub><i>Agora's website: one conversation from question to paid order — the answer, product cards, the basket, checkout with delivery, and payment in the buyer's bank app.</i></sub>
 </p>
-
----
-
-## Merchants so far
-
-![shops](https://img.shields.io/badge/shops-17-F2A93B?style=flat-square&labelColor=161618)
-![products](https://img.shields.io/badge/products-16%2C303-F2A93B?style=flat-square&labelColor=161618)
-![in stock](https://img.shields.io/badge/in_stock-13%2C451-F2A93B?style=flat-square&labelColor=161618)
-![price](https://img.shields.io/badge/with_price-100%25-F2A93B?style=flat-square&labelColor=161618)
-![photo](https://img.shields.io/badge/with_photo-100%25-F2A93B?style=flat-square&labelColor=161618)
-
-Every shop was onboarded through the same recipe flow, with no shop-specific code. A recipe reads the shop's **product markup** (schema.org JSON-LD), its **Shopify product feed**, or, for sites without markup, **page patterns**. Each shop's delivery, payment and age rules come from its own pages.
-
-<table>
-<tr><th></th><th align="left">Shop</th><th align="left">Platform · read from</th><th align="right">Products</th><th align="right">In stock</th></tr>
-<tr><td colspan="5"><b>Wine and spirits</b> · 5 shops · 3,282 products</td></tr>
-<tr><td><img src="docs/images/shops/8000vintages.png" width="64" alt="" /></td><td><b>8000 Vintages</b><br/><sub><a href="https://8000vintages.ge">8000vintages.ge</a></sub></td><td>CS-Cart · product markup</td><td align="right">1,442</td><td align="right">972</td></tr>
-<tr><td><img src="docs/images/shops/orbeliani.png" width="64" alt="" /></td><td><b>Wine Store Orbeliani</b><br/><sub><a href="https://shop.winestoreorbeliani.ge">shop.winestoreorbeliani.ge</a></sub></td><td>custom · product markup</td><td align="right">423</td><td align="right">374</td></tr>
-<tr><td><img src="docs/images/shops/wineland.png" width="64" alt="" /></td><td><b>Wineland</b><br/><sub><a href="https://wineland.ge">wineland.ge</a></sub></td><td>Next.js · product markup</td><td align="right">235</td><td align="right">208</td></tr>
-<tr><td><img src="docs/images/shops/winedelivery.png" width="64" alt="" /></td><td><b>WineDelivery.ge</b><br/><sub><a href="https://www.winedelivery.ge">winedelivery.ge</a></sub></td><td>Wix · product markup</td><td align="right">341</td><td align="right">338</td></tr>
-<tr><td><img src="docs/images/shops/alcozon.png" width="64" alt="" /></td><td><b>Alcozon</b><br/><sub><a href="https://alcozon.ge">alcozon.ge</a></sub></td><td>Shopify · product feed</td><td align="right">841</td><td align="right">841</td></tr>
-<tr><td colspan="5"><b>Flowers</b> · 6 shops · 1,307 products</td></tr>
-<tr><td><img src="docs/images/shops/flowerstore.png" width="64" alt="" /></td><td><b>FlowerStore.ge</b><br/><sub><a href="https://flowerstore.ge">flowerstore.ge</a></sub></td><td>custom · product markup</td><td align="right">228</td><td align="right">228</td></tr>
-<tr><td><img src="docs/images/shops/amelie.png" width="64" alt="" /></td><td><b>Amelie</b><br/><sub><a href="https://amelie.ge">amelie.ge</a></sub></td><td>custom · product markup</td><td align="right">407</td><td align="right">314</td></tr>
-<tr><td><img src="docs/images/shops/montago.png" width="64" alt="" /></td><td><b>Monta&amp;Go</b><br/><sub><a href="https://montago.ge">montago.ge</a></sub></td><td>WooCommerce · product markup</td><td align="right">48</td><td align="right">48</td></tr>
-<tr><td><img src="docs/images/shops/songflowers.png" width="64" alt="" /></td><td><b>Songflowers</b><br/><sub><a href="https://songflowers.ge">songflowers.ge</a></sub></td><td>WooCommerce · product markup</td><td align="right">268</td><td align="right">229</td></tr>
-<tr><td><img src="docs/images/shops/camellia.png" width="64" alt="" /></td><td><b>Camellia</b><br/><sub><a href="https://camellia.ge">camellia.ge</a></sub></td><td>WooCommerce · product markup</td><td align="right">68</td><td align="right">57</td></tr>
-<tr><td><img src="docs/images/shops/lilat.png" width="64" alt="" /></td><td><b>Lilat Flowers</b><br/><sub><a href="https://lilatflowers.ge">lilatflowers.ge</a></sub></td><td>Next.js · product markup</td><td align="right">288</td><td align="right">288</td></tr>
-<tr><td colspan="5"><b>Books, toys and stationery</b> · 4 shops · 11,607 products</td></tr>
-<tr><td><img src="docs/images/shops/biblusi.png" width="64" alt="" /></td><td><b>Biblusi</b><br/><sub><a href="https://biblusi.ge">biblusi.ge</a></sub></td><td>Nuxt · product markup</td><td align="right">5,000<br/><sub>newest of ~21,400</sub></td><td align="right">5,000</td></tr>
-<tr><td><img src="docs/images/shops/sulakauri.png" width="64" alt="" /></td><td><b>Sulakauri Publishing</b><br/><sub><a href="https://sulakauri.ge">sulakauri.ge</a></sub></td><td>WooCommerce · page patterns</td><td align="right">1,786</td><td align="right">1,248</td></tr>
-<tr><td><img src="docs/images/shops/parnasi.png" width="64" alt="" /></td><td><b>Parnasi</b><br/><sub><a href="https://parnasi.ge">parnasi.ge</a></sub></td><td>WooCommerce · product markup</td><td align="right">3,000<br/><sub>newest of ~14,800</sub></td><td align="right">2,114</td></tr>
-<tr><td><img src="docs/images/shops/palitral.png" width="64" alt="" /></td><td><b>Palitra L</b><br/><sub><a href="https://palitral.ge">palitral.ge</a></sub></td><td>Nuxt · page patterns</td><td align="right">1,821<br/><sub>newest 2,600 product numbers</sub></td><td align="right">1,126</td></tr>
-<tr><td colspan="5"><b>Chocolate</b> · 2 shops · 107 products</td></tr>
-<tr><td><img src="docs/images/shops/leonidas.png" width="64" alt="" /></td><td><b>Leonidas Georgia</b><br/><sub><a href="https://www.belgianchocolate.ge">belgianchocolate.ge</a></sub></td><td>Shopify · product feed</td><td align="right">70</td><td align="right">61</td></tr>
-<tr><td><img src="docs/images/shops/chocola.png" width="64" alt="" /></td><td><b>Chocola</b><br/><sub><a href="https://chocola.ge">chocola.ge</a></sub></td><td>custom · product markup</td><td align="right">37</td><td align="right">5</td></tr>
-</table>
-
-<sub>Counted from <code>data/catalog/</code> on 29 Nov 2026. Per-shop notes: <a href="docs/merchants/">docs/merchants/</a>.</sub>
 
 ---
 
@@ -350,46 +309,14 @@ Google Cloud Run builds the `Dockerfile` straight from this repo, all in the bro
 
 ---
 
-## Status
-
-- ✅ Paste-a-link onboarding (admin MCP): **17 shops** onboarded through recipes, with no shop-specific code. Recipes read product markup, Shopify product feeds, or page patterns for sites without markup.
-- ✅ **16,303 products**, every one with a price and a photo; 13,451 in stock. 8000 Vintages is fully imported (1,442 wines, 92% with grape, 91% with vintage).
-- ✅ Search in English and Georgian, in either script (Russian letters too), with small typos; flower and sweets vocabularies tag products in both languages.
-- ✅ Shop MCP over stdio and HTTP, both passing the official MCP Inspector, with all eight buyer tools. The smoke test passes.
-- ✅ Product cards with photos inside the conversation (MCP Apps): the assistant writes its recommendation first, and its 3–5 best picks appear as cards at the end of the reply, with a basket and a checkout (delivery or pickup with each shop's own required details, then payment).
-- ✅ Live checks: price and stock are re-read on the shop's own page at checkout, or on request.
-- ✅ Payment demo: pay a shop from the buyer's bank account (open banking), with Bank of Georgia and TBC demo screens on a built-in test bank. No real bank is contacted, no money moves, and no order is sent to the shop.
-- ✅ Live on Google Cloud Run: `https://agent-ready-georgia-360309906000.europe-west1.run.app/mcp` (deploys on every push to `main`).
-- ✅ The Agora website (`app/`): one page for shoppers and merchants, dark and light.
-- ⬜ Real payments through a licensed provider or our own registration with the National Bank of Georgia, with a database for orders and order notifications to shops ([docs/PAYMENTS.md](docs/PAYMENTS.md)).
-- ⬜ Full catalogs for Biblusi, Parnasi and Palitra L; Songflowers' product pages without markup; live checks for Sulakauri from the hosted server (it answers 403 to Cloud Run).
-- ⬜ Before/after numbers from `eval/prompts.json`, and a scheduled catalog refresh. See [docs/BUILD_PLAN.md](docs/BUILD_PLAN.md) and [docs/HANDOVER.md](docs/HANDOVER.md).
-
----
-
-## Documentation
-
-| | |
-|---|---|
-| [**Handover: start here**](docs/HANDOVER.md) | Everything built so far, how it works, where it lives, and what's next |
-| [**Idea**](docs/IDEA.md) | The idea in one line and in full: the team's working version |
-| [**Pitch**](docs/PITCH.md) | The idea in plain words, for judges, the submission form and the stage |
-| [**Architecture**](docs/ARCHITECTURE.md) | How the admin MCP, the data and the shop MCP fit together, and the code layout |
-| [**Build plan**](docs/BUILD_PLAN.md) | The milestones, each ending with something you can show |
-| [**Demo**](docs/DEMO.md) | Demo and testing, including the 2.5-minute demo |
-| [**Hosting**](docs/HOSTING.md) | Publishing the shop MCP on Google Cloud Run, test-payment settings, the connector's logo |
-| [**Payments**](docs/PAYMENTS.md) | Paying a shop from the buyer's bank account: the demo flow, and what real payments would need |
-| [**Adding a merchant**](docs/ADDING_A_MERCHANT.md) | The normal way: paste the link |
-| [Onboarding flow](docs/ONBOARDING_FLOW.md) | Design: one onboarding flow for websites, Instagram and WhatsApp merchants |
-| [Merchant targets](docs/MERCHANT_TARGETS.md) | Merchants and sources by field, and how Agora reads each |
-| [Buyer test prompts](docs/BUYER_TEST_PROMPTS.md) | Prompts to try in Claude, with what a correct answer looks like |
-| [Merchant notes](docs/merchants/) | One page of notes per merchant |
-| [Website](app/README.md) | Running the Agora website, where its content lives, and its brand |
-
----
+<p align="center">
+  <a href="https://luma.com/dgf-8sz3"><img src="docs/images/hack-days-georgia-2026.png" width="96" alt="Hack Days Georgia 2026" /></a>
+  &nbsp;&nbsp;
+  <a href="https://dgfi.io"><img src="docs/images/dgfi.png" width="96" alt="DGFI" /></a>
+</p>
 
 <p align="center">
-  <img src="app/src/app/icon.svg" width="28" alt="" />
+  <sub>Made for <a href="https://luma.com/dgf-8sz3"><b>Hack Days Georgia 2026</b></a>, the 48-hour hackathon by <a href="https://dgfi.io"><b>DGFI</b></a> · 27–29 November 2026 · Tbilisi</sub>
   <br/>
   <sub>Shop names, logos, products, prices and photos belong to the shops shown and come from their own websites.</sub>
 </p>
