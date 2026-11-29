@@ -29,7 +29,7 @@ npx @modelcontextprotocol/inspector --cli http://localhost:8787/mcp --transport 
 
 1. **Google Cloud:** at console.cloud.google.com, create a project and attach billing.
 2. **Cloud Run → Create service** (some screens say **Deploy container**):
-   - **Continuously deploy from a repository** → **Set up with Cloud Build** → connect GitHub → pick `agent-ready-georgia`, branch `main`;
+   - **Continuously deploy from a repository** → **Set up with Cloud Build** → connect GitHub → pick `Agora-Agentic-Commerce` (called `agent-ready-georgia` until 29 Nov 2026), branch `main`;
    - **Build type: Dockerfile**, path `/Dockerfile` → Save;
    - **Service name** `agent-ready-georgia`, **Region** `us-central1`;
    - **Authentication: Allow public access** (unauthenticated invocations);
