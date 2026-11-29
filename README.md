@@ -68,8 +68,8 @@ Local MCP clients (stdio) use a config like this:
 ```json
 {
   "mcpServers": {
-    "georgia-admin": { "command": "node", "args": ["/path/to/Agora-Agentic-Commerce/src/admin/server.ts"] },
-    "shop-8000vintages": { "command": "node", "args": ["/path/to/Agora-Agentic-Commerce/src/shop/local.ts", "--merchant", "8000vintages"] }
+    "georgia-admin": { "command": "node", "args": ["/path/to/agora-agentic-commerce/src/admin/server.ts"] },
+    "shop-8000vintages": { "command": "node", "args": ["/path/to/agora-agentic-commerce/src/shop/local.ts", "--merchant", "8000vintages"] }
   }
 }
 ```
