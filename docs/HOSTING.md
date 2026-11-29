@@ -39,6 +39,8 @@ npx @modelcontextprotocol/inspector --cli http://localhost:8787/mcp --transport 
 
 **Updating the catalog:** re-import on the operator's machine, commit `data/catalog/`, push. Cloud Run rebuilds by itself.
 
+**After renaming the GitHub repo:** pushes stop deploying, because the Cloud Build trigger still points at the old name (GitHub shows the push's "Google Cloud Build" check as queued, and nothing builds). Fix: **Cloud Build → Triggers** (region **global**) → the `rmgpgab-agent-ready-georgia-…` trigger → **Source → Repository → Connect new repository** → GitHub (Cloud Build GitHub App) → pick the renamed repo → **Connect** (skip creating a new trigger) → select it in the trigger → **Save**. The Cloud Run service and its URL don't change. Done on 29 Nov 2026 for `Agora-Agentic-Commerce`.
+
 **For the demo:** in the service's settings, set **Minimum instances = 1** so the first request isn't a cold start. That costs a few dollars a month; set it back to 0 afterwards.
 
 **For test payments (the test bank, `docs/PAYMENTS.md`):** in Cloud Run → the service → **Edit & deploy new revision**:
